@@ -31,6 +31,8 @@
 | Chùa Thiên Mụ miễn phí | Lonely Planet | Trích dữ kiện | 0đ (UI hiện "Miễn phí") | 28/11/2026 |
 | Giờ chùa Thiên Mụ `Mo-Su 08:00-18:00` | Giao của 7 nguồn du lịch (8h/6h/5h mở – 18h đóng); **không có thông báo chính thức** | Trích dữ kiện | Khung mọi nguồn đều cho là mở; ghi rõ độ tin cậy thấp hơn nguồn nhà nước | 28/11/2026 |
 | Trường Quốc Học miễn phí | VTC News 31/08/2026 | Trích dữ kiện | 0đ | 28/11/2026 |
+| Làng hương Thủy Xuân miễn phí | VnExpress (làng không thu phí tham quan) | Trích dữ kiện | 0đ | 28/11/2026 |
+| Chùa Báo Quốc miễn phí | vietnamtourism.com (hướng dẫn du lịch, không phải thông báo của chùa) | Trích dữ kiện | 0đ, độ tin cậy thấp hơn nguồn nhà nước | 28/11/2026 |
 | Giờ Đại Nội, Điện Thái Hoà, lăng Tự Đức, lăng Khải Định, Bảo tàng Cổ vật: `Mo-Su 07:00-17:00` | Trung tâm BTDT Cố đô Huế, mục "Thời gian mở/đóng cửa" (TB 554/TB-BTDT): hè 6h30–17h30, đông 7h00–17h00 | Trích dữ kiện | Ghi khung 07:00–17:00 vì đúng cả 2 mùa (parser chưa hỗ trợ giờ theo mùa) | 28/11/2026 |
 | Giờ Bảo tàng Hồ Chí Minh: `Tu-Su 08:00-11:30, 13:00-17:00` (nghỉ thứ Hai) | bthcm.hue.gov.vn (trang chính thức) | Trích dữ kiện | 2 trang của bảo tàng ghi sáng 07:30 và 08:00 → lấy 08:00 (chặt hơn) | 28/11/2026 |
 | Giờ Điềm Phùng Thị: sửa cú pháp `Tu-Su 07:30-11:30, 13:30-17:00` | OSM way 118540998 | ODbL-1.0 | Giữ giờ gốc; bản cũ dùng `;` khiến ca chiều áp cho mọi ngày, mất ca sáng | 28/11/2026 |
@@ -53,8 +55,8 @@ và kết quả ghi rõ "policy loại khỏi gợi ý, không phải xác nhậ
 
 | Dữ liệu | Lý do |
 |---|---|
-| Giờ chùa Báo Quốc, Diệu Đế | Chỉ có blog/hướng dẫn, mâu thuẫn; không có thông báo chính thức |
-| Giá chùa Báo Quốc, Diệu Đế, làng hương Thủy Xuân, cầu ngói Thanh Toàn | Chỉ có blog nói "miễn phí"; chưa tìm được nguồn chính thức/báo chí |
+| Giờ chùa Báo Quốc, Diệu Đế, cầu ngói, làng Thủy Xuân | Báo Quốc: không nguồn nào ghi riêng; Diệu Đế: chỉ 1 blog (VinWonders 8h–18h); cầu ngói và làng hương là không gian mở, không có giờ cố định |
+| Giá chùa Diệu Đế, cầu ngói Thanh Toàn | Không tìm được nguồn nào ghi rõ giá/miễn phí (Vietnam Airlines guide cũng không ghi) |
 | Quốc Tử Giám | **Đang hạ giải trùng tu** (Báo Văn hoá 25/04/2026, dự án > 108 tỉ, Bảo tàng Lịch sử đã dời đi đầu 2025). Đề nghị nhóm cân nhắc loại khỏi gợi ý hoặc gắn cảnh báo — cần P1 quyết (đổi schema/tag) |
 | Viện Cơ Mật – Tam Toà | Trụ sở Trung tâm BTDT; tin 15/12/2025 chỉ nói *dự kiến* mở miễn phí làm không gian sáng tạo; có tổ chức triển lãm theo đợt. Chưa có giờ/giá cố định |
 | Giờ, giá Trường Quốc Học | Trường đang dạy; VTC chỉ nói miễn phí, không có giờ cho khách |

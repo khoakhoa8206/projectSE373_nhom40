@@ -18,7 +18,7 @@
 | bad_06 | Trẻ 4 tuổi relaxed: 4 điểm/ngày + lăng Khải Định 127 bậc | overload ×2 | safety |
 | bad_07 | Đại Nội → Khải Định cần 13 phút, chỉ để 5 phút | overlap | local_expert |
 | bad_08 | Mưa lớn + mùa lũ: 3 giờ ở cầu ngói ven sông | weather | safety |
-| bad_09 | Chùa Báo Quốc chưa có giá nhưng `has_unpriced_item=false` | unpriced_item | budget |
+| bad_09 | Chùa Diệu Đế chưa có giá nhưng `has_unpriced_item=false` | unpriced_item | budget |
 | bad_10 | 2 slot chồng giờ + Bảo tàng HCM giờ nghỉ trưa | overlap, opening_hours | local_expert |
 | bad_11 | Ngày 2: 6 điểm tham quan (moderate ≤ 5) | overload | local_expert |
 

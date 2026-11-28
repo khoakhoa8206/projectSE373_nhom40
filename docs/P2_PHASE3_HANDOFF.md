@@ -1,7 +1,7 @@
 # P2 · Phase 3 handoff (28/11/2026) — đối chiếu `P2_EnnKhang_2811.md` + `du_lieu_can_tim.md`
 
 Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Trạng thái repo lúc rà: `main` = commit `33935d3`
-(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **624 passed** (trước khi sửa: 484), không gọi LLM thật.
+(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **626 passed** (trước khi sửa: 484), không gọi LLM thật.
 
 ## 1. Bảng ticket
 
@@ -38,12 +38,14 @@ Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Tr
 | hue-chua-thien-mu | ticket_price_vnd | 0 → UI hiện "Miễn phí" | Lonely Planet |
 | hue-chua-thien-mu | opening_hours | `Mo-Su 08:00-18:00` | giao 7 nguồn du lịch (không có thông báo chính thức) |
 | hue-bia-quoc-hoc | ticket_price_vnd | 0 | VTC News 31/08/2026 |
+| hue-lang-huong-thuy-xuan | ticket_price_vnd | 0 | VnExpress |
+| hue-chua-bao-quoc | ticket_price_vnd | 0 | vietnamtourism.com (hướng dẫn du lịch) |
 | 5 điểm ngoài trời / 3 bảo tàng | is_outdoor | 1 / 0 | UNESCO WHC 678, hue.gov.vn, Tuổi Trẻ |
 | hue-lang-khai-dinh | walking_level | high (127 bậc) | Báo Kiến Thức |
 | hue-cau-thanh-toan | tags | + `riverside` | Tuổi Trẻ (cầu bắc qua sông Như Ý) |
 
 **Cố ý KHÔNG nhập** (blog mâu thuẫn / chưa có nguồn chính thức / schema chưa hỗ trợ): giờ Báo Quốc, Diệu Đế;
-giá Báo Quốc, Diệu Đế, Thủy Xuân, cầu ngói; giá 10 quán ăn; giá 5 khách sạn (chưa có cột giá phòng/đêm); vé liên tuyến
+giá Diệu Đế, cầu ngói; giá 10 quán ăn; giá 5 khách sạn (chưa có cột giá phòng/đêm); vé liên tuyến
 (có nguồn: 420k/530k/600k nhưng chưa có bảng); `avg_visit_minutes`; ảnh (P4). Chi tiết: `report/ch_data.md` mục 4.4.
 
 ⚠ **Cần báo nhóm**: Quốc Tử Giám đang **hạ giải trùng tu** (Báo Văn hoá 25/04/2026) — agent đang có thể gợi ý điểm này.
@@ -56,7 +58,7 @@ tồn tại — không sai, nếu muốn thống nhất thì báo P1 (đổi tê
 
 Dữ liệu mới làm đổi đáp án đúng, không phải sửa để test "xanh":
 - `evals/uc11/cases.jsonl` (P4): uc11-003/006 dùng giờ Bảo tàng HCM mới; uc11-013/014/015 (nhóm "giá không có trong dữ
-  liệu") chuyển sang POI vẫn NULL giá (Báo Quốc, Quốc Tử Giám, Diệu Đế) vì Thiên Mụ/Bảo tàng Cổ vật nay đã có giá.
+  liệu") chuyển sang POI vẫn NULL giá (cầu ngói Thanh Toàn, Quốc Tử Giám, Diệu Đế) vì Thiên Mụ/Bảo tàng Cổ vật nay đã có giá.
 - `evals/fixtures/itineraries/01-hop-le.json`, `03-chua-co-nguon.json` (P4): 1 claim mỗi file `unverified → verified`.
 - `tests/test_p2_bundle_integration.py` (P2): 27 → 21 POI chưa có giá; Thiên Mụ 0đ nên `has_unpriced_item = 0`.
 
@@ -65,7 +67,7 @@ Dữ liệu mới làm đổi đáp án đúng, không phải sửa để test "
 ```powershell
 .venv\Scripts\activate
 pip install -r requirements.txt            # thêm mcp==1.30.0
-ruff check . ; pytest -q                   # kỳ vọng 624 passed
+ruff check . ; pytest -q                   # kỳ vọng 626 passed
 python -m scripts.apply_verified_data_2811  # idempotent, hash manifest tự cập nhật
 python -m scripts.make_uc06_fixtures        # sinh lại 11 lịch trình lỗi UC-06
 python -m agent.src.mcp.client --list       # 5 tool OK

@@ -225,11 +225,11 @@ CASES = [
     ),
     (
         "bad_09-khoan-chua-co-gia",
-        "Ghi has_unpriced_item=false và tổng như đã đủ, nhưng Chùa Báo Quốc chưa có giá trong dữ liệu.",
+        "Ghi has_unpriced_item=false và tổng như đã đủ, nhưng Chùa Diệu Đế chưa có giá trong dữ liệu.",
         profile("2026-12-08"),
         [
             (1, "08:00", "10:30", "hue-dai-noi", "Đại Nội"),
-            (1, "14:00", "15:00", "hue-chua-bao-quoc", "Chùa Báo Quốc"),
+            (1, "14:00", "15:00", "hue-chua-dieu-de", "Chùa Diệu Đế"),
         ],
         {},
         [("d1-s2", "unpriced_item", "budget", "Khoản chưa có giá phải hiện 'Chưa có giá', tổng chưa đầy đủ")],

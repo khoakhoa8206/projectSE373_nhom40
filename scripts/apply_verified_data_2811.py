@@ -112,6 +112,17 @@ THIEN_MU_HOURS = (
     ),
 )
 
+VNEXPRESS_THUY_XUAN = (
+    "https://vnexpress.net/nghe-lam-huong-700-nam-4037977.html",
+    "fact-cited (chỉ lấy dữ kiện miễn phí)",
+    "VnExpress: làng hương Thủy Xuân không thu phí tham quan, khách tự do chụp ảnh",
+)
+VNTOURISM_BAO_QUOC = (
+    "https://www.vietnamtourism.com/vi/chua-thien-mu-cam-nang-ay-u-ve-bieu-tuong-ben-bo-song-huong",
+    "fact-cited (hướng dẫn du lịch; KHÔNG phải thông báo của chùa)",
+    "Bảng so sánh Thiên Mụ / Từ Hiếu / Báo Quốc: phí vào cửa đều miễn phí. Chùa đang hoạt động tôn giáo.",
+)
+
 # ---------------------------------------------------------------- cập nhật: (poi_id, trường, giá trị, nguồn)
 UPDATES = [
     # Giờ mở cửa — Quần thể di tích do Trung tâm BTDT Cố đô Huế quản lý
@@ -154,6 +165,8 @@ UPDATES = [
     ),
     ("hue-chua-thien-mu", "ticket_price_vnd", 0, LONELY_PLANET_THIEN_MU),
     ("hue-bia-quoc-hoc", "ticket_price_vnd", 0, VTC_QUOC_HOC),
+    ("hue-lang-huong-thuy-xuan", "ticket_price_vnd", 0, VNEXPRESS_THUY_XUAN),
+    ("hue-chua-bao-quoc", "ticket_price_vnd", 0, VNTOURISM_BAO_QUOC),
     # Cột cho validator
     ("hue-dai-noi", "is_outdoor", 1, OUTDOOR_DESC),
     ("hue-lang-tu-duc", "is_outdoor", 1, OUTDOOR_DESC),

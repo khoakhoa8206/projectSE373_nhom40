@@ -43,7 +43,7 @@ def test_real_bundle_counts_and_repeat_load(bundle):
     assert repo.query("SELECT COUNT(*) AS n FROM pois")[0]["n"] == 30
     assert repo.query("SELECT COUNT(*) AS n FROM restricted_zones")[0]["n"] == 5
     assert repo.query("SELECT COUNT(*) AS n FROM travel_matrix")[0]["n"] == 900
-    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == 21  # 9 giá có nguồn (W11-P2-2, 28/11)
+    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == 19  # 11 giá có nguồn (W11-P2-2, 28/11)
 
 
 def test_cli_complete(bundle, monkeypatch):
