@@ -28,3 +28,33 @@ Ký hiệu: `vi→en` = hỏi tiếng Việt, đáp án chỉ có trong tài li�
 6/11 câu này cũng là 6 case fail của eval UC-03 với LLM thật ngày 09/11 (`qa-01`, `17`, `23`, `24`, `25`, `32`): đoạn
 đúng không vào ngữ cảnh nên LLM trả câu “ngoài kho” thay vì bịa. Lỗi an toàn (không ảo giác) nhưng vẫn là câu trả lời
 sai, `out_of_kb_ok` chỉ đạt 0,864.
+
+## 2. Nguyên nhân từng câu
+
+Kiểm thêm trên kho thật (đọc chunk bằng `ingest.parse_sections` / `build_chunks`, không cần model):
+
+- **Độ dài mục gold:** 50–310 ký tự, mỗi mục gold đúng 1 chunk (ngưỡng cắt `MAX_CHARS` = 600, model cắt ở 128 token).
+  → “Mục quá dài, phần sau bị cắt” **không** phải nguyên nhân của 11 câu này. Ngược lại, `qa-22` có mục gold rất ngắn
+  (50 ký tự, 1 câu) nên vector của chunk gần như chỉ là dòng tiêu đề.
+- **Tên riêng trong thân mục:** tên địa danh luôn có trong tiêu đề tài liệu gold (đã ghép vào văn bản embed), nhưng
+  thân mục gold **không** nhắc lại tên ở `qa-01`, `qa-09`, `qa-24`, `qa-25` (§Protection history). Tên chỉ còn ở 1 dòng
+  tiêu đề, phần còn lại của vector là nội dung chung (“xây dựng”, “năm”).
+- **Ngôn ngữ của top-5:** 4 câu `vi→en` (`qa-23`–`26`) có top-5 **toàn tài liệu tiếng Việt** dù tài liệu đúng là tiếng
+  Anh và có cùng tên riêng (`Điềm Phùng Thị`, `Bạch Mã`, `Bún bò Huế` nằm ngay trong tiêu đề bản tiếng Anh).
+- **Review hư cấu chiếm chỗ:** `qa-22` (2/5), `qa-29` (2/5), `qa-24` (1/5).
+- **Thử nhanh bằng từ khoá:** bảng FTS5 trên kho thật (gập dấu, `đ` → `d`; cụm 2 âm tiết; trọng số tiêu đề 3 · mục 2 ·
+  nội dung 1), xếp hạng BM25 của gold: `qa-01` 2 · `qa-09` 1 · `qa-17` 5 · `qa-21` 10 · `qa-22` 1 · `qa-23` 1 ·
+  `qa-24` 2 · `qa-25` 3 và 4 · `qa-26` 4 · `qa-29` 2 · `qa-32` 1 (Khải Định) và 12 (Tự Đức). Từ khoá tìm được đúng chỗ
+  mà vector bỏ sót, nhưng tự nó lại mất mục mà vector lấy được (Tự Đức §Tổng quan) → cần gộp cả hai.
+
+| Câu | Nguyên nhân | Bằng chứng |
+|---|---|---|
+| `qa-01`, `qa-09` | **Tên riêng bị lấn át** bởi ý chung “xây năm nào” | Top-5 là mục “Xây dựng / Các công trình” của 5 di tích khác; thân mục gold không có tên chùa; BM25 xếp gold hạng 1–2 |
+| `qa-17` | **Đúng tài liệu, sai mục** + khác ngôn ngữ | Top-1 đúng bài Kiến Trung nhưng §Xây dựng thời Khải Định; “rebuilt / destroyed” không trùng từ với tên mục tiếng Việt “Bị phá hủy và xây dựng lại” |
+| `qa-21` | Khác ngôn ngữ + sai mục + **review lặp tên món** | “toppings” ↔ “Nhân phủ”; BM25 hạng 10 vì review hư cấu “bánh bèo cô Mười Hai” lặp tên món nhiều lần |
+| `qa-22` | Sai mục, **mục gold quá ngắn** (50 ký tự), 2 review chiếm chỗ | Top-1 cùng bài §Thành phần |
+| `qa-23`, `qa-24` | **Khác ngôn ngữ**: model ưu tiên tài liệu cùng ngôn ngữ câu hỏi | Top-5 toàn tiếng Việt, lại bám “năm nào” → mục xây dựng; BM25 hạng 1–2 nhờ tên `Điềm Phùng Thị` |
+| `qa-25` | Khác ngôn ngữ; §Protection history không nhắc tên | Top-5 toàn mục “Xây dựng” tiếng Việt |
+| `qa-26` | Khác ngôn ngữ; **gold chưa đủ** | Top-1 am-thuc-vi §Bún bò Huế (0,817) cũng nói về nước dùng → trả lời được, nhưng không nằm trong gold |
+| `qa-29` | **Câu hỏi chung chung** (“ngôi chùa này”) + bản dịch và review chiếm chỗ | Lọc theo POI đúng, nhưng không có từ nào để chọn §Tổng quan; 2/5 là review hư cấu |
+| `qa-32` | **So sánh 2 đối tượng** trong 1 truy vấn | 1 vector cho cả câu nghiêng về lăng nêu trước (Tự Đức); Khải Định chỉ có §Lối vào |
