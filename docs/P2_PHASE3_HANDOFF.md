@@ -1,0 +1,86 @@
+# P2 · Phase 3 handoff (28/11/2026) — đối chiếu `P2_EnnKhang_2811.md` + `du_lieu_can_tim.md`
+
+Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Trạng thái repo lúc rà: `main` = commit `33935d3`
+(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **622 passed** (trước khi sửa: 484), không gọi LLM thật.
+
+## 1. Bảng ticket
+
+| Ticket | Trạng thái | Nhánh / commit | Việc còn lại của Khang |
+|---|---|---|---|
+| Sửa email commit | ⏳ Khang tự làm | – | Thêm 2 email vào GitHub → Settings → Emails; `git config --global user.email 24520748@gm.uit.edu.vn` |
+| W10-P2-1 eval UC-02 LLM thật | ✅ case đủ / ⏳ chạy | – | `cases.jsonl` đã đủ 6 case đề (C02 1,5tr · C03 mưa lớn · C04 thứ Hai · C05 trẻ nhỏ relaxed · C06 timeout · C07/C10). Chỉ còn **chạy thật** và ghi số vào `evals/uc02/README.md` |
+| W10-P2-2 vòng/độ trễ/token/chi phí | ✅ code / ⏳ số thật | `feat/W10-P2-2` | Sau khi chạy: `python -m scripts.uc02_metrics results/run1/uc02 --days 3` → dán vào `docs/uc-02.md` |
+| W10-P2-3 ≥ 10 lịch trình lỗi UC-06 | ✅ (11 file, 14 lỗi) | `feat/W10-P2-3` | **Trễ hạn 21/11** → gửi P1 ngay |
+| W10-P2-4 MCP server | ✅ | `feat/W10-P2-4-5` | Chụp ảnh MCP Inspector (`docs/uc-10.md`) |
+| W10-P2-5 MCP client + `TOOLS_VIA_MCP` | ✅ code / ⏳ eval thật | `feat/W10-P2-4-5` (cùng commit với W10-P2-4) | PR ghi rõ đã sửa `default_tools()` trong `app.py` (file lead), **không** sửa `graph/loop.py`; chạy `python -m evals.run --uc UC-10` |
+| W11-P2-1, W11-P2-4 cải tiến theo run #1 | ❌ chưa làm được | – | Repo chưa có `results/run1/` của UC-01/02 → chạy run1 trước, lấy case fail, mỗi điểm yếu 1 PR có bảng trước/sau |
+| W11-P2-2 test CI chặn thiếu nguồn | ✅ + dữ liệu mới | `feat/W11-P2-2` | Mở lại trang hueworldheritage.org.vn trên trình duyệt để xác nhận (môi trường AI không tải trực tiếp được) |
+| W11-P2-3 báo cáo nguồn dữ liệu | ✅ | `feat/W11-P2-3` | Đọc lại `report/ch_data.md` |
+| W11-P2-5 trace mẫu + docs | ⏳ | – | Cần 1 run thật mỗi UC: `python scripts/export_trace.py <run_id> --uc UC-01` (và UC-02), mở file kiểm không có toạ độ/key |
+| W11-P2-6 PWA Hồ sơ + Lịch trình | ✅ code / ⏳ ảnh | `feat/W11-P2-6` | `npm run build` đã pass; chụp 3 trạng thái (tải / lỗi API chết hoặc LLM timeout / rỗng) cho PR |
+| W12-P2-1 báo cáo UC-01/02 | 📝 bản nháp | `feat/W12-P2-1-draft` | Điền mọi ô `⟨run2⟩` từ `results/run2/` |
+| W12-P2-2 video 3 phút | ⏳ | – | Gửi P4 trước T4 02/12 |
+
+## 2. Dữ liệu đã bổ sung (du_lieu_can_tim.md)
+
+Định dạng nhóm yêu cầu `poi_id · trường · giá trị · URL nguồn · ngày xem` — đã ghi thẳng vào
+`data/sources_licenses.csv` (`record_id = <poi_id>#<trường>`), nhập bằng `python -m scripts.apply_verified_data_2811`.
+
+| poi_id | trường | giá trị | nguồn (ngày xem 28/11/2026) |
+|---|---|---|---|
+| hue-dai-noi, hue-dien-thai-hoa, hue-lang-tu-duc, hue-lang-khai-dinh, hue-bao-tang-co-vat | opening_hours | `Mo-Su 07:00-17:00` | Trung tâm BTDT Cố đô Huế (hè 6h30–17h30, đông 7h00–17h00 → ghi khung đúng cả năm) |
+| hue-bao-tang-ho-chi-minh | opening_hours | `Tu-Su 08:00-11:30, 13:00-17:00` | bthcm.hue.gov.vn (thay giá trị OSM cũ 08:00–16:45 mở cả thứ Hai) |
+| hue-diem-phung-thi | opening_hours | `Tu-Su 07:30-11:30, 13:30-17:00` | OSM, **sửa lỗi cú pháp** (bản cũ làm mất ca sáng, mở cả thứ Hai) |
+| hue-bao-tang-co-vat | ticket_price_vnd | 50000 | NQ 22/2022/NQ-HĐND (vbpl.vn), giữ nguyên theo NQ 55/2025 |
+| hue-dien-thai-hoa | ticket_price_vnd | 0 (đã gồm vé Đại Nội) | NQ 22/2022 |
+| hue-diem-phung-thi | ticket_price_vnd | 30000 | hue.gov.vn mục Hue Museums (06/09/2023) |
+| hue-bao-tang-ho-chi-minh | ticket_price_vnd | 0 | hue.gov.vn mục Hue Museums |
+| hue-chua-thien-mu | ticket_price_vnd | 0 | Lonely Planet |
+| hue-bia-quoc-hoc | ticket_price_vnd | 0 | VTC News 31/08/2026 |
+| 5 điểm ngoài trời / 3 bảo tàng | is_outdoor | 1 / 0 | UNESCO WHC 678, hue.gov.vn, Tuổi Trẻ |
+| hue-lang-khai-dinh | walking_level | high (127 bậc) | Báo Kiến Thức |
+| hue-cau-thanh-toan | tags | + `riverside` | Tuổi Trẻ (cầu bắc qua sông Như Ý) |
+
+**Cố ý KHÔNG nhập** (blog mâu thuẫn / chưa có nguồn chính thức / schema chưa hỗ trợ): giờ Thiên Mụ, Báo Quốc, Diệu Đế;
+giá Báo Quốc, Diệu Đế, Thủy Xuân, cầu ngói; giá 10 quán ăn; giá 5 khách sạn (chưa có cột giá phòng/đêm); vé liên tuyến
+(có nguồn: 420k/530k/600k nhưng chưa có bảng); `avg_visit_minutes`; ảnh (P4). Chi tiết: `report/ch_data.md` mục 4.4.
+
+⚠ **Cần báo nhóm**: Quốc Tử Giám đang **hạ giải trùng tu** (Báo Văn hoá 25/04/2026) — agent đang có thể gợi ý điểm này.
+Đề xuất P1 thêm cảnh báo/loại khỏi gợi ý.
+
+Kiểm dấu tiếng Việt: 30/30 `name_vi` có dấu đúng. Lưu ý nhỏ: "Tam Toà" (dấu kiểu cũ) và "Thái Hòa" (kiểu mới) cùng
+tồn tại — không sai, nếu muốn thống nhất thì báo P1 (đổi tên hiển thị chỉ qua `NAMES` của `prepare_hue_data.py`).
+
+## 3. File test/gold của người khác bị đổi do dữ liệu mới (ghi trong PR)
+
+Dữ liệu mới làm đổi đáp án đúng, không phải sửa để test "xanh":
+- `evals/uc11/cases.jsonl` (P4): uc11-003/006 dùng giờ Bảo tàng HCM mới; uc11-013/014/015 (nhóm "giá không có trong dữ
+  liệu") chuyển sang POI vẫn NULL giá (Báo Quốc, Quốc Tử Giám, Diệu Đế) vì Thiên Mụ/Bảo tàng Cổ vật nay đã có giá.
+- `evals/fixtures/itineraries/01-hop-le.json`, `03-chua-co-nguon.json` (P4): 1 claim mỗi file `unverified → verified`.
+- `tests/test_p2_bundle_integration.py` (P2): 27 → 21 POI chưa có giá; Thiên Mụ 0đ nên `has_unpriced_item = 0`.
+
+## 4. Lệnh chạy lại trên máy (Windows PowerShell, trong thư mục repo)
+
+```powershell
+.venv\Scripts\activate
+pip install -r requirements.txt            # thêm mcp==1.30.0
+ruff check . ; pytest -q                   # kỳ vọng 622 passed
+python -m scripts.apply_verified_data_2811  # idempotent, hash manifest tự cập nhật
+python -m scripts.make_uc06_fixtures        # sinh lại 11 lịch trình lỗi UC-06
+python -m agent.src.mcp.client --list       # 5 tool OK
+cd web; npm ci; npm run build; cd ..
+
+# ---- cần key thật trong .env (KHÔNG commit .env)
+python -m evals.run --uc UC-02 --name run1
+python -m scripts.uc02_metrics results/run1/uc02 --days 3
+python -m evals.run --uc UC-10
+python scripts/export_trace.py <run_id> --uc UC-02
+```
+
+## 5. Nhận xét
+
+- Phần đáng lo nhất là **thời gian**: W10-P2-3 (P1 chờ) và MCP đã trễ hạn; nên push W10-P2-3 trước tiên.
+- Hạn freeze CN 29/11: các ticket W11 cần **số thật** (run1/run2) — ưu tiên chạy `evals.run --name run1` tối nay.
+- Dữ liệu giờ theo mùa: parser chưa hỗ trợ mùa nên ghi khung 07:00–17:00 (an toàn, không xếp sai giờ). Muốn đúng hơn
+  (6h30–17h30 mùa hè) cần mở rộng `opening_hours.py` + scorer cùng lúc — việc riêng, hỏi P1.
+- Vé trẻ em và vé liên tuyến chưa có trong schema → tổng chi phí là ước tính dư; đã ghi trong báo cáo.
