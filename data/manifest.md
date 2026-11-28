@@ -33,7 +33,7 @@ không coi ngày tải 25/10 là ngày bản đồ được cập nhật.
 |---|---|
 | osm_snapshot.json | e2b86d2e4cc6160ac67438affbfd752aacd11ccb53decf87d49318fc6c89fdc4 |
 | poi_images.csv | 9cf24d9b05bad0ae8c47379cd8c23d8fea087467f50cd6a8aa591464f3b1b60e |
-| poi.csv | 83224641dedf68c78699e24d49a057d1514eb6786c42bb04c987eace1bf05a9b |
+| poi.csv | f0dd227f68e7e6c684649f156b7b861401414ce5ca4d39133ece01d9341951b1 |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
 | routing_provenance.json | 0a1b4bb9ff94a4843c0b5fab65ca3368e7b7bf5cfc0d97a3aded108d68d823db |
 | travel_matrix.csv | 8f9cf8ad2557e3239231551f6ea239a75bf13c43bfa72e46a005359c2a33dd2e |
@@ -61,9 +61,11 @@ nghĩa có quyền tái sử dụng toàn bài báo.
 
 ## Chất lượng và giới hạn
 
-- Checker hiện báo 30 POI hợp lệ; 22 POI chưa có giờ, 27 POI chưa có giá.
+- Checker hiện báo 30 POI hợp lệ; 18 POI chưa có giờ (5 trong đó là khách sạn, không cần), 21 POI chưa có giá
+  (cập nhật 28/11/2026, `scripts/apply_verified_data_2811.py`).
 - Các giá chưa biết giữ NULL, không coi là miễn phí.
-- Ba giá đã có nguồn trích dẫn trong sources_licenses.csv;
+- 9 giá (3 cũ + 6 mới 28/11/2026, gồm 4 điểm miễn phí 0đ có nguồn) có nguồn theo trường
+  `<poi_id>#ticket_price_vnd` trong sources_licenses.csv;
   ticket lập manifest này chưa kiểm chứng lại giá trực tuyến.
 - Thiếu giá khiến tổng chi phí chuyến đi có thể chưa đầy đủ.
 - Vùng quân sự lấy từ OSM là policy loại khỏi gợi ý,

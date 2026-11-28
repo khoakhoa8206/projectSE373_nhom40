@@ -67,7 +67,7 @@
    "slot_id": "fx-03:d1-s1",
    "claim_type": "price",
    "claim_text": "cost_vnd=0",
-   "status": "unverified"
+   "status": "verified"
   },
   {
    "slot_id": "fx-03:d1-s2",
