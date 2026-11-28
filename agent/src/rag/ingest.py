@@ -2,6 +2,7 @@
 Chạy sau `make db` (cần bảng pois vì kb_documents.poi_id là khoá ngoại): python -m agent.src.rag.ingest [--force]
 - Chỉ nạp dòng catalog có cột `file`; thiếu source_url/license/retrieved_at hoặc poi_id không có trong pois → dừng.
 - 1 chunk = 1 mục `## `; mục dài hơn MAX_CHARS cắt tiếp theo đoạn/câu nhưng giữ tên mục để trích dẫn [doc_id §mục].
+- Văn bản đem đi embed = embed_text(): "{tiêu đề} — {mục}\n{nội dung}"; kb_chunks.text (trả cho LLM) giữ nguyên.
 - Vector chuẩn hoá L2 lưu kb/index/vectors.npy (gitignore), kb_chunks.vector_id = số dòng trong ma trận.
   Nội dung và model không đổi thì dùng lại vector cũ (nạp vào DB mới, vd DB eval, không phải chạy lại model)."""
 
@@ -95,6 +96,14 @@ def build_chunks(doc: dict, sections: list[tuple[str, str]]) -> list[dict]:
     return chunks
 
 
+def embed_text(doc: dict, chunk: dict) -> str:
+    """Văn bản đem đi embed của 1 chunk: "{title} — {section}\n{text}". Chunk tách khỏi tài liệu thường không nhắc lại
+    tên địa danh (mục "Khởi dựng" của bài Chùa Thiên Mụ không có chữ "Thiên Mụ") nên câu hỏi theo tên riêng bị trượt;
+    ghép tiêu đề tài liệu + tên mục cho vector biết đoạn thuộc địa danh nào, mục nào. Chỉ dùng khi embed: kb_chunks.text
+    (văn bản trả cho LLM, dùng để kiểm quote của trích dẫn) giữ nguyên nội dung mục."""
+    return f"{doc['title']} — {chunk['section']}\n{chunk['text']}"
+
+
 def ingest(kb_dir=KB_DIR, embedder=None, force=False) -> dict:
     """Nạp lại toàn bộ kho vào DB ở DB_PATH và dựng (hoặc dùng lại) vector index ở index_dir()."""
     docs = read_catalog(kb_dir)
@@ -111,7 +120,7 @@ def ingest(kb_dir=KB_DIR, embedder=None, force=False) -> dict:
         for chunk in doc_chunks:
             chunk["vector_id"] = str(len(chunks))
             chunks.append(chunk)
-            passages.append(f"{doc['title']} — {chunk['section']}\n{chunk['text']}")  # tiêu đề giúp mục ngắn rõ nghĩa
+            passages.append(embed_text(doc, chunk))
 
     name = embedder_name(embedder)
     chunk_ids = [c["chunk_id"] for c in chunks]
