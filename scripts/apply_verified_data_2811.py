@@ -178,6 +178,12 @@ UPDATES = [
     ("hue-diem-phung-thi", "is_outdoor", 0, INDOOR_MUSEUM),
     ("hue-lang-khai-dinh", "walking_level", "high", KIENTHUC_KHAI_DINH),
     ("hue-cau-thanh-toan", "tags", ["history", "riverside"], TUOITRE_THANH_TOAN),
+    (
+        "hue-dien-thai-hoa",
+        "tags",
+        ["history", "included_in:hue-dai-noi"],
+        (FEE_NQ22[0], FEE_NQ22[1], "Không có vé riêng; điện nằm trong Hoàng thành, vé Đại Nội đã gồm → UI ghi 'Đã gồm vé Đại Nội'"),
+    ),
 ]
 
 

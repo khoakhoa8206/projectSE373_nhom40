@@ -26,7 +26,7 @@
 | Ma trận 900 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 25/10/2026 |
 | Ảnh 25 POI | Wikimedia Commons | CC0 / PD / CC BY / CC BY-SA theo từng ảnh | Hiển thị kèm tác giả + giấy phép (`poi_images.csv`) | 09/11/2026 |
 | Giá vé Đại Nội 200.000, lăng Tự Đức/Khải Định 150.000 | Tuổi Trẻ 15/08/2025 + Báo Văn hoá 27/12/2025 (NQ 55/2025 giữ nguyên mức từng điểm) | Trích dữ kiện | Giá vé người lớn | 25/10/2026 |
-| Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần) | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |
+| Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần; tag `included_in:hue-dai-noi` → UI/verify ghi "Đã gồm vé Đại Nội", không ghi "Miễn phí") | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Bảo tàng Hồ Chí Minh miễn phí; Bảo tàng Mỹ thuật Huế (Điềm Phùng Thị) 30.000 | Cổng TTĐT TP Huế, mục Hue Museums (cập nhật 06/09/2023) | Trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Chùa Thiên Mụ miễn phí | Lonely Planet | Trích dữ kiện | 0đ (UI hiện "Miễn phí") | 28/11/2026 |
 | Giờ chùa Thiên Mụ `Mo-Su 08:00-18:00` | Giao của 7 nguồn du lịch (8h/6h/5h mở – 18h đóng); **không có thông báo chính thức** | Trích dữ kiện | Khung mọi nguồn đều cho là mở; ghi rõ độ tin cậy thấp hơn nguồn nhà nước | 28/11/2026 |

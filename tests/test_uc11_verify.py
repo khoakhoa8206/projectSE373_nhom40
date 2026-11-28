@@ -231,3 +231,17 @@ def test_fmt_free_price_says_free_not_zero():
 
     assert fmt("adult_price", 0, "vi") == "miễn phí" and fmt("adult_price", 0, "en") == "free"
     assert fmt("adult_price", 50000, "vi") == "50.000đ"
+
+
+def test_included_ticket_label_not_free(tmp_path, monkeypatch):
+    """Điện Thái Hoà 0đ vì đã gồm vé Đại Nội: sửa claim giá phải nói 'đã gồm', không nói 'miễn phí'."""
+    from agent.db.init import init_db
+    from agent.src.nodes.verify import included_in
+    from scripts import load_destination
+
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "t.db"))
+    init_db()
+    monkeypatch.setattr("sys.argv", ["load_destination.py", "hue", "--complete"])
+    load_destination.main()
+    assert included_in("hue-dien-thai-hoa") == "đã gồm trong vé Đại Nội Huế"
+    assert included_in("hue-chua-thien-mu") is None

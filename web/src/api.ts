@@ -78,6 +78,8 @@ export type Slot = {
   name_en?: string | null;
   lat: number | null;
   lon: number | null;
+  /** JSON list tag của POI (vd "included_in:hue-dai-noi"); backend cũ có thể không gửi. */
+  poi_tags?: string | null;
 };
 
 export type Itinerary = {

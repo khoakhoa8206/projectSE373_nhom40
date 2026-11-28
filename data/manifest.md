@@ -33,7 +33,7 @@ không coi ngày tải 25/10 là ngày bản đồ được cập nhật.
 |---|---|
 | osm_snapshot.json | e2b86d2e4cc6160ac67438affbfd752aacd11ccb53decf87d49318fc6c89fdc4 |
 | poi_images.csv | 9cf24d9b05bad0ae8c47379cd8c23d8fea087467f50cd6a8aa591464f3b1b60e |
-| poi.csv | e0854285193b93877147b7c4c6da08f2fc03032ea21d7e6de855499efde38f2d |
+| poi.csv | 1d40eaf0f6e18326da88a8e90eb16482b2f790d058c4d3999e9fa4fe7addd0a1 |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
 | routing_provenance.json | 0a1b4bb9ff94a4843c0b5fab65ca3368e7b7bf5cfc0d97a3aded108d68d823db |
 | travel_matrix.csv | 8f9cf8ad2557e3239231551f6ea239a75bf13c43bfa72e46a005359c2a33dd2e |

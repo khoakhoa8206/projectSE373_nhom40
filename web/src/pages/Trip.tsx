@@ -6,7 +6,7 @@ import ApprovalCard from "../components/ApprovalCard";
 import MapView, { DAY_COLORS } from "../MapView";
 import { getLang, poiName, t } from "../i18n";
 import { distanceM, nearestPoi, useSessionLocation } from "../location";
-import { ClaimBadge, Empty, go, interest, localIso, Photo, Skeleton, vnd } from "../ui";
+import { ClaimBadge, Empty, freeLabel, go, interest, localIso, Photo, Skeleton, vnd } from "../ui";
 import { status } from "./Plan";
 
 const TABS = [["plan", ["Lịch trình", "Itinerary"]], ["review", ["Review", "Review"]], ["claims", ["Kiểm chứng", "Fact check"]],
@@ -182,7 +182,7 @@ function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell:
                       <p className="small">{s.activity}</p>
                       <div className="tags">
                         {s.travel_minutes_from_prev != null && <span className="tag">{s.travel_minutes_from_prev} {t("phút di chuyển", "min travel")}</span>}
-                        {s.cost_vnd != null && !priceWrong && <span className="tag">{s.cost_vnd === 0 ? t("Miễn phí", "Free") : vnd(s.cost_vnd)}</span>}
+                        {s.cost_vnd != null && !priceWrong && <span className="tag">{s.cost_vnd === 0 ? freeLabel(s.poi_tags) : vnd(s.cost_vnd)}</span>}
                         {s.cost_source === "unverified" && <span className="tag warn">{t("chưa có giá", "no price yet")}</span>}
                         {s.hours_status === "unverified" && <span className="tag warn">{t("giờ chưa xác minh", "hours not verified")}</span>}
                         {claims.filter((c) => c.status !== "unverified").map((c, i) => <ClaimBadge key={i} c={c} />)}

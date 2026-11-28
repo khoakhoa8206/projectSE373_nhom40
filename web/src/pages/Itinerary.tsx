@@ -2,7 +2,7 @@ import { useState } from "react";
 import type { Claim, Itinerary, Slot } from "../api";
 import { poiName, t } from "../i18n";
 import MapView, { DAY_COLORS } from "../MapView";
-import { ClaimBadge, Empty, vnd as money } from "../ui";
+import { ClaimBadge, Empty, freeLabel, vnd as money } from "../ui";
 
 /** Nhãn kiểm chứng (UC-11, ClaimBadge của P4) chỉ cho slot có giờ hoặc giá; claim "unverified" đã có tag cảnh báo riêng. */
 function badgesFor(slot: Slot, claims: Claim[]) {
@@ -19,7 +19,7 @@ function SlotRow({ slot, claims }: { slot: Slot; claims: Claim[] }) {
       <div className="title">{poiName(slot) || t("Tự do / nghỉ", "Free time / rest")}</div>
       <p>{slot.activity}</p>
       <div className="tags">
-        {slot.cost_vnd === null ? <span className="tag warn">{t("Chưa có giá", "No price yet")}</span> : !priceWrong && <span className="tag">{slot.cost_vnd === 0 ? t("Miễn phí", "Free") : money(slot.cost_vnd)}</span>}
+        {slot.cost_vnd === null ? <span className="tag warn">{t("Chưa có giá", "No price yet")}</span> : !priceWrong && <span className="tag">{slot.cost_vnd === 0 ? freeLabel(slot.poi_tags) : money(slot.cost_vnd)}</span>}
         {slot.hours_status === "unverified" && <span className="tag warn">{t("Giờ mở cửa chưa xác minh", "Opening hours not verified")}</span>}
         {slot.travel_minutes_from_prev !== null && <span className="tag">{slot.travel_minutes_from_prev} {t("phút di chuyển", "min travel")}</span>}
         {badges.map((c, i) => <ClaimBadge key={i} c={c} />)}
