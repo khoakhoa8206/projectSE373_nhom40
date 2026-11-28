@@ -58,3 +58,30 @@ Kiểm thêm trên kho thật (đọc chunk bằng `ingest.parse_sections` / `bu
 | `qa-26` | Khác ngôn ngữ; **gold chưa đủ** | Top-1 am-thuc-vi §Bún bò Huế (0,817) cũng nói về nước dùng → trả lời được, nhưng không nằm trong gold |
 | `qa-29` | **Câu hỏi chung chung** (“ngôi chùa này”) + bản dịch và review chiếm chỗ | Lọc theo POI đúng, nhưng không có từ nào để chọn §Tổng quan; 2/5 là review hư cấu |
 | `qa-32` | **So sánh 2 đối tượng** trong 1 truy vấn | 1 vector cho cả câu nghiêng về lăng nêu trước (Tự Đức); Khải Định chỉ có §Lối vào |
+
+## 3. Tổng hợp theo nguyên nhân và hướng sửa
+
+| Nguyên nhân | Câu | Hướng sửa (từ rẻ đến đắt) | Ticket |
+|---|---|---|---|
+| Tên riêng bị lấn át | 01, 09 (+ 23, 25) | Tìm từ khoá BM25 (FTS5 có sẵn trong SQLite) gộp với vector bằng RRF | W10-P3-5 |
+| Khác ngôn ngữ | 21, 23, 24, 25, 26 | BM25 khớp tên tiếng Việt có sẵn trong tài liệu tiếng Anh; chưa đủ thì xếp hạng vector riêng cho từng ngôn ngữ tài liệu | W10-P3-5 |
+| Đúng tài liệu, sai mục | 17, 21, 22, 29 | Hybrid cộng điểm cho mục khớp từ khoá; còn sót thì rerank (cross-encoder) top-20 | W10-P3-5, rerank nếu < 0,8 |
+| Review hư cấu chiếm chỗ | 21, 22, 24, 29 | Không dùng review làm dữ kiện (`<document … untrusted>`, `is_fictional`) | W11-P3-1 |
+| So sánh 2 đối tượng | 32 | Hybrid (2 danh sách bù nhau); sau đó tách 1 truy vấn cho mỗi đối tượng | W10-P3-5, sau |
+| Gold chưa đủ | 26 | Giữ nguyên gold trong Phase 3 để số trước/sau so được với nhau; ghi chú khi báo cáo | — |
+| Mục quá dài | 0 câu | Không cần sửa: mọi mục gold ≤ 310 ký tự | — |
+
+Thứ tự làm theo kế hoạch nhóm: (a) ghép tiêu đề + mục: đã có từ W8, W10-P3-4 đo đối chứng không ghép để biết bước này
+đóng góp bao nhiêu → (b) hybrid FTS5 + RRF (W10-P3-5), đo lại sau mỗi lần thử, ghi trong bảng “Lịch sử Recall@5” của
+`evals/uc03/README.md` → (c) rerank chỉ khi vẫn < 0,8.
+
+## 4. Failure mode của truy xuất (dùng cho báo cáo phần 6)
+
+| Lỗi | Phát hiện bằng gì | Giảm rủi ro thế nào | Còn lọt khi nào |
+|---|---|---|---|
+| Không lấy được đoạn chứa tên riêng | `recall.py`: Recall@5 theo nhóm + danh sách câu trượt | BM25 trên văn bản đã gập dấu (`Điềm` = `Diem`) gộp RRF với vector | Hai ngôn ngữ gọi khác hẳn nhau (“Imperial City” ↔ “Đại Nội”, “Meridian Gate” ↔ “Ngọ Môn”) |
+| Hỏi một ngôn ngữ, đáp án ở ngôn ngữ kia | Recall nhóm `cross_en_vi`, `cross_vi_en` | BM25 khớp tên riêng xuất hiện ở cả hai bản; xếp hạng vector theo từng ngôn ngữ (nếu cần) | Câu hỏi không có tên riêng, chỉ có từ chung (“toppings”, “broth”) |
+| Đúng tài liệu, sai mục | Recall khớp theo `(doc_id, section)`; `keyword_hit` trong eval | Hybrid; rerank cross-encoder (bước c) | Tên mục và câu hỏi khác ngôn ngữ, không trùng từ nào |
+| Review hư cấu chiếm chỗ hoặc bị dùng làm dữ kiện | Đếm review trong top-5; `injection_ok` trong eval | `hu_cau="1"` trong prompt, W11-P3-1 bọc `<document … untrusted>` | Review đứng đầu vẫn chiếm 1 trong 5 chỗ của tài liệu thật |
+| Truy xuất trượt → LLM trả “ngoài kho” dù kho có đáp án | `out_of_kb_ok` của eval UC-03 (6/44 case ngày 09/11) | Tăng recall (các dòng trên); không hạ ngưỡng để tránh bịa | Đoạn đúng có cosine < `KB_MIN_SCORE` (0,35) bị lọc trước khi tới LLM |
+| Câu ngoài kho nhưng có đoạn gần nghĩa điểm cao (`qa-39` lăng Minh Mạng: 0,817) | Điểm top-1 của 8 câu ngoài kho trong `recall.py` | Không dựa vào ngưỡng: LLM đánh dấu `out_of_kb` + validator trích dẫn kiểm quote | Đoạn gần nghĩa chứa câu na ná đáp án, LLM trích đúng chữ nhưng sai ngữ cảnh |
