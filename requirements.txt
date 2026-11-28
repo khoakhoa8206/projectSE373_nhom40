@@ -11,3 +11,4 @@ numpy==2.5.4
 fastembed==0.9.1
 ruff==0.17.2
 pytest==9.1.1
+mcp==1.30.0
