@@ -28,7 +28,8 @@
 | Giá vé Đại Nội 200.000, lăng Tự Đức/Khải Định 150.000 | Tuổi Trẻ 15/08/2025 + Báo Văn hoá 27/12/2025 (NQ 55/2025 giữ nguyên mức từng điểm) | Trích dữ kiện | Giá vé người lớn | 25/10/2026 |
 | Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần) | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Bảo tàng Hồ Chí Minh miễn phí; Bảo tàng Mỹ thuật Huế (Điềm Phùng Thị) 30.000 | Cổng TTĐT TP Huế, mục Hue Museums (cập nhật 06/09/2023) | Trích dữ kiện | Giá vé người lớn | 28/11/2026 |
-| Chùa Thiên Mụ miễn phí | Lonely Planet | Trích dữ kiện | 0đ | 28/11/2026 |
+| Chùa Thiên Mụ miễn phí | Lonely Planet | Trích dữ kiện | 0đ (UI hiện "Miễn phí") | 28/11/2026 |
+| Giờ chùa Thiên Mụ `Mo-Su 08:00-18:00` | Giao của 7 nguồn du lịch (8h/6h/5h mở – 18h đóng); **không có thông báo chính thức** | Trích dữ kiện | Khung mọi nguồn đều cho là mở; ghi rõ độ tin cậy thấp hơn nguồn nhà nước | 28/11/2026 |
 | Trường Quốc Học miễn phí | VTC News 31/08/2026 | Trích dữ kiện | 0đ | 28/11/2026 |
 | Giờ Đại Nội, Điện Thái Hoà, lăng Tự Đức, lăng Khải Định, Bảo tàng Cổ vật: `Mo-Su 07:00-17:00` | Trung tâm BTDT Cố đô Huế, mục "Thời gian mở/đóng cửa" (TB 554/TB-BTDT): hè 6h30–17h30, đông 7h00–17h00 | Trích dữ kiện | Ghi khung 07:00–17:00 vì đúng cả 2 mùa (parser chưa hỗ trợ giờ theo mùa) | 28/11/2026 |
 | Giờ Bảo tàng Hồ Chí Minh: `Tu-Su 08:00-11:30, 13:00-17:00` (nghỉ thứ Hai) | bthcm.hue.gov.vn (trang chính thức) | Trích dữ kiện | 2 trang của bảo tàng ghi sáng 07:30 và 08:00 → lấy 08:00 (chặt hơn) | 28/11/2026 |
@@ -52,7 +53,7 @@ và kết quả ghi rõ "policy loại khỏi gợi ý, không phải xác nhậ
 
 | Dữ liệu | Lý do |
 |---|---|
-| Giờ chùa Thiên Mụ, Báo Quốc, Diệu Đế | Chỉ có blog/hướng dẫn, các nguồn mâu thuẫn (7:00–17:30, 8:00–18:00, "cả ngày"); chùa đang hoạt động, không có thông báo chính thức |
+| Giờ chùa Báo Quốc, Diệu Đế | Chỉ có blog/hướng dẫn, mâu thuẫn; không có thông báo chính thức |
 | Giá chùa Báo Quốc, Diệu Đế, làng hương Thủy Xuân, cầu ngói Thanh Toàn | Chỉ có blog nói "miễn phí"; chưa tìm được nguồn chính thức/báo chí |
 | Quốc Tử Giám | **Đang hạ giải trùng tu** (Báo Văn hoá 25/04/2026, dự án > 108 tỉ, Bảo tàng Lịch sử đã dời đi đầu 2025). Đề nghị nhóm cân nhắc loại khỏi gợi ý hoặc gắn cảnh báo — cần P1 quyết (đổi schema/tag) |
 | Viện Cơ Mật – Tam Toà | Trụ sở Trung tâm BTDT; tin 15/12/2025 chỉ nói *dự kiến* mở miễn phí làm không gian sáng tạo; có tổ chức triển lãm theo đợt. Chưa có giờ/giá cố định |

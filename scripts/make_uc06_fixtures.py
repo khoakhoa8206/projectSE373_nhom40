@@ -257,7 +257,7 @@ CASES = [
         profile("2026-12-10", days=2),
         [
             (1, "08:00", "10:30", "hue-dai-noi", "Đại Nội"),
-            (2, "07:00", "08:30", "hue-chua-thien-mu", "Chùa Thiên Mụ"),
+            (2, "08:00", "08:35", "hue-chua-thien-mu", "Chùa Thiên Mụ"),
             (2, "08:45", "10:00", "hue-dai-noi", "Đại Nội lần 2"),
             (2, "10:15", "11:15", "hue-bao-tang-co-vat", "Bảo tàng Cổ vật"),
             (2, "13:00", "14:00", "hue-bao-tang-ho-chi-minh", "Bảo tàng Hồ Chí Minh"),

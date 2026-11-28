@@ -19,7 +19,7 @@ function SlotRow({ slot, claims }: { slot: Slot; claims: Claim[] }) {
       <div className="title">{poiName(slot) || t("Tự do / nghỉ", "Free time / rest")}</div>
       <p>{slot.activity}</p>
       <div className="tags">
-        {slot.cost_vnd === null ? <span className="tag warn">{t("Chưa có giá", "No price yet")}</span> : !priceWrong && <span className="tag">{money(slot.cost_vnd)}</span>}
+        {slot.cost_vnd === null ? <span className="tag warn">{t("Chưa có giá", "No price yet")}</span> : !priceWrong && <span className="tag">{slot.cost_vnd === 0 ? t("Miễn phí", "Free") : money(slot.cost_vnd)}</span>}
         {slot.hours_status === "unverified" && <span className="tag warn">{t("Giờ mở cửa chưa xác minh", "Opening hours not verified")}</span>}
         {slot.travel_minutes_from_prev !== null && <span className="tag">{slot.travel_minutes_from_prev} {t("phút di chuyển", "min travel")}</span>}
         {badges.map((c, i) => <ClaimBadge key={i} c={c} />)}

@@ -36,6 +36,7 @@ export function hoursText(h: string | null) {
 }
 
 export function priceText(p: Poi) {
+  if (p.ticket_price_vnd === 0) return t("Miễn phí vào cửa", "Free entry");
   if (p.ticket_price_vnd != null) return t(`Vé ${vnd(p.ticket_price_vnd)} mỗi người`, `Ticket ${vnd(p.ticket_price_vnd)} per person`);
   return p.category === "attraction" ? t("Giá vé chưa xác minh", "Ticket price not verified") : t("Giá chưa xác minh", "Price not verified");
 }

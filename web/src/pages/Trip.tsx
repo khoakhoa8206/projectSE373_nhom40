@@ -182,7 +182,7 @@ function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell:
                       <p className="small">{s.activity}</p>
                       <div className="tags">
                         {s.travel_minutes_from_prev != null && <span className="tag">{s.travel_minutes_from_prev} {t("phút di chuyển", "min travel")}</span>}
-                        {s.cost_vnd != null && !priceWrong && <span className="tag">{vnd(s.cost_vnd)}</span>}
+                        {s.cost_vnd != null && !priceWrong && <span className="tag">{s.cost_vnd === 0 ? t("Miễn phí", "Free") : vnd(s.cost_vnd)}</span>}
                         {s.cost_source === "unverified" && <span className="tag warn">{t("chưa có giá", "no price yet")}</span>}
                         {s.hours_status === "unverified" && <span className="tag warn">{t("giờ chưa xác minh", "hours not verified")}</span>}
                         {claims.filter((c) => c.status !== "unverified").map((c, i) => <ClaimBadge key={i} c={c} />)}

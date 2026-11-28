@@ -102,6 +102,16 @@ INDOOR_MUSEUM = (
     "Cổng TTĐT TP Huế liệt kê là bảo tàng công lập (trưng bày trong nhà) → is_outdoor=0",
 )
 
+THIEN_MU_HOURS = (
+    "https://mia.vn/cam-nang-du-lich/kham-pha-chua-thien-mu-linh-thieng-va-co-kinh-nhat-co-do-hue-2262",
+    "fact-cited (đối chiếu nhiều nguồn du lịch; KHÔNG có thông báo chính thức của chùa)",
+    (
+        "Giao của 7 nguồn du lịch xem 28/11/2026: 8h-18h (mia.vn, tourismcantho.vn, banhlochuebavan.com,"
+        " vietluxtour.com), 6h-18h (datviettour.com.vn, daivietourist.vn), 5h-18h (tauvinhhalong.com)."
+        " Ghi 08:00-18:00 = khung mọi nguồn đều cho là mở. Chùa đang hoạt động tôn giáo, giờ có thể đổi ngày lễ."
+    ),
+)
+
 # ---------------------------------------------------------------- cập nhật: (poi_id, trường, giá trị, nguồn)
 UPDATES = [
     # Giờ mở cửa — Quần thể di tích do Trung tâm BTDT Cố đô Huế quản lý
@@ -111,6 +121,7 @@ UPDATES = [
     ("hue-lang-khai-dinh", "opening_hours", "Mo-Su 07:00-17:00", HOURS_TTBTDT),
     ("hue-bao-tang-co-vat", "opening_hours", "Mo-Su 07:00-17:00", HOURS_TTBTDT),
     ("hue-bao-tang-ho-chi-minh", "opening_hours", "Tu-Su 08:00-11:30, 13:00-17:00", BTHCM),
+    ("hue-chua-thien-mu", "opening_hours", "Mo-Su 08:00-18:00", THIEN_MU_HOURS),
     ("hue-diem-phung-thi", "opening_hours", "Tu-Su 07:30-11:30, 13:30-17:00", OSM_FIX_DIEM_PHUNG_THI),
     # Giá vé người lớn
     ("hue-bao-tang-co-vat", "ticket_price_vnd", 50000, FEE_NQ22),

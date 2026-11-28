@@ -1,7 +1,7 @@
 # P2 · Phase 3 handoff (28/11/2026) — đối chiếu `P2_EnnKhang_2811.md` + `du_lieu_can_tim.md`
 
 Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Trạng thái repo lúc rà: `main` = commit `33935d3`
-(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **622 passed** (trước khi sửa: 484), không gọi LLM thật.
+(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **624 passed** (trước khi sửa: 484), không gọi LLM thật.
 
 ## 1. Bảng ticket
 
@@ -35,13 +35,14 @@ Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Tr
 | hue-dien-thai-hoa | ticket_price_vnd | 0 (đã gồm vé Đại Nội) | NQ 22/2022 |
 | hue-diem-phung-thi | ticket_price_vnd | 30000 | hue.gov.vn mục Hue Museums (06/09/2023) |
 | hue-bao-tang-ho-chi-minh | ticket_price_vnd | 0 | hue.gov.vn mục Hue Museums |
-| hue-chua-thien-mu | ticket_price_vnd | 0 | Lonely Planet |
+| hue-chua-thien-mu | ticket_price_vnd | 0 → UI hiện "Miễn phí" | Lonely Planet |
+| hue-chua-thien-mu | opening_hours | `Mo-Su 08:00-18:00` | giao 7 nguồn du lịch (không có thông báo chính thức) |
 | hue-bia-quoc-hoc | ticket_price_vnd | 0 | VTC News 31/08/2026 |
 | 5 điểm ngoài trời / 3 bảo tàng | is_outdoor | 1 / 0 | UNESCO WHC 678, hue.gov.vn, Tuổi Trẻ |
 | hue-lang-khai-dinh | walking_level | high (127 bậc) | Báo Kiến Thức |
 | hue-cau-thanh-toan | tags | + `riverside` | Tuổi Trẻ (cầu bắc qua sông Như Ý) |
 
-**Cố ý KHÔNG nhập** (blog mâu thuẫn / chưa có nguồn chính thức / schema chưa hỗ trợ): giờ Thiên Mụ, Báo Quốc, Diệu Đế;
+**Cố ý KHÔNG nhập** (blog mâu thuẫn / chưa có nguồn chính thức / schema chưa hỗ trợ): giờ Báo Quốc, Diệu Đế;
 giá Báo Quốc, Diệu Đế, Thủy Xuân, cầu ngói; giá 10 quán ăn; giá 5 khách sạn (chưa có cột giá phòng/đêm); vé liên tuyến
 (có nguồn: 420k/530k/600k nhưng chưa có bảng); `avg_visit_minutes`; ảnh (P4). Chi tiết: `report/ch_data.md` mục 4.4.
 
@@ -64,7 +65,7 @@ Dữ liệu mới làm đổi đáp án đúng, không phải sửa để test "
 ```powershell
 .venv\Scripts\activate
 pip install -r requirements.txt            # thêm mcp==1.30.0
-ruff check . ; pytest -q                   # kỳ vọng 622 passed
+ruff check . ; pytest -q                   # kỳ vọng 624 passed
 python -m scripts.apply_verified_data_2811  # idempotent, hash manifest tự cập nhật
 python -m scripts.make_uc06_fixtures        # sinh lại 11 lịch trình lỗi UC-06
 python -m agent.src.mcp.client --list       # 5 tool OK

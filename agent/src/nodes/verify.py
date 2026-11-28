@@ -502,6 +502,8 @@ def fmt(attribute, value, lang="vi"):
     vi = lang == "vi"
     if value == "closed":
         return "đóng cửa" if vi else "closed"
+    if attribute == "adult_price" and value == 0:
+        return "miễn phí" if vi else "free"
     if attribute == "adult_price":
         return f"{value:,}".replace(",", ".") + "đ" if vi else f"{value:,} VND"
     if attribute in ("temp_min_c", "temp_max_c", "precip_mm", "distance_m"):
