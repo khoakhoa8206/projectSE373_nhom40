@@ -1,26 +1,42 @@
 import { useState } from "react";
-import type { Itinerary, Slot } from "../api";
+import type { Claim, Itinerary, Slot } from "../api";
 import { poiName, t } from "../i18n";
 import MapView, { DAY_COLORS } from "../MapView";
-import { vnd as money } from "../ui";
+import { ClaimBadge, Empty, vnd as money } from "../ui";
 
-function SlotRow({ slot }: { slot: Slot }) {
+/** Nhãn kiểm chứng (UC-11, ClaimBadge của P4) chỉ cho slot có giờ hoặc giá; claim "unverified" đã có tag cảnh báo riêng. */
+function badgesFor(slot: Slot, claims: Claim[]) {
+  return claims.filter((c) => c.target_id === slot.slot_id && c.status !== "unverified"
+    && (c.claim_type === "opening_hours" || c.claim_type === "price"));
+}
+
+function SlotRow({ slot, claims }: { slot: Slot; claims: Claim[] }) {
+  const badges = badgesFor(slot, claims);
+  const priceWrong = badges.some((c) => c.claim_type === "price" && c.status === "contradicted");
   return <li className="slot">
     <div className="time">{slot.start_time}–{slot.end_time}</div>
     <div>
       <div className="title">{poiName(slot) || t("Tự do / nghỉ", "Free time / rest")}</div>
       <p>{slot.activity}</p>
       <div className="tags">
-        {slot.cost_vnd === null ? <span className="tag warn">{t("Chưa có giá", "No price yet")}</span> : <span className="tag">{money(slot.cost_vnd)}</span>}
+        {slot.cost_vnd === null ? <span className="tag warn">{t("Chưa có giá", "No price yet")}</span> : !priceWrong && <span className="tag">{money(slot.cost_vnd)}</span>}
         {slot.hours_status === "unverified" && <span className="tag warn">{t("Giờ mở cửa chưa xác minh", "Opening hours not verified")}</span>}
         {slot.travel_minutes_from_prev !== null && <span className="tag">{slot.travel_minutes_from_prev} {t("phút di chuyển", "min travel")}</span>}
+        {badges.map((c, i) => <ClaimBadge key={i} c={c} />)}
       </div>
       {slot.note && <p className="muted small">{slot.note}</p>}
     </div>
   </li>;
 }
 
-export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
+export default function ItineraryPage({ itinerary, claims = [] }: { itinerary: Itinerary; claims?: Claim[] }) {
+  if (!itinerary.slots.length) {
+    return <section className="itinerary phase2-itinerary">
+      <Empty title={t("Lịch trình chưa có hoạt động nào", "The itinerary has no activities yet")}>
+        <p className="muted">{t("Agent chưa xếp được điểm nào thoả ràng buộc. Hãy nới ngân sách/nhịp đi hoặc gửi thêm yêu cầu.", "The agent could not place any stop within your constraints. Loosen the budget/pace or send more details.")}</p>
+      </Empty>
+    </section>;
+  }
   const days = [...new Set(itinerary.slots.map((slot) => slot.day_index))].sort((a, b) => a - b);
   const [selected, setSelected] = useState(days[0]);
   const active = days.includes(selected) ? selected : days[0];
@@ -53,7 +69,7 @@ export default function ItineraryPage({ itinerary }: { itinerary: Itinerary }) {
     </div>
     <div role="tabpanel" id={`day-panel-${active}`} aria-labelledby={`day-tab-${active}`}>
       <h3>{slots[0]?.slot_date}</h3>
-      <ul className="slots-list">{slots.map((slot) => <SlotRow key={slot.slot_id} slot={slot} />)}</ul>
+      <ul className="slots-list">{slots.map((slot) => <SlotRow key={slot.slot_id} slot={slot} claims={claims} />)}</ul>
     </div>
     <MapView slots={itinerary.slots} pois={[]} />
     <p className="muted small">{t("Đường liền là đường đi thực tế bằng ô tô (định tuyến OSRM trên dữ liệu OSM). Nét đứt: chưa lấy được tuyến, chỉ nối thẳng theo thứ tự tham quan.", "Solid lines are real driving routes (OSRM routing on OSM data). Dashed: route unavailable, straight line in visiting order.")}</p>
