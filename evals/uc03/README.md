@@ -45,6 +45,11 @@ hỏi đó). Dòng 08/11 là số đo Phase 2, đã có ghép tiêu đề + tên
 | 2026-11-08 18:07 | Phase 2: vector, có ghép tiêu đề + mục | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
 | 2026-11-29 09:16 | W10-P3-4 · không ghép tiêu đề (đối chứng) | **0.6389** | 0.6389 | 0.875 | 0.3333 | 0.3333 | 0.6667 | 0.0 |
 | 2026-11-29 09:16 | W10-P3-4 | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
+| 2026-11-29 14:12 | W10-P3-5 · vector | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
+| 2026-11-29 14:12 | W10-P3-5 · bm25 | **0.8194** | 0.8333 | 0.9375 | 0.6667 | 0.6667 | 0.6667 | 0.5 |
+| 2026-11-29 14:12 | W10-P3-5 · hybrid, pool 50 | **0.8611** | 0.8611 | 0.9375 | 0.8333 | 0.6667 | 0.6667 | 1.0 |
+| 2026-11-29 14:12 | W10-P3-5 · hybrid, vector theo từng ngôn ngữ | **0.875** | 0.8889 | 0.9375 | 0.8333 | 0.75 | 0.6667 | 1.0 |
+| 2026-11-29 14:12 | W10-P3-5 · hybrid (đang chạy) | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
 <!-- recall-history:end -->
 
 ## Truy xuất hybrid: vector + BM25 (W10-P3-5)
@@ -83,25 +88,25 @@ tiếng Việt, còn tên POI tiếng Anh trong `poi.csv` chưa thống nhất (
 ## Kết quả đo
 
 <!-- recall:start -->
-Đo lúc 2026-11-29 09:16 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho.
+Đo lúc 2026-11-29 14:12 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho · cấu hình đang chạy: **hybrid** (top-20 vector + top-20 BM25, RRF k=60).
 
-- **Recall@5 = 0.7083**, Hit@5 = 0.7222
-- Recall theo nhóm: comparison 0.5, cross_en_vi 0.5, cross_vi_en 0.3333, emergency 1.0, injection 1.0, poi 0.6667, same_lang 0.875
-- Điểm top-1: câu có gold {'n': 36, 'min': 0.4479, 'median': 0.7163}; câu ngoài kho {'n': 8, 'max': 0.8174, 'median': 0.6721}
+| Cách truy xuất | Recall@5 | Hit@5 | same_lang | cross_en_vi | cross_vi_en | poi | comparison |
+|---|---|---|---|---|---|---|---|
+| vector | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
+| bm25 | **0.8194** | 0.8333 | 0.9375 | 0.6667 | 0.6667 | 0.6667 | 0.5 |
+| hybrid | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
+| hybrid, pool 50 | **0.8611** | 0.8611 | 0.9375 | 0.8333 | 0.6667 | 0.6667 | 1.0 |
+| hybrid, vector theo từng ngôn ngữ | **0.875** | 0.8889 | 0.9375 | 0.8333 | 0.75 | 0.6667 | 1.0 |
+
+- **Recall@5 = 0.9167**, Hit@5 = 0.9167
+- Recall theo nhóm: comparison 1.0, cross_en_vi 0.8333, cross_vi_en 0.8333, emergency 1.0, injection 1.0, poi 0.6667, same_lang 1.0
+- Cosine cao nhất trong top-5 (điểm node thuyết minh so với `KB_MIN_SCORE`): câu có gold {'n': 36, 'min': 0.4407, 'median': 0.7135}; câu ngoài kho {'n': 8, 'max': 0.7283, 'median': 0.6721}; gold trong top-5 nhưng cosine < 0.35 (bị node lọc): 1
 
 Câu chưa lấy đủ gold trong top-5:
 
-- `uc03-qa-01` (same_lang) Chùa Thiên Mụ được xây dựng năm nào và do ai cho xây? → thiếu hue-chua-thien-mu-vi-01 §Khởi dựng và truyền thuyết; top-1: hue-tu-cam-thanh-vi-01 §Các công trình
-- `uc03-qa-09` (same_lang) Chùa Báo Quốc do ai dựng và vào năm nào? → thiếu hue-chua-bao-quoc-vi-01 §Khởi dựng; top-1: hue-tu-cam-thanh-vi-01 §Các công trình
 - `uc03-qa-17` (cross_en_vi) When was Kiến Trung Palace rebuilt after it was destroyed? → thiếu hue-dien-kien-trung-vi-01 §Bị phá hủy và xây dựng lại; top-1: hue-dien-kien-trung-vi-01 §Xây dựng thời Khải Định
-- `uc03-qa-21` (cross_en_vi) What toppings are put on Huế bánh bèo? → thiếu hue-banh-beo-vi-01 §Nhân phủ và nước chấm; top-1: hue-bun-bo-hue-en-01 §How it is served
-- `uc03-qa-22` (cross_en_vi) What is cơm hến usually served with? → thiếu hue-com-hen-vi-01 §Cách ăn; top-1: hue-com-hen-vi-01 §Thành phần
-- `uc03-qa-23` (cross_vi_en) Nhà điêu khắc Điềm Phùng Thị sinh năm nào và mất năm nào? → thiếu hue-diem-phung-thi-en-01 §Overview; top-1: hue-dien-kien-trung-vi-01 §Xây dựng thời Khải Định
-- `uc03-qa-24` (cross_vi_en) “Bảy mô-đun” trong điêu khắc của Điềm Phùng Thị là gì? → thiếu hue-diem-phung-thi-en-01 §The seven modules; top-1: hue-lang-khai-dinh-vi-01 §Cung Thiên Định
-- `uc03-qa-25` (cross_vi_en) Vườn quốc gia Bạch Mã được thành lập năm nào và rộng bao nhiêu? → thiếu hue-vuon-quoc-gia-bach-ma-en-01 §Protection history, hue-vuon-quoc-gia-bach-ma-en-01 §Overview; top-1: hue-ky-dai-vi-01 §Phần đài
-- `uc03-qa-26` (cross_vi_en) Nước dùng bún bò Huế được nấu từ những gì? → thiếu hue-bun-bo-hue-en-01 §Broth; top-1: hue-am-thuc-vi-01 §Bún bò Huế
-- `uc03-qa-29` (poi) Giới thiệu ngắn về ngôi chùa này. → thiếu hue-chua-bao-quoc-vi-01 §Tổng quan; top-1: hue-chua-bao-quoc-en-01 §Architecture
-- `uc03-qa-32` (comparison) Lăng Tự Đức và lăng Khải Định, lăng nào được khởi công trước? → thiếu hue-lang-khai-dinh-vi-01 §Xây dựng; top-1: hue-lang-tu-duc-vi-01 §Bố cục
+- `uc03-qa-25` (cross_vi_en) Vườn quốc gia Bạch Mã được thành lập năm nào và rộng bao nhiêu? → thiếu hue-vuon-quoc-gia-bach-ma-en-01 §Protection history, hue-vuon-quoc-gia-bach-ma-en-01 §Overview; top-1: hue-quoc-hoc-vi-01 §Thành lập
+- `uc03-qa-30` (poi) Tell me about this hall. → thiếu hue-dien-thai-hoa-en-01 §Overview; top-1: hue-dien-thai-hoa-en-01 §Coronation hall
 <!-- recall:end -->
 
 ### Phân tích số đo 08/11 (P3)
