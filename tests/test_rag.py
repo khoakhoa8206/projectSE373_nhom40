@@ -102,6 +102,45 @@ def test_ingest_repo_kb(real_kb, tmp_path):
     assert meta["model"] == FakeEmbedder.model_name and np.allclose(np.linalg.norm(vectors, axis=1), 1, atol=1e-5)
 
 
+class RecordingEmbedder(FakeEmbedder):
+    """Embedder giả ghi lại văn bản được đem đi embed."""
+
+    model_name = "fake-recording"
+
+    def __init__(self):
+        super().__init__()
+        self.texts = []
+
+    def __call__(self, texts):
+        self.texts.extend(texts)
+        return super().__call__(texts)
+
+
+def test_embed_text_has_title_and_section_but_stored_text_does_not(fake, tmp_path, monkeypatch):
+    """W10-P3-4: vector được tính trên "tiêu đề — mục" + nội dung; chunk lưu DB và trả cho LLM giữ nguyên nội dung mục."""
+    recorder = RecordingEmbedder()
+    monkeypatch.setattr(retriever, "EMBEDDER", recorder)
+    doc = row("hue-a-vi-01", title="Chùa Thiên Mụ")
+    kb = write_kb(tmp_path, [(doc, "# Chùa Thiên Mụ\n\n## Khởi dựng\nNăm 1601, chúa Nguyễn Hoàng cho dựng chùa.")])
+    ing.ingest(kb)
+    assert recorder.texts == ["Chùa Thiên Mụ — Khởi dựng\nNăm 1601, chúa Nguyễn Hoàng cho dựng chùa."]
+    assert repo.query("SELECT text FROM kb_chunks") == [{"text": "Năm 1601, chúa Nguyễn Hoàng cho dựng chùa."}]
+    result = retriever.retrieve_knowledge("Chùa Thiên Mụ dựng năm nào?")["results"][0]
+    assert result["text"] == "Năm 1601, chúa Nguyễn Hoàng cho dựng chùa." and result["section"] == "Khởi dựng"
+    assert recorder.texts[-1] == "Chùa Thiên Mụ dựng năm nào?"  # câu hỏi embed nguyên văn, không ghép gì
+
+
+def test_long_section_parts_all_carry_title_and_section(fake, tmp_path, monkeypatch):
+    """Mục dài bị cắt thành nhiều chunk: phần nào cũng mang tiêu đề + tên mục (phần sau vẫn biết thuộc địa danh nào)."""
+    recorder = RecordingEmbedder()
+    monkeypatch.setattr(retriever, "EMBEDDER", recorder)
+    body = "\n\n".join(f"Đoạn {i}: " + "chi tiết kiến trúc của điện. " * 12 for i in range(3))
+    ing.ingest(write_kb(tmp_path, [(row("hue-a-vi-01", title="Điện Thái Hòa"), f"## Kiến trúc\n{body}")]))
+    assert len(recorder.texts) == 3 and all(t.startswith("Điện Thái Hòa — Kiến trúc\n") for t in recorder.texts)
+    stored = [r["text"] for r in repo.query("SELECT text FROM kb_chunks ORDER BY chunk_index")]
+    assert [t.split("\n", 1)[1] for t in recorder.texts] == stored and not any("Điện Thái Hòa" in t for t in stored)
+
+
 def test_cross_lingual_english_question_finds_vietnamese_doc(real_kb):
     out = retriever.retrieve_knowledge("When was Kien Trung Palace rebuilt?")
     assert out["status"] == "ok" and len(out["results"]) == 5
