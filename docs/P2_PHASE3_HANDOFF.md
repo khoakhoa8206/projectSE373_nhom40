@@ -114,6 +114,12 @@ Xung đột chỉ có với nhánh **P4 chưa merge** `feat/W10-P4-6` (ảnh La 
    (`python -c "import hashlib;print(hashlib.sha256(open('data/destinations/hue/poi_images.csv','rb').read().replace(b'\\r\\n',b'\\n')).hexdigest())"`).
 4. `pytest -q` phải xanh (đã thử giải đúng cách trên: 632 passed).
 
-Thứ tự push đề xuất (mỗi nhánh 1 PR, base `main`, nhánh sau chứa nhánh trước): `feat/W11-P2-2` → `feat/W10-P2-3`
-→ `feat/W10-P2-2` → `feat/W10-P2-4-5` → `feat/W11-P2-3` → `feat/W11-P2-6` → `feat/W12-P2-1-draft`.
-Nếu nhóm muốn gọn: push mỗi `feat/W12-P2-1-draft` (chứa tất cả) thành 1 PR, mô tả liệt kê các ticket.
+**Push đề xuất: 1 nhánh `feat/P2-phase3` (chứa đủ 15 commit, mỗi commit ghi mã ticket) → 1 PR vào `main`.**
+Các nhánh `feat/W1x-P2-*` riêng lẻ trỏ vào commit giữa chuỗi, KHÔNG có các sửa sau (giờ Thiên Mụ/Diệu Đế, ảnh trùng,
+tách `price.ts` tránh xung đột với P4) → đừng push riêng nếu không rebase lại.
+
+```powershell
+git switch feat/P2-phase3
+python -m scripts.precheck_push          # phải ra "push được"
+git push -u origin feat/P2-phase3        # rồi mở PR trên GitHub, mô tả liệt kê ticket + mục 3 (file người khác bị sửa)
+```
