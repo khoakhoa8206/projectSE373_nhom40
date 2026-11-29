@@ -43,12 +43,14 @@ hỏi đó). Dòng 08/11 là số đo Phase 2, đã có ghép tiêu đề + tên
 | Thời điểm | Bước | Recall@5 | Hit@5 | same_lang | cross_en_vi | cross_vi_en | poi | comparison |
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-08 18:07 | Phase 2: vector, có ghép tiêu đề + mục | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
+| 2026-11-29 09:16 | W10-P3-4 · không ghép tiêu đề (đối chứng) | **0.6389** | 0.6389 | 0.875 | 0.3333 | 0.3333 | 0.6667 | 0.0 |
+| 2026-11-29 09:16 | W10-P3-4 | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
 <!-- recall-history:end -->
 
 ## Kết quả đo
 
 <!-- recall:start -->
-Đo lúc 2026-11-08 18:07 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho.
+Đo lúc 2026-11-29 09:16 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho.
 
 - **Recall@5 = 0.7083**, Hit@5 = 0.7222
 - Recall theo nhóm: comparison 0.5, cross_en_vi 0.5, cross_vi_en 0.3333, emergency 1.0, injection 1.0, poi 0.6667, same_lang 0.875
