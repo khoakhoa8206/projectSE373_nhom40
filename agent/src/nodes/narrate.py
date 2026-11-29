@@ -1,6 +1,7 @@
 """UC-03 (P3 · W9-P3-1): thuyết minh điểm tham quan Huế có trích dẫn, trả lời đúng ngôn ngữ người dùng.
 Graph: retrieve → (không có đoạn đủ điểm → finalize ngoài kho) → generate → check_citations → finalize.
 - retrieve: tool retrieve_knowledge (có poi_id thì lọc tài liệu của POI trước), giữ đoạn có score ≥ KB_MIN_SCORE.
+  Thứ tự đoạn theo hybrid (vector + BM25, gộp RRF); ngưỡng áp trên score = cosine nên không đổi thang khi thêm BM25.
 - generate: agent_loop không có tool, LLM nộp các ý {text, passage, quote}; đoạn kho được bọc như DỮ LIỆU.
 - check_citations: validator trích dẫn (W9-P3-2), sai thì cho LLM sửa 1 lần, vẫn sai thì bỏ ý.
 - finalize: code ghép “ý [doc_id §section]”, ghi messages + citations; không còn ý nào → đúng câu ngoài kho."""
@@ -83,7 +84,7 @@ def retrieve(state):
         results = _search(state, {"query": f"{name}: {query}" if name and state.get("question") else query, "k": k})
     passages = [r | {"pid": f"P{i}"} for i, r in enumerate((r for r in results if r["score"] >= threshold), 1)]
     repo.log_event(state["run_id"], "retrieve", "guardrail", name="kb_min_score",
-                   result={"threshold": threshold, "top_score": results[0]["score"] if results else None,
+                   result={"threshold": threshold, "top_score": max((r["score"] for r in results), default=None),
                            "kept": len(passages), "retrieved": len(results)})  # fmt: skip
     return {"query": query, "passages": passages, "out_of_kb": not passages}
 

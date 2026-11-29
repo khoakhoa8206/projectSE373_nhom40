@@ -167,7 +167,10 @@ def test_empty_kb_returns_no_results(fake, tmp_path):
 def test_results_shape_order_and_fictional_flag(real_kb):
     results = retriever.retrieve_knowledge("nhà hàng Sông Hương Xanh bún bò", k=3)["results"]
     assert len(results) == 3 and all(FIELDS <= set(r) for r in results)
-    assert [r["score"] for r in results] == sorted((r["score"] for r in results), reverse=True)
+    assert {r["match"] for r in results} <= {"vector", "bm25", "both"}
+    ranked = retriever.search("nhà hàng Sông Hương Xanh bún bò", k=3)  # thứ tự theo điểm gộp RRF, không theo cosine
+    assert [r["chunk_id"] for r in ranked] == [r["chunk_id"] for r in results]
+    assert [r["rrf"] for r in ranked] == sorted((r["rrf"] for r in ranked), reverse=True)
     review = next(r for r in results if r["doc_id"] == "hue-review-song-huong-xanh-vi-01")
     assert review["is_fictional"] is True and review["doc_type"] == "review"
     assert all(r["is_fictional"] is False for r in results if r["doc_id"] != review["doc_id"])
