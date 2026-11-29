@@ -95,3 +95,25 @@ python scripts/export_trace.py <run_id> --uc UC-02
 - Dữ liệu giờ theo mùa: parser chưa hỗ trợ mùa nên ghi khung 07:00–17:00 (an toàn, không xếp sai giờ). Muốn đúng hơn
   (6h30–17h30 mùa hè) cần mở rộng `opening_hours.py` + scorer cùng lúc — việc riêng, hỏi P1.
 - Vé trẻ em và vé liên tuyến chưa có trong schema → tổng chi phí là ước tính dư; đã ghi trong báo cáo.
+
+## 6. Trước khi push: tránh conflict
+
+```powershell
+python -m scripts.precheck_push     # fetch, so với main, merge thử với main + nhánh đồng đội, ruff/pytest/build
+```
+
+Kết quả kiểm 29/11 23:50: `main` trên GitHub **chưa đổi** từ `33935d3` (gốc của các nhánh P2) → merge vào main **sạch**.
+Xung đột chỉ có với nhánh **P4 chưa merge** `feat/W10-P4-6` (ảnh La Résidence + Thủy Xuân): `poi_images.csv`,
+`data/manifest.md`, và `docs/ai_usage.md` (ai cũng thêm dòng cuối bảng). Cách giải khi merge sau P4:
+
+1. `poi_images.csv`: giữ dòng của P2 (3 ảnh quán mới) **và** thêm 2 dòng mới của P4; bỏ dòng `hue-chay-thanh-lieu`
+   cũ của P4 (ảnh Gỏi cuốn, đang trùng Loving Hut).
+2. `docs/ai_usage.md`: giữ cả hai dòng.
+3. `data/manifest.md`: giữ mô tả dòng `poi_images.csv` của P4, thêm "3 ảnh quán thay 2026-11-29 do trùng", rồi
+   tính lại hash: `python -m scripts.apply_verified_data_2811` (hash poi.csv) và hash `poi_images.csv`
+   (`python -c "import hashlib;print(hashlib.sha256(open('data/destinations/hue/poi_images.csv','rb').read().replace(b'\\r\\n',b'\\n')).hexdigest())"`).
+4. `pytest -q` phải xanh (đã thử giải đúng cách trên: 632 passed).
+
+Thứ tự push đề xuất (mỗi nhánh 1 PR, base `main`, nhánh sau chứa nhánh trước): `feat/W11-P2-2` → `feat/W10-P2-3`
+→ `feat/W10-P2-2` → `feat/W10-P2-4-5` → `feat/W11-P2-3` → `feat/W11-P2-6` → `feat/W12-P2-1-draft`.
+Nếu nhóm muốn gọn: push mỗi `feat/W12-P2-1-draft` (chứa tất cả) thành 1 PR, mô tả liệt kê các ticket.
