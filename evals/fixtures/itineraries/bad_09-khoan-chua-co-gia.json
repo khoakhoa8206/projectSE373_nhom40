@@ -60,7 +60,7 @@
     "travel_minutes_from_prev": 5,
     "cost_vnd": null,
     "cost_source": "unverified",
-    "hours_status": "unverified",
+    "hours_status": "verified",
     "note": null,
     "progress": "planned"
    }

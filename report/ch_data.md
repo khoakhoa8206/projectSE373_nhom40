@@ -29,6 +29,7 @@
 | Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần; tag `included_in:hue-dai-noi` → UI/verify ghi "Đã gồm vé Đại Nội", không ghi "Miễn phí") | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Bảo tàng Hồ Chí Minh miễn phí; Bảo tàng Mỹ thuật Huế (Điềm Phùng Thị) 30.000 | Cổng TTĐT TP Huế, mục Hue Museums (cập nhật 06/09/2023) | Trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Chùa Thiên Mụ miễn phí | Lonely Planet | Trích dữ kiện | 0đ (UI hiện "Miễn phí") | 28/11/2026 |
+| Giờ chùa Diệu Đế `Mo-Su 08:00-18:00` | VinWonders 8h–18h; đối chiếu Google Maps 5h30–21h (chỉ tham khảo, không lưu dữ liệu Google vì điều khoản Google Maps) | Trích dữ kiện | Khung cả 2 nguồn đều cho là mở; độ tin cậy thấp hơn nguồn nhà nước | 29/11/2026 |
 | Giờ chùa Thiên Mụ `Mo-Su 08:00-18:00` | Giao của 7 nguồn du lịch (8h/6h/5h mở – 18h đóng); **không có thông báo chính thức** | Trích dữ kiện | Khung mọi nguồn đều cho là mở; ghi rõ độ tin cậy thấp hơn nguồn nhà nước | 28/11/2026 |
 | Trường Quốc Học miễn phí | VTC News 31/08/2026 | Trích dữ kiện | 0đ | 28/11/2026 |
 | Làng hương Thủy Xuân miễn phí | VnExpress (làng không thu phí tham quan) | Trích dữ kiện | 0đ | 28/11/2026 |
@@ -55,7 +56,7 @@ và kết quả ghi rõ "policy loại khỏi gợi ý, không phải xác nhậ
 
 | Dữ liệu | Lý do |
 |---|---|
-| Giờ chùa Báo Quốc, Diệu Đế, cầu ngói, làng Thủy Xuân | Báo Quốc: không nguồn nào ghi riêng; Diệu Đế: chỉ 1 blog (VinWonders 8h–18h); cầu ngói và làng hương là không gian mở, không có giờ cố định |
+| Giờ chùa Báo Quốc, cầu ngói, làng Thủy Xuân | Báo Quốc: không nguồn nào ghi riêng; cầu ngói và làng hương là không gian mở, không có giờ cố định |
 | Giá chùa Diệu Đế, cầu ngói Thanh Toàn | Không tìm được nguồn nào ghi rõ giá/miễn phí (Vietnam Airlines guide cũng không ghi) |
 | Quốc Tử Giám | **Đang hạ giải trùng tu** (Báo Văn hoá 25/04/2026, dự án > 108 tỉ, Bảo tàng Lịch sử đã dời đi đầu 2025). Đề nghị nhóm cân nhắc loại khỏi gợi ý hoặc gắn cảnh báo — cần P1 quyết (đổi schema/tag) |
 | Viện Cơ Mật – Tam Toà | Trụ sở Trung tâm BTDT; tin 15/12/2025 chỉ nói *dự kiến* mở miễn phí làm không gian sáng tạo; có tổ chức triển lãm theo đợt. Chưa có giờ/giá cố định |

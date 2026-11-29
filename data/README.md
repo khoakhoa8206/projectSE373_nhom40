@@ -54,7 +54,7 @@ way["access"="no"](16.43,107.53,16.49,107.64);
 - Giá: chỉ 3 vé lẻ người lớn có nguồn (Đại Nội 200.000, lăng Tự Đức 150.000, lăng Khải Định 150.000 VND;
   Tuổi Trẻ 15/08/2025, giá lẻ không đổi từ 2026 theo Báo Văn hóa), ghi theo trường trong `sources_licenses.csv`
   (`<poi_id>#ticket_price_vnd`). Còn lại **NULL**. Chạy lại `prepare_hue_data.py` sẽ xoá các giá trị bổ sung tay: chạy tiếp `python -m scripts.apply_verified_data_2811`
-  để nhập lại (đợt 28/11/2026: 8 giờ mở cửa, 8 giá, 8 is_outdoor, 1 walking_level, 1 tag; bảng nguồn ở `report/ch_data.md`).
+  để nhập lại (đợt 28/11/2026: 9 giờ mở cửa, 8 giá, 8 is_outdoor, 1 walking_level, 1 tag; bảng nguồn ở `report/ch_data.md`).
   Chỉ giữ opening_hours thật có trong nguồn; một số cú pháp chưa hỗ trợ sẽ trả unverified.
   Điện Thái Hoà là điểm con Đại Nội: không coi là vé độc lập hoặc đếm như một lần ghé riêng khi xếp lịch.
 

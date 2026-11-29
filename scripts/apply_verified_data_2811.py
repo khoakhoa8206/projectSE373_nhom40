@@ -123,6 +123,16 @@ VNTOURISM_BAO_QUOC = (
     "Bảng so sánh Thiên Mụ / Từ Hiếu / Báo Quốc: phí vào cửa đều miễn phí. Chùa đang hoạt động tôn giáo.",
 )
 
+DIEU_DE_HOURS = (
+    "https://vinwonders.com/vi/bai-viet-du-lich/danh-sach-18-ngoi-chua-hue/",
+    "fact-cited (hướng dẫn du lịch; KHÔNG có thông báo chính thức của chùa)",
+    (
+        "VinWonders (xem 28/11/2026): thời gian tham quan/chiêm bái 8h00-18h00. Đối chiếu Google Maps (Khang xem"
+        " 29/11/2026, chỉ tham khảo, không lưu dữ liệu Google): 05:30-21:00 mọi ngày. Ghi 08:00-18:00 = khung cả"
+        " hai nguồn đều cho là mở. Chùa đang hoạt động tôn giáo, giờ có thể đổi ngày lễ."
+    ),
+)
+
 # ---------------------------------------------------------------- cập nhật: (poi_id, trường, giá trị, nguồn)
 UPDATES = [
     # Giờ mở cửa — Quần thể di tích do Trung tâm BTDT Cố đô Huế quản lý
@@ -133,6 +143,7 @@ UPDATES = [
     ("hue-bao-tang-co-vat", "opening_hours", "Mo-Su 07:00-17:00", HOURS_TTBTDT),
     ("hue-bao-tang-ho-chi-minh", "opening_hours", "Tu-Su 08:00-11:30, 13:00-17:00", BTHCM),
     ("hue-chua-thien-mu", "opening_hours", "Mo-Su 08:00-18:00", THIEN_MU_HOURS),
+    ("hue-chua-dieu-de", "opening_hours", "Mo-Su 08:00-18:00", DIEU_DE_HOURS),
     ("hue-diem-phung-thi", "opening_hours", "Tu-Su 07:30-11:30, 13:30-17:00", OSM_FIX_DIEM_PHUNG_THI),
     # Giá vé người lớn
     ("hue-bao-tang-co-vat", "ticket_price_vnd", 50000, FEE_NQ22),

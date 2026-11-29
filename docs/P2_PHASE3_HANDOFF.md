@@ -1,7 +1,7 @@
 # P2 · Phase 3 handoff (28/11/2026) — đối chiếu `P2_EnnKhang_2811.md` + `du_lieu_can_tim.md`
 
 Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Trạng thái repo lúc rà: `main` = commit `33935d3`
-(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **628 passed** (trước khi sửa: 484), không gọi LLM thật.
+(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **629 passed** (trước khi sửa: 484), không gọi LLM thật.
 
 ## 1. Bảng ticket
 
@@ -37,6 +37,7 @@ Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Tr
 | hue-bao-tang-ho-chi-minh | ticket_price_vnd | 0 | hue.gov.vn mục Hue Museums |
 | hue-chua-thien-mu | ticket_price_vnd | 0 → UI hiện "Miễn phí" | Lonely Planet |
 | hue-chua-thien-mu | opening_hours | `Mo-Su 08:00-18:00` | giao 7 nguồn du lịch (không có thông báo chính thức) |
+| hue-chua-dieu-de | opening_hours | `Mo-Su 08:00-18:00` | VinWonders 8h–18h, đối chiếu Google Maps 5h30–21h |
 | hue-bia-quoc-hoc | ticket_price_vnd | 0 | VTC News 31/08/2026 |
 | hue-lang-huong-thuy-xuan | ticket_price_vnd | 0 | VnExpress |
 | hue-chua-bao-quoc | ticket_price_vnd | 0 | vietnamtourism.com (hướng dẫn du lịch) |
@@ -67,7 +68,7 @@ Dữ liệu mới làm đổi đáp án đúng, không phải sửa để test "
 ```powershell
 .venv\Scripts\activate
 pip install -r requirements.txt            # thêm mcp==1.30.0
-ruff check . ; pytest -q                   # kỳ vọng 628 passed
+ruff check . ; pytest -q                   # kỳ vọng 629 passed
 python -m scripts.apply_verified_data_2811  # idempotent, hash manifest tự cập nhật
 python -m scripts.make_uc06_fixtures        # sinh lại 11 lịch trình lỗi UC-06
 python -m agent.src.mcp.client --list       # 5 tool OK
