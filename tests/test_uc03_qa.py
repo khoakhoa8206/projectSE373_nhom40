@@ -117,3 +117,17 @@ def test_plain_embed_ablation_uses_content_only():
     doc, chunk = {"title": "Chùa Thiên Mụ"}, {"section": "Khởi dựng", "text": "Năm 1601 ..."}
     assert recall.plain_embed_text(doc, chunk) == "Năm 1601 ..."
     assert ing.embed_text(doc, chunk) == "Chùa Thiên Mụ — Khởi dựng\nNăm 1601 ..."
+
+
+def test_recall_compare_variants_and_threshold_check(fake_kb):
+    """W10-P3-5: --compare đo nhiều cách truy xuất trên cùng index; ghi hạng vector/BM25 và gold bị ngưỡng cosine lọc."""
+    cases = [c for c in CASES if c["gold"]][:4]
+    compared = {name: recall.evaluate(cases, **v) for name, v in recall.VARIANTS.items()}
+    assert set(compared) >= {"vector", "bm25", "hybrid"}
+    assert all(r["ranks"] and all(v is None for v, _ in r["ranks"]) for r in compared["bm25"]["cases"])
+    assert all(all(b is None for _, b in r["ranks"]) for r in compared["vector"]["cases"])
+    s = compared["hybrid"]["summary"]
+    assert s["gold_below_threshold"]["threshold"] == 0.35 and s["gold_below_threshold"]["n"] >= 0
+    table = recall.compare_table(compared)
+    assert table[0].startswith("| Cách truy xuất | Recall@5") and len(table) == 2 + len(recall.VARIANTS)
+    assert f"**{compared['bm25']['summary']['recall_at_k']}**" in table[3]

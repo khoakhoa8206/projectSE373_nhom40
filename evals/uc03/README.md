@@ -47,6 +47,39 @@ hỏi đó). Dòng 08/11 là số đo Phase 2, đã có ghép tiêu đề + tên
 | 2026-11-29 09:16 | W10-P3-4 | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
 <!-- recall-history:end -->
 
+## Truy xuất hybrid: vector + BM25 (W10-P3-5)
+
+Theo `docs/rag_failure_analysis.md`, 11 câu trượt ngày 08/11 chủ yếu do tên riêng bị lấn át và hỏi chéo ngôn ngữ, đúng
+chỗ tìm theo từ khoá làm tốt. `retriever.search()` giờ gộp 2 danh sách, cùng bộ lọc `lang`, `poi_id`:
+
+1. **Vector**: top-20 cosine như cũ (văn bản embed có tiêu đề + mục).
+2. **BM25**: bảng ảo FTS5 `kb_fts` (có sẵn trong SQLite, không thêm thư viện) trên tiêu đề, tên mục, nội dung đã
+   **gập dấu** (`fold()`: chữ thường, bỏ dấu, `đ` → `d`; FTS5 tự bỏ dấu nhưng không gập được `đ`). Truy vấn = các cụm 2 âm
+   tiết liền nhau (từ ghép: “bún bò”, “Thiên Mụ”) + các âm tiết không phải hư từ, nối OR; trọng số cột tiêu đề 3 · mục 2
+   · nội dung 1. `ingest` dựng lại bảng mỗi lần nạp; DB cũ chưa có bảng thì lần tìm đầu tự dựng; SQLite thiếu FTS5 thì
+   chỉ tìm bằng vector (có cảnh báo).
+3. **Gộp RRF**: `điểm = Σ 1/(60 + hạng)` trên 2 danh sách → top-k. Trùng điểm thì cosine cao hơn đứng trước.
+
+**Ngưỡng `KB_MIN_SCORE`**: điểm RRF nằm trong khoảng 0–0,033 nên không so được với ngưỡng cũ. Giữ ngưỡng trên **cosine**:
+mọi kết quả vẫn trả `score` = cosine (kể cả đoạn chỉ BM25 tìm ra, vì cosine tính cho mọi chunk), node thuyết minh giữ
+đoạn có `score ≥ 0,35` như trước. `recall.py` ghi thêm số gold lọt vào top-5 nhưng có cosine < ngưỡng (bị node lọc mất)
+để kiểm lại ngưỡng sau khi đổi cách xếp hạng.
+
+**Đo trước khi có model:** BM25 không dùng vector nên Recall@5 của riêng BM25 đo được ngay trên kho thật: **0,819**
+(Hit@5 0,833) — cao hơn vector 0,708; nhưng BM25 mất các câu vector làm tốt (vd lăng Tự Đức §Tổng quan ở hạng 12) nên
+cần gộp. Số của vector và hybrid phải đo bằng model thật:
+
+```bash
+python -m agent.src.rag.ingest            # dựng kb_fts (dùng lại vector cũ nếu nội dung không đổi)
+python -m evals.uc03.recall --compare --write-readme --label "W10-P3-5"
+```
+
+`--compare` đo cùng lúc trên cùng index: `vector`, `bm25`, `hybrid` (cấu hình đang chạy), và 2 lần thử dự phòng theo
+kế hoạch nếu hybrid < 0,8: `pool 50` (lấy nhiều ứng viên hơn trước khi gộp) và `vector theo từng ngôn ngữ` (xếp hạng
+vector riêng cho tài liệu tiếng Việt và tiếng Anh, để câu hỏi tiếng Việt không bị tài liệu tiếng Việt chiếm hết 20 chỗ).
+Mỗi cách 1 dòng trong bảng lịch sử. Thêm tên POI vào truy vấn không đưa vào lần thử: các câu trượt đã chứa sẵn tên
+tiếng Việt, còn tên POI tiếng Anh trong `poi.csv` chưa thống nhất (`Quoc Hoc`, `Lien Hoa` không dấu).
+
 ## Kết quả đo
 
 <!-- recall:start -->
