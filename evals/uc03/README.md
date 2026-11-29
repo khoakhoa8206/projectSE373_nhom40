@@ -67,8 +67,19 @@ chỗ tìm theo từ khoá làm tốt. `retriever.search()` giờ gộp 2 danh s
 
 **Ngưỡng `KB_MIN_SCORE`**: điểm RRF nằm trong khoảng 0–0,033 nên không so được với ngưỡng cũ. Giữ ngưỡng trên **cosine**:
 mọi kết quả vẫn trả `score` = cosine (kể cả đoạn chỉ BM25 tìm ra, vì cosine tính cho mọi chunk), node thuyết minh giữ
-đoạn có `score ≥ 0,35` như trước. `recall.py` ghi thêm số gold lọt vào top-5 nhưng có cosine < ngưỡng (bị node lọc mất)
-để kiểm lại ngưỡng sau khi đổi cách xếp hạng.
+đoạn có `score ≥ KB_MIN_SCORE`. `recall.py` ghi thêm số gold lọt vào top-5 nhưng có cosine < ngưỡng (bị node lọc mất).
+
+Lần đo hybrid 29/11 có đúng 1 gold như vậy: `qa-09` (chùa Báo Quốc §Khởi dựng) được BM25 xếp hạng 1 nhưng cosine
+0,344 < 0,35, vì thân mục không có tên chùa (top-20 vector cũng không có đoạn này). Cosine của mọi đoạn trong top-5
+của 44 câu, phần dưới 0,35:
+
+| Cosine | Đoạn trong top-5 | Ngưỡng 0,35 | Ngưỡng 0,30 |
+|---|---|---|---|
+| < 0,30 | 5 đoạn: 3 đoạn nhiễu của câu ngoài kho (`qa-44` 0,067 và 0,089, `qa-40` 0,258); 2 đoạn cùng địa điểm nhưng không phải gold (`qa-31` 0,183, `qa-24` 0,243) | lọc | lọc |
+| 0,30–0,35 | 3 đoạn đúng chủ đề: gold `qa-09` 0,344; `qa-30` (“Tell me about this hall”) §Coronation hall 0,306 và §Construction 0,307 | **lọc** | giữ |
+
+→ Hạ mặc định `KB_MIN_SCORE` từ 0,35 xuống **0,30**: giữ đủ gold, câu ngoài kho không có thêm đoạn nào vào ngữ cảnh.
+Khoảng cách giữa đoạn nhiễu cao nhất (0,258) và đoạn đúng chủ đề thấp nhất (0,306) hẹp, nên thêm câu hỏi mới thì đo lại.
 
 **Đo trước khi có model:** BM25 không dùng vector nên Recall@5 của riêng BM25 đo được ngay trên kho thật: **0,819**
 (Hit@5 0,833) — cao hơn vector 0,708; nhưng BM25 mất các câu vector làm tốt (vd lăng Tự Đức §Tổng quan ở hạng 12) nên
@@ -115,7 +126,8 @@ Câu chưa lấy đủ gold trong top-5:
 “Đang ở đây” chung chung `uc03-qa-30` 0,448 và `uc03-qa-31` 0,482). Của 8 câu ngoài kho: 0,464–0,817 (trung vị 0,672).
 Hai khoảng chồng lên nhau nên ngưỡng nào loại được câu ngoài kho cũng loại luôn câu có đáp án. Chốt
 `KB_MIN_SCORE = 0,35` (thấp hơn câu có đáp án thấp nhất khoảng 0,1): ngưỡng chỉ chặn câu lạc đề hẳn; câu ngoài kho do
-LLM báo `out_of_kb` và validator trích dẫn chặn, đo bằng `out_of_kb_ok` ở phần eval bên dưới.
+LLM báo `out_of_kb` và validator trích dẫn chặn, đo bằng `out_of_kb_ok` ở phần eval bên dưới. 29/11: hạ còn 0,30
+sau khi thêm BM25 (xem mục hybrid ở trên).
 
 **11 câu trượt, 4 kiểu** (hướng cải thiện cho Phase 3):
 

@@ -127,7 +127,7 @@ def test_recall_compare_variants_and_threshold_check(fake_kb):
     assert all(r["ranks"] and all(v is None for v, _ in r["ranks"]) for r in compared["bm25"]["cases"])
     assert all(all(b is None for _, b in r["ranks"]) for r in compared["vector"]["cases"])
     s = compared["hybrid"]["summary"]
-    assert s["gold_below_threshold"]["threshold"] == 0.35 and s["gold_below_threshold"]["n"] >= 0
+    assert s["gold_below_threshold"]["threshold"] == recall.DEFAULT_MIN_SCORE == 0.30
     table = recall.compare_table(compared)
     assert table[0].startswith("| Cách truy xuất | Recall@5") and len(table) == 2 + len(recall.VARIANTS)
     assert f"**{compared['bm25']['summary']['recall_at_k']}**" in table[3]

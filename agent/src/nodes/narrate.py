@@ -22,7 +22,9 @@ from agent.src.validation.citations import enforce_citations, save_citations
 OUT_OF_KB = {"vi": "Kho tri thức chưa có thông tin này.", "en": "The knowledge base has no information on this yet."}
 OPINION = {"vi": "Theo một review hư cấu trong kho (ý kiến, không phải dữ kiện): ",
            "en": "According to a fictional review in the knowledge base (opinion, not fact): "}  # fmt: skip
-DEFAULT_MIN_SCORE = 0.35  # đo 08/11: câu có đáp án top-1 ≥ 0,448; ngoài kho 0,46–0,82 → chỉ chặn câu lạc đề
+# Ngưỡng cosine cho từng đoạn. 08/11 (chỉ vector): 0,35. 29/11 (hybrid): gold thấp nhất trong top-5 = 0,344 (qa-09,
+# BM25 hạng 1, thân mục không có tên chùa), đoạn nhiễu cao nhất 0,258 → hạ còn 0,30 để không bỏ đoạn BM25 tìm đúng.
+DEFAULT_MIN_SCORE = 0.30
 TOP_K = {"short": 5, "detail": 8}
 LENGTH = {"short": "ngắn, khoảng 130–150 từ (đọc khoảng 60 giây), 2–4 ý",
           "detail": "chi tiết, khoảng 250–400 từ, 4–8 ý, vẫn chỉ dùng nội dung trong dữ liệu"}  # fmt: skip
