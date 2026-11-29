@@ -1,9 +1,12 @@
 """Đo Recall@5 của retriever UC-03 trên evals/uc03/narration_qa.jsonl. Cần model thật nên chạy trên máy dev:
     python -m evals.uc03.recall               # in kết quả, lưu results/uc03-recall-<thời điểm>.json
-    python -m evals.uc03.recall --write-readme  # ghi thêm số đo vào evals/uc03/README.md
+    python -m evals.uc03.recall --write-readme --label "<bước>"  # ghi số đo + 1 dòng lịch sử vào evals/uc03/README.md
+    python -m evals.uc03.recall --plain-embed --write-readme      # đối chứng: embed nội dung chunk, không ghép tiêu đề
 Tạo DB tạm (schema + POI Huế) → ingest kho thật (dùng lại kb/index nếu nội dung không đổi) → top-5 cho từng câu.
 Recall@5 = trung bình |gold ∩ top-5| / |gold| trên các câu có gold (khớp theo (doc_id, section)); Hit@5 = tỉ lệ câu có
-ít nhất 1 gold trong top-5. Câu gold = [] (ngoài kho) không tính recall, chỉ ghi điểm top-1 để chọn ngưỡng out-of-KB."""
+ít nhất 1 gold trong top-5. Câu gold = [] (ngoài kho) không tính recall, chỉ ghi điểm top-1 để chọn ngưỡng out-of-KB.
+--plain-embed dựng index riêng trong thư mục tạm (kb/index không bị ghi đè) và chỉ thêm dòng lịch sử, không thay số đo
+chính trong README."""
 
 import argparse
 import json
@@ -25,6 +28,8 @@ HERE = Path(__file__).resolve().parent
 QA_PATH = HERE / "narration_qa.jsonl"
 README = HERE / "README.md"
 START, END = "<!-- recall:start -->", "<!-- recall:end -->"
+HISTORY_START, HISTORY_END = "<!-- recall-history:start -->", "<!-- recall-history:end -->"
+HISTORY_GROUPS = ("same_lang", "cross_en_vi", "cross_vi_en", "poi", "comparison")
 
 
 def load_cases(path=QA_PATH) -> list[dict]:
@@ -53,7 +58,7 @@ def evaluate(cases, k=5) -> dict:
                      "question": case["question"], "in_kb": bool(gold),
                      "recall": len(hits) / len(gold) if gold else None, "hit": bool(hits) if gold else None,
                      "top1_score": round(found[0]["score"], 4) if found else None,
-                     "top": [f"{d} §{s}" for d, s in top],
+                     "top": [f"{d} §{s}" for d, s in top], "scores": [round(r["score"], 4) for r in found],
                      "missing": [f"{d} §{s}" for d, s in gold if (d, s) not in top]})  # fmt: skip
     in_kb = [r for r in rows if r["in_kb"]]
     by_category = {}
@@ -95,15 +100,41 @@ def write_readme(block, path=README):
     Path(path).write_text(head + block + rest.partition(END)[2], encoding="utf-8")
 
 
+def history_row(summary, label, measured_at) -> str:
+    """1 dòng bảng lịch sử: thời điểm · bước · Recall@5 · Hit@5 · recall từng nhóm câu hỏi."""
+    groups = [str(summary["recall_by_category"].get(g, "—")) for g in HISTORY_GROUPS]
+    return f"| {measured_at} | {label} | **{summary['recall_at_k']}** | {summary['hit_at_k']} | {' | '.join(groups)} |"
+
+
+def append_history(row, path=README):
+    """Thêm 1 dòng vào cuối bảng giữa 2 dấu recall-history:start/end (các lần đo trước giữ nguyên)."""
+    text = Path(path).read_text(encoding="utf-8")
+    head, end, tail = text.partition(HISTORY_END)
+    if not end or HISTORY_START not in head:
+        raise ValueError(f"{path} thiếu dấu {HISTORY_START} … {HISTORY_END}")
+    Path(path).write_text(head.rstrip("\n") + "\n" + row + "\n" + end + tail, encoding="utf-8")
+
+
+def plain_embed_text(doc, chunk):
+    """Đối chứng cho W10-P3-4: embed nguyên nội dung chunk, không ghép tiêu đề + tên mục."""
+    return chunk["text"]
+
+
 def main():
     load_dotenv()
     ap = argparse.ArgumentParser(description="Đo Recall@5 của retriever UC-03 (cần model embedding thật)")
     ap.add_argument("--write-readme", action="store_true", help="ghi số đo vào evals/uc03/README.md")
+    ap.add_argument("--label", default="đo lại", help="tên bước ghi vào bảng lịch sử, vd \"W10-P3-5 hybrid\"")
+    ap.add_argument("--plain-embed", action="store_true", help="đối chứng: embed không ghép tiêu đề + tên mục")
     ap.add_argument("-k", type=int, default=5)
     args = ap.parse_args()
+    label = f"{args.label} · không ghép tiêu đề (đối chứng)" if args.plain_embed else args.label
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         os.environ["DB_PATH"] = str(Path(tmp) / "recall.db")
         os.environ.setdefault("TRACE_DIR", str(Path(tmp) / "traces"))
+        if args.plain_embed:  # index riêng: không ghi đè kb/index đang dùng cho app
+            os.environ["KB_INDEX_DIR"] = str(Path(tmp) / "index")
+            ing.embed_text = plain_embed_text
         init_db()
         repo.save_hue_pois(check_pois(POI_PATH))
         info = ing.ingest()
@@ -111,12 +142,14 @@ def main():
     measured_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     out = Path("results") / f"uc03-recall-{datetime.now():%Y%m%d-%H%M%S}.json"
     out.parent.mkdir(exist_ok=True)
-    out.write_text(json.dumps(result | {"ingest": info, "measured_at": measured_at}, ensure_ascii=False, indent=1),
-                   encoding="utf-8")  # fmt: skip
+    out.write_text(json.dumps(result | {"ingest": info, "measured_at": measured_at, "label": label}, ensure_ascii=False,
+                              indent=1), encoding="utf-8")  # fmt: skip
     block = readme_block(result, info, measured_at)
     print(block.replace(START, "").replace(END, "").strip(), f"\nChi tiết: {out}", sep="\n")
     if args.write_readme:
-        write_readme(block)
+        if not args.plain_embed:  # số đo chính trong README luôn là cấu hình đang chạy thật
+            write_readme(block)
+        append_history(history_row(result["summary"], label, measured_at))
         print(f"Đã ghi số đo vào {README}")
 
 

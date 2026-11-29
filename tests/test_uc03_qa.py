@@ -90,3 +90,30 @@ def test_recall_metric_computation(fake_kb, tmp_path):
     text = readme.read_text(encoding="utf-8")
     assert "cũ" not in text and "Recall@5 = " in text and text.endswith("\n\nphần sau\n")
     assert json.dumps(result, ensure_ascii=False)  # lưu được ra results/*.json
+
+
+def test_recall_history_appends_rows_and_keeps_old_ones(fake_kb, tmp_path):
+    """W10-P3-4: mỗi lần đo thêm 1 dòng vào bảng lịch sử (README giữ lại số của các bước trước)."""
+    result = recall.evaluate(CASES)
+    assert all(len(r["scores"]) == len(r["top"]) for r in result["cases"])  # điểm của từng kết quả top-5
+    readme = tmp_path / "README.md"
+    head = "| Thời điểm | Bước | Recall@5 |\n|---|---|---|\n| 2026-11-08 18:07 | Phase 2 | **0.7083** |"
+    readme.write_text(f"# x\n\n{recall.HISTORY_START}\n{head}\n{recall.HISTORY_END}\n\nsau\n", encoding="utf-8")
+    recall.append_history(recall.history_row(result["summary"], "W10-P3-4 thử", "2026-11-19 20:00"), readme)
+    recall.append_history(recall.history_row(result["summary"], "W10-P3-4 lần 2", "2026-11-19 21:00"), readme)
+    lines = readme.read_text(encoding="utf-8").splitlines()
+    rows = lines[lines.index(recall.HISTORY_START) + 1 : lines.index(recall.HISTORY_END)]
+    assert rows[2].startswith("| 2026-11-08 18:07") and "W10-P3-4 thử" in rows[3] and "W10-P3-4 lần 2" in rows[4]
+    assert f"**{result['summary']['recall_at_k']}**" in rows[3] and rows[3].count("|") == 10
+    assert lines[-1] == "sau"
+    no_marker = tmp_path / "khong-co-dau.md"
+    no_marker.write_text("# trống\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="recall-history"):
+        recall.append_history("| x |", no_marker)
+
+
+def test_plain_embed_ablation_uses_content_only():
+    """Đối chứng W10-P3-4: không ghép tiêu đề + tên mục."""
+    doc, chunk = {"title": "Chùa Thiên Mụ"}, {"section": "Khởi dựng", "text": "Năm 1601 ..."}
+    assert recall.plain_embed_text(doc, chunk) == "Năm 1601 ..."
+    assert ing.embed_text(doc, chunk) == "Chùa Thiên Mụ — Khởi dựng\nNăm 1601 ..."

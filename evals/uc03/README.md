@@ -24,7 +24,8 @@ Tổng cộng 8 câu `gold = []`. Đáp án và tên mục khớp tiêu đề `#
 ```bash
 make db                                   # DB có POI (khoá ngoại của kb_documents)
 python -m agent.src.rag.ingest            # lần đầu tải model ~220 MB
-python -m evals.uc03.recall --write-readme
+python -m evals.uc03.recall --write-readme --label "<bước>"
+python -m evals.uc03.recall --plain-embed --write-readme --label "<bước>"   # đối chứng không ghép tiêu đề + mục
 ```
 
 - Truy xuất giống node thuyết minh: có `poi_id` thì lọc tài liệu của POI trước, không có kết quả thì tìm toàn kho; không
@@ -32,6 +33,17 @@ python -m evals.uc03.recall --write-readme
 - Recall@5 = trung bình `|gold ∩ top-5| / |gold|` trên các câu có gold, khớp theo `(doc_id, section)`; Hit@5 = tỉ lệ câu
   có ít nhất 1 gold trong top-5. Câu `gold = []` không tính recall; điểm top-1 của chúng dùng để chọn ngưỡng out-of-KB.
 - Mục tiêu Phase 3: Recall@5 ≥ 0,8. Phase 2: chạy được và ghi số thật bên dưới (script tự ghi khi có `--write-readme`).
+
+## Lịch sử Recall@5 (Phase 3: 0,708 → ≥ 0,8)
+
+Mỗi lần chạy `python -m evals.uc03.recall --write-readme --label "<bước>"` thêm 1 dòng (cột nhóm = recall của nhóm câu
+hỏi đó). Dòng 08/11 là số đo Phase 2, đã có ghép tiêu đề + tên mục khi embed từ W8-P3-2 (07/11).
+
+<!-- recall-history:start -->
+| Thời điểm | Bước | Recall@5 | Hit@5 | same_lang | cross_en_vi | cross_vi_en | poi | comparison |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-08 18:07 | Phase 2: vector, có ghép tiêu đề + mục | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
+<!-- recall-history:end -->
 
 ## Kết quả đo
 
