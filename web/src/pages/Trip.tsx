@@ -6,9 +6,9 @@ import ApprovalCard from "../components/ApprovalCard";
 import MapView, { DAY_COLORS } from "../MapView";
 import { getLang, poiName, t } from "../i18n";
 import { distanceM, nearestPoi, useSessionLocation } from "../location";
-import { freeLabel } from "../price";
 import { ClaimBadge, Empty, go, interest, localIso, Photo, Skeleton, vnd } from "../ui";
 import { status } from "./Plan";
+import { freeLabel } from "../price";
 
 const TABS = [["plan", ["Lịch trình", "Itinerary"]], ["review", ["Review", "Review"]], ["claims", ["Kiểm chứng", "Fact check"]],
   ["journal", ["Nhật ký", "Journal"]], ["trace", ["Trace", "Trace"]]] as const;
