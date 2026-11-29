@@ -252,3 +252,91 @@ def test_tool_schema_for_agent_loop():
     assert spec["name"] == "retrieve_knowledge" and "xuyên ngôn ngữ" in spec["description"]
     assert set(spec["parameters"]["properties"]) == {"query", "lang", "poi_id", "k"}
     assert spec["parameters"]["required"] == ["query"]
+
+
+# --- W10-P3-5: hybrid vector + BM25 (FTS5), gộp RRF ---
+class ConstantEmbedder:
+    """Mọi văn bản cùng 1 vector: cosine bằng nhau, thứ tự vector = thứ tự chunk. Chỉ BM25 mới đổi được thứ hạng."""
+
+    model_name = "fake-constant"
+
+    def __call__(self, texts):
+        return np.ones((len(texts), 8), dtype=np.float32)
+
+
+@pytest.fixture
+def constant_kb(fake, tmp_path, monkeypatch):
+    monkeypatch.setattr(retriever, "EMBEDDER", ConstantEmbedder())
+    docs = [
+        (row("hue-a-vi-01", title="Tử Cấm Thành", poi_id="hue-dai-noi"), "## Các công trình\nXây dựng năm 1833."),
+        (row("hue-b-vi-01", title="Kinh thành Huế"), "## Xây dựng\nKinh thành được xây dựng từ năm 1805."),
+        (row("hue-c-en-01", title="Bạch Mã National Park"), "## Overview\nA national park founded in 1991."),
+        (row("hue-d-vi-01", title="Chùa Diệu Đế", poi_id="hue-chua-dieu-de"), "## Khởi dựng\nVua Thiệu Trị cho dựng."),
+    ]
+    return ing.ingest(write_kb(tmp_path, docs))
+
+
+def test_fold_and_fts_query():
+    assert retriever.fold("Điềm Phùng Thị, ĐẠI NỘI") == "diem phung thi, dai noi"
+    match = retriever.fts_query("Chùa Thiên Mụ được xây dựng năm nào?")
+    assert '"chua thien"' in match and '"thien mu"' in match and '"chua"' in match and '"mu"' in match
+    assert '"nao"' not in match.split(" OR ") and '"duoc"' not in match.split(" OR ")  # hư từ chỉ còn trong cụm
+    assert retriever.fts_query("là gì?") == "" and retriever.fts_query("?? ...") == ""  # toàn hư từ: bỏ qua BM25
+    assert retriever.rrf([7, 8], [8]) == {7: 1 / 61, 8: 1 / 62 + 1 / 61}
+
+
+def test_rare_name_pulled_up_by_bm25(constant_kb):
+    """Vector không phân biệt được (cùng cosine) nên chùa Diệu Đế đứng cuối; BM25 khớp tên riêng kéo lên đầu."""
+    vector_only = retriever.search("Kể về Chùa Diệu Đế", k=4, mode="vector")
+    assert vector_only[-1]["doc_id"] == "hue-d-vi-01"
+    top = retriever.retrieve_knowledge("Kể về Chùa Diệu Đế", k=2)["results"]
+    assert top[0]["doc_id"] == "hue-d-vi-01" and top[0]["match"] == "both" and top[0]["score"] == pytest.approx(1.0)
+    hit = retriever.search("Chua Dieu De", k=1)[0]  # gõ không dấu vẫn khớp nhờ fold()
+    assert hit["doc_id"] == "hue-d-vi-01" and hit["bm25_rank"] == 1 and hit["vector_rank"] == 4
+    assert retriever.search("Vườn quốc gia Bạch Mã", k=1)[0]["doc_id"] == "hue-c-en-01"  # hỏi tiếng Việt, bài tiếng Anh
+
+
+def test_hybrid_keeps_lang_and_poi_filters(constant_kb):
+    assert {r["lang"] for r in retriever.search("Bạch Mã national park", lang="vi", k=4)} == {"vi"}
+    only_poi = retriever.search("Diệu Đế", poi_id="hue-dai-noi", k=4)
+    assert [r["doc_id"] for r in only_poi] == ["hue-a-vi-01"] and only_poi[0]["bm25_rank"] is None
+    assert retriever.search("Diệu Đế", poi_id="hue-cho-dong-ba") == []  # POI không có tài liệu
+
+
+def test_query_with_fts_syntax_is_safe(constant_kb):
+    for query in ['chùa "Diệu Đế', "NOT OR AND", "Diệu* (Đế", "-- ; DROP TABLE kb_fts"]:
+        assert len(retriever.retrieve_knowledge(query, k=4)["results"]) == 4
+    assert repo.query("SELECT COUNT(*) AS n FROM kb_fts") == [{"n": 4}]
+
+
+def test_old_db_without_fts_table_is_rebuilt(constant_kb):
+    """DB nạp trước W10-P3-5 chưa có kb_fts: lần tìm đầu tự dựng, không bắt chạy lại ingest."""
+    repo.query("DROP TABLE kb_fts")
+    assert retriever.search("Chùa Diệu Đế", k=1)[0]["doc_id"] == "hue-d-vi-01"
+    assert repo.query("SELECT COUNT(*) AS n FROM kb_fts") == [{"n": 4}]
+
+
+def test_without_fts5_falls_back_to_vector(constant_kb, monkeypatch):
+    monkeypatch.setattr(retriever, "_FTS_UNAVAILABLE", True)
+    results = retriever.search("Chùa Diệu Đế", k=4)
+    assert [r["doc_id"] for r in results] == [r["doc_id"] for r in retriever.search("Chùa Diệu Đế", k=4, mode="vector")]
+    assert all(r["bm25_rank"] is None for r in results)
+
+
+def test_empty_kb_hybrid_returns_empty_and_fts_is_empty(fake, tmp_path):
+    assert ing.ingest(write_kb(tmp_path, []))["fts"] is True
+    assert repo.query("SELECT COUNT(*) AS n FROM kb_fts") == [{"n": 0}]
+    assert retriever.search("Chùa Diệu Đế") == [] and retriever.search("Chùa Diệu Đế", mode="bm25") == []
+    assert fake.calls == 0
+
+
+def test_reingest_rebuilds_fts_without_removed_docs(constant_kb, tmp_path):
+    kb = write_kb(tmp_path, [(row("hue-a-vi-01", title="Tử Cấm Thành"), "## Các công trình\nXây dựng năm 1833.")])
+    ing.ingest(kb)
+    assert repo.query("SELECT chunk_id FROM kb_fts") == [{"chunk_id": "hue-a-vi-01:c0"}]
+    assert [r["doc_id"] for r in retriever.search("Chùa Diệu Đế", k=4)] == ["hue-a-vi-01"]
+
+
+def test_invalid_mode_rejected(constant_kb):
+    with pytest.raises(ValueError, match="mode"):
+        retriever.search("Huế", mode="rerank")
