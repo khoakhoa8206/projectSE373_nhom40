@@ -2,7 +2,8 @@ import { useState } from "react";
 import type { Claim, Itinerary, Slot } from "../api";
 import { poiName, t } from "../i18n";
 import MapView, { DAY_COLORS } from "../MapView";
-import { ClaimBadge, Empty, freeLabel, vnd as money } from "../ui";
+import { freeLabel } from "../price";
+import { ClaimBadge, Empty, vnd as money } from "../ui";
 
 /** Nhãn kiểm chứng (UC-11, ClaimBadge của P4) chỉ cho slot có giờ hoặc giá; claim "unverified" đã có tag cảnh báo riêng. */
 function badgesFor(slot: Slot, claims: Claim[]) {
