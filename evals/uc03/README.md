@@ -50,6 +50,7 @@ hỏi đó). Dòng 08/11 là số đo Phase 2, đã có ghép tiêu đề + tên
 | 2026-11-29 14:12 | W10-P3-5 · hybrid, pool 50 | **0.8611** | 0.8611 | 0.9375 | 0.8333 | 0.6667 | 0.6667 | 1.0 |
 | 2026-11-29 14:12 | W10-P3-5 · hybrid, vector theo từng ngôn ngữ | **0.875** | 0.8889 | 0.9375 | 0.8333 | 0.75 | 0.6667 | 1.0 |
 | 2026-11-29 14:12 | W10-P3-5 · hybrid (đang chạy) | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
+| 2026-11-29 14:47 | W10-P3-5 · KB_MIN_SCORE 0,30 | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
 <!-- recall-history:end -->
 
 ## Truy xuất hybrid: vector + BM25 (W10-P3-5)
@@ -99,19 +100,11 @@ tiếng Việt, còn tên POI tiếng Anh trong `poi.csv` chưa thống nhất (
 ## Kết quả đo
 
 <!-- recall:start -->
-Đo lúc 2026-11-29 14:12 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho · cấu hình đang chạy: **hybrid** (top-20 vector + top-20 BM25, RRF k=60).
-
-| Cách truy xuất | Recall@5 | Hit@5 | same_lang | cross_en_vi | cross_vi_en | poi | comparison |
-|---|---|---|---|---|---|---|---|
-| vector | **0.7083** | 0.7222 | 0.875 | 0.5 | 0.3333 | 0.6667 | 0.5 |
-| bm25 | **0.8194** | 0.8333 | 0.9375 | 0.6667 | 0.6667 | 0.6667 | 0.5 |
-| hybrid | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
-| hybrid, pool 50 | **0.8611** | 0.8611 | 0.9375 | 0.8333 | 0.6667 | 0.6667 | 1.0 |
-| hybrid, vector theo từng ngôn ngữ | **0.875** | 0.8889 | 0.9375 | 0.8333 | 0.75 | 0.6667 | 1.0 |
+Đo lúc 2026-11-29 14:47 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho · cấu hình đang chạy: **hybrid** (top-20 vector + top-20 BM25, RRF k=60).
 
 - **Recall@5 = 0.9167**, Hit@5 = 0.9167
 - Recall theo nhóm: comparison 1.0, cross_en_vi 0.8333, cross_vi_en 0.8333, emergency 1.0, injection 1.0, poi 0.6667, same_lang 1.0
-- Cosine cao nhất trong top-5 (điểm node thuyết minh so với `KB_MIN_SCORE`): câu có gold {'n': 36, 'min': 0.4407, 'median': 0.7135}; câu ngoài kho {'n': 8, 'max': 0.7283, 'median': 0.6721}; gold trong top-5 nhưng cosine < 0.35 (bị node lọc): 1
+- Cosine cao nhất trong top-5 (điểm node thuyết minh so với `KB_MIN_SCORE`): câu có gold {'n': 36, 'min': 0.4407, 'median': 0.7135}; câu ngoài kho {'n': 8, 'max': 0.7283, 'median': 0.6721}; gold trong top-5 nhưng cosine < 0.3 (bị node lọc): 0
 
 Câu chưa lấy đủ gold trong top-5:
 
