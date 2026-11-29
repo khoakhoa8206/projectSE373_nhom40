@@ -1,7 +1,7 @@
 # P2 · Phase 3 handoff (28/11/2026) — đối chiếu `P2_EnnKhang_2811.md` + `du_lieu_can_tim.md`
 
 Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Trạng thái repo lúc rà: `main` = commit `33935d3`
-(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **629 passed + 2 test ảnh trùng đỏ cho tới khi chạy script mục 1b** (trước khi sửa: 484), không gọi LLM thật.
+(chưa có nhánh/PR nào của W10-P2-*, W11-P2-*). Toàn bộ test: **632 passed** (trước khi sửa: 484), không gọi LLM thật.
 
 ## 1. Bảng ticket
 
@@ -21,17 +21,12 @@ Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Tr
 | W12-P2-1 báo cáo UC-01/02 | 📝 bản nháp | `feat/W12-P2-1-draft` | Điền mọi ô `⟨run2⟩` từ `results/run2/` |
 | W12-P2-2 video 3 phút | ⏳ | – | Gửi P4 trước T4 02/12 |
 
-## 1b. ⚠ Ảnh trùng — CHẠY TRƯỚC KHI PUSH
+## 1b. Ảnh trùng — ĐÃ SỬA (29/11)
 
-3 cặp quán đang dùng chung 1 ảnh minh hoạ: Lạc Thiện/Lạc Thanh (Banh khoai.JPG), Liên Hoa/Sân Mây (Vietnamese
-vegetarian crab noodle soup.jpg), Loving Hut/Chay Thanh Liễu (Gỏi Cuốn Chay…). Môi trường AI không vào được Commons nên
-chưa thay ảnh; `tests/test_poi_images_unique.py` **đang đỏ (2 test)** cho tới khi chạy:
-
-```powershell
-python -m scripts.fix_duplicate_poi_images            # xem 5 ứng viên/quán (giấy phép đọc từ metadata Commons)
-python -m scripts.fix_duplicate_poi_images --apply    # thay Lạc Thanh, Sân Mây, Chay Thanh Liễu
-pytest -q tests/test_poi_images_unique.py             # phải xanh; rồi mở PWA nhìn ảnh, không hợp thì --pick
-```
+3 cặp quán dùng chung ảnh đã được thay (ảnh Commons, giấy phép đọc từ metadata, thu nhỏ 800 px):
+Lạc Thanh → `Nem lụi.jpg` (Charles Haynes, CC BY-SA 2.0); Sân Mây → `Saigon Vegetarian food.jpg` (Takeaway,
+CC BY-SA 3.0); Chay Thanh Liễu → `Vegetarian Pho (5541416031).jpg` (Sistak, CC BY-SA 2.0).
+`tests/test_poi_images_unique.py` chặn trùng về sau; `scripts/fix_duplicate_poi_images.py` dùng khi cần thay tiếp.
 
 ## 2. Dữ liệu đã bổ sung (du_lieu_can_tim.md)
 
@@ -80,7 +75,7 @@ Dữ liệu mới làm đổi đáp án đúng, không phải sửa để test "
 ```powershell
 .venv\Scripts\activate
 pip install -r requirements.txt            # thêm mcp==1.30.0
-ruff check . ; pytest -q                   # kỳ vọng 632 passed sau khi chạy fix_duplicate_poi_images --apply
+ruff check . ; pytest -q                   # kỳ vọng 632 passed
 python -m scripts.apply_verified_data_2811  # idempotent, hash manifest tự cập nhật
 python -m scripts.make_uc06_fixtures        # sinh lại 11 lịch trình lỗi UC-06
 python -m agent.src.mcp.client --list       # 5 tool OK
