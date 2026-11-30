@@ -123,3 +123,30 @@ git switch feat/P2-phase3
 python -m scripts.precheck_push          # phải ra "push được"
 git push -u origin feat/P2-phase3        # rồi mở PR trên GitHub, mô tả liệt kê ticket + mục 3 (file người khác bị sửa)
 ```
+
+## 7. Cập nhật 30/11/2026 (rà thiếu sau khi chạy UI)
+- Quốc Tử Giám: đang hạ giải để trùng tu (dự kiến xong cuối 2029, Báo Văn hóa) → thêm tag `closed_restoration` (có nguồn). **Agent chưa lọc theo tag này**: cần báo P1/P3 để không xếp POI vào lịch trình.
+- Viện Cơ Mật (Tam Tòa): hiện là trụ sở làm việc của Trung tâm Bảo tồn, chỉ mở miễn phí cho không gian triển lãm/sự kiện; không có giờ/giá chính thức → giữ "chưa xác minh".
+- Cầu ngói Thanh Toàn: chỉ 1 blog du lịch (Jungle Boss) ghi miễn phí, không có nguồn chính thức → KHÔNG nhập (case uc11-013 của người khác cũng đang dùng giá trống này).
+- Giờ mở cửa Báo Quốc, cầu ngói, làng hương, Trường Quốc Học; giá và giờ quán/khách sạn: không có nguồn chính thức, giữ "chưa xác minh".
+
+## 8. Quán ăn: giá ước tính + giờ (30/11/2026, Khang xem Google Maps tham khảo)
+- Giá lưu bằng tag `price_est:<thấp>-<cao>` (VND/người) — **ước tính bậc giá, KHÔNG phải giá niêm yết**, không ghi vào `ticket_price_vnd` nên validator ngân sách/`cost_vnd` không bị ảnh hưởng. UI hiện "Ước tính … mỗi người" (web/src/price.ts `priceEstimate`, ui.tsx `priceText`). Không thêm cột/schema nên không đụng P1; nếu P1 muốn cột riêng thì đổi tag → cột.
+- Nguồn trong sources_licenses.csv: `https://www.google.com/maps`, license "estimate (nhóm tự xem tham khảo, không sao chép dữ liệu Google)".
+- Giờ mới (Mo-Su): Chay Thanh Liễu 07:00-20:00, Lạc Thanh 07:00-22:00, Lạc Thiện 09:00-21:00, Quán Hạnh 10:00-21:00, Spice Viet 11:00-22:00; Sân Mây chia ca (T5 07:00-21:00).
+- Hoa Đông và Liên Hoa: giờ Maps trùng OSM, giữ nguyên.
+- **Lệch cần nhóm quyết:** Madam Thu OSM 08:00-22:00 vs Maps 10:00-22:30. Giữ OSM vì case uc11-009 (người khác) dựa vào; nếu đổi theo Maps phải sửa case đó.
+- Loving Hut: Maps không tìm thấy quán → giữ dữ liệu cũ (OSM), nên kiểm tra quán còn hoạt động không.
+- Loving Hut (hue-loving-hut): thật ra là "Loving Hut - Món Chay", 128 An Dương Vương, P. An Cựu, TP Huế (còn gọi Nhà Hàng Chay Thiên Ý). Giờ nguồn không thống nhất (07:30-20:30 / 08:00-21:30) → ghi phần giao 08:00-20:30; giá ước tính dưới 100.000/người. Schema chưa có cột địa chỉ; tên hiển thị giữ "Loving Hut", P1 quyết có đổi tên/thêm cột địa chỉ không. Cần xác nhận lại với quán.
+
+## 9. Đợt 30/11 (Khang cung cấp, chỉ tham khảo)
+- Quốc Tử Giám: giữ ảnh, UI hiện "Tạm đóng cửa để trùng tu (dự kiến hoàn thành 2029)" (tag `closed_restoration`, hàm `hoursOf`). Agent vẫn chưa lọc POI này khỏi lịch trình → báo P1/P3.
+- Miễn phí (1 nguồn tổng hợp, chưa có nguồn chính thức): chùa Diệu Đế, cầu ngói Thanh Toàn. Viện Cơ Mật miễn phí theo Báo Văn hóa (Trung tâm BTDT).
+- Giờ mới: Báo Quốc 07:30-17:00 (dải 7:00-7:30 → 17:00-17:30, lấy phần giao), làng hương 07:00-18:00, cầu ngói 24/7, Viện Cơ Mật T2-T6 07:30-11:30, 13:30-17:00 (Khang trích Wikipedia, mình chưa mở được trang để kiểm; di tích là trụ sở Trung tâm BTDT nên nên xác nhận).
+- Khách sạn: giờ 24/7 + giá đêm ước tính làm tròn (tag `price_est_night:`): Indochine 1,4–2,3 tr; La Résidence 4,1–6,9 tr; Saigon Morin 0,9–1,6 tr; Senna 1,1–1,8 tr; Silk Path 1,6–2,4 tr. Không phải giá niêm yết.
+- **Sửa file người khác:** evals/uc11/cases.jsonl uc11-013 (cầu ngói → Quốc Tử Giám) và uc11-015 (Diệu Đế → Quán Hạnh) vì hai POI cũ đã có giá; scripts/make_uc06_fixtures.py bad_09 đổi Diệu Đế → Lạc Thanh (fixture sinh lại). Test đếm POI chưa giá = 16.
+
+## 10. Ảnh Bảo tàng Hồ Chí Minh (30/11/2026)
+- Thêm ảnh `hue-bao-tang-ho-chi-minh.jpg` (ảnh "Toàn cảnh Bảo tàng…" trên trang bthcm.hue.gov.vn). Khang báo đã xin phép bảo tàng (email bthcmtthue@gmail.com); **cần lưu lại phản hồi của bảo tàng làm bằng chứng** (chưa có trong repo). Cột `license` ghi "Permission …", `author` = tên bảo tàng.
+- Test ảnh nới: ảnh `Permission` được dùng nguồn không phải Commons; ảnh khác vẫn bắt buộc nguồn Commons. Dòng ghi công trên trang chi tiết (Poi.tsx) chỉ ghi "Wikimedia Commons" khi nguồn thật là Commons.
+- Chưa thêm: làng hương, Indochine, La Résidence, Senna (chưa có phép/giấy phép).

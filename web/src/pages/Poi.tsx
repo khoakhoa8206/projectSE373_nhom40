@@ -3,7 +3,7 @@ import { api, type ApiError, type PoiDetail } from "../api";
 import type { Shell } from "../App";
 import MapView from "../MapView";
 import { getLang, poiName, t } from "../i18n";
-import { category, Empty, hoursText, Photo, priceText, Skeleton } from "../ui";
+import { category, Empty, hoursOf, Photo, priceText, Skeleton } from "../ui";
 
 const NO_SLOTS: never[] = [];
 
@@ -33,7 +33,7 @@ export default function PoiPage({ id, shell }: { id: string; shell: Shell }) {
       {poi.image && (
         <p className="muted tiny credit">
           {poi.image.illustrative && t("Ảnh minh hoạ món Huế, không phải ảnh của quán. ", "Illustrative photo of Hue food, not taken at this restaurant. ")}
-          {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, Wikimedia Commons
+          {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}{poi.image.source_url.includes("commons.wikimedia.org") ? ", Wikimedia Commons" : ""}
         </p>
       )}
       <div className="poi-grid">
@@ -64,7 +64,7 @@ export default function PoiPage({ id, shell }: { id: string; shell: Shell }) {
         </div>
         <aside className="facts">
           <p className="facts-price">{priceText(poi)}</p>
-          <p>{hoursText(poi.opening_hours)}</p>
+          <p>{hoursOf(poi)}</p>
           <p className="muted tiny">
             {t("Nguồn", "Source")} <a href={poi.source_url} target="_blank" rel="noreferrer">{poi.license}</a>, {t("xác minh", "verified")} {poi.verified_at}
           </p>

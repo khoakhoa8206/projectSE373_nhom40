@@ -1,6 +1,7 @@
 import { useRef, type ReactNode } from "react";
 import type { Claim, Poi } from "./api";
 import { getLang, locale, poiName, t } from "./i18n";
+import { isClosedForRestoration, priceEstimate } from "./price";
 
 export const vnd = (n: number) => (getLang() === "en" ? `${n.toLocaleString(locale())} VND` : `${n.toLocaleString(locale())} đ`);
 export const fold = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").replace(/đ/gi, "d").toLowerCase();
@@ -32,12 +33,25 @@ const DAY: Record<string, [string, string]> = {
 /** Cú pháp OSM → chữ đọc được. Không có dữ liệu thì nói rõ, không đoán. */
 export function hoursText(h: string | null) {
   if (!h) return t("Giờ mở cửa chưa xác minh", "Opening hours not verified");
+  if (h === "24/7") return t("Mở cửa 24/24", "Open 24 hours");
   return h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (d) => t(...DAY[d]));
+}
+
+/** Dòng giờ mở cửa; POI đang trùng tu hiện trạng thái đóng cửa thay cho giờ. */
+export function hoursOf(p: Poi) {
+  if (isClosedForRestoration(p.tags)) return t("Tạm đóng cửa để trùng tu (dự kiến hoàn thành 2029)", "Closed for restoration (expected to finish in 2029)");
+  return hoursText(p.opening_hours);
 }
 
 export function priceText(p: Poi) {
   if (p.ticket_price_vnd === 0) return t("Miễn phí vào cửa", "Free entry");
   if (p.ticket_price_vnd != null) return t(`Vé ${vnd(p.ticket_price_vnd)} mỗi người`, `Ticket ${vnd(p.ticket_price_vnd)} per person`);
+  const est = priceEstimate(p.tags);
+  if (est) {
+    const [lo, hi, unit] = est;
+    const range = lo === 0 ? t(`dưới ${vnd(hi)}`, `under ${vnd(hi)}`) : `${vnd(lo)}–${vnd(hi)}`;
+    return unit === "night" ? t(`Ước tính ${range} mỗi đêm`, `Estimated ${range} per night`) : t(`Ước tính ${range} mỗi người`, `Estimated ${range} per person`);
+  }
   return p.category === "attraction" ? t("Giá vé chưa xác minh", "Ticket price not verified") : t("Giá chưa xác minh", "Price not verified");
 }
 
@@ -54,7 +68,7 @@ export function PoiCard({ poi }: { poi: Poi }) {
       <div className="card-body">
         <span className="card-kind">{category(poi.category)}</span>
         <h3>{poiName(poi)}</h3>
-        <p className="muted small">{hoursText(poi.opening_hours)}</p>
+        <p className="muted small">{hoursOf(poi)}</p>
         <p className="card-price">{priceText(poi)}</p>
         {poi.image?.illustrative && <p className="muted tiny">{t("Ảnh minh hoạ món Huế, không phải ảnh của quán", "Illustrative photo of Hue food, not taken at this restaurant")}</p>}
       </div>

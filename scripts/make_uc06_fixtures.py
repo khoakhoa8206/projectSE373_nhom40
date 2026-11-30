@@ -229,7 +229,7 @@ CASES = [
         profile("2026-12-08"),
         [
             (1, "08:00", "10:30", "hue-dai-noi", "Đại Nội"),
-            (1, "14:00", "15:00", "hue-chua-dieu-de", "Chùa Diệu Đế"),
+            (1, "14:00", "15:00", "hue-lac-thanh", "Lạc Thanh"),
         ],
         {},
         [("d1-s2", "unpriced_item", "budget", "Khoản chưa có giá phải hiện 'Chưa có giá', tổng chưa đầy đủ")],

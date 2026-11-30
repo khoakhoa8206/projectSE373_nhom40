@@ -29,7 +29,7 @@
   "planner_rounds": 1,
   "review_rounds": 0,
   "total_cost_vnd": 100000,
-  "has_unpriced_item": true,
+  "has_unpriced_item": false,
   "run_id": null,
   "slots": [
    {
@@ -42,9 +42,9 @@
     "poi_id": "hue-cau-thanh-toan",
     "activity": "Dạo cầu ngói Thanh Toàn",
     "travel_minutes_from_prev": null,
-    "cost_vnd": null,
-    "cost_source": "unverified",
-    "hours_status": "unverified",
+    "cost_vnd": 0,
+    "cost_source": "free",
+    "hours_status": "verified",
     "note": null,
     "progress": "planned"
    },

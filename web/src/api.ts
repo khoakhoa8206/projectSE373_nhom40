@@ -7,7 +7,7 @@ export type PoiImage = { file: string; illustrative: boolean; title: string; aut
 export type Poi = {
   poi_id: string; name_vi: string; name_en: string | null; category: "attraction" | "food" | "lodging"; lat: number; lon: number;
   opening_hours: string | null; ticket_price_vnd: number | null; source_url: string; license: string; verified_at: string;
-  image: PoiImage | null; has_story?: boolean;
+  image: PoiImage | null; has_story?: boolean; tags?: string[];
 };
 
 export type PoiDetail = Poi & {

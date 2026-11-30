@@ -133,6 +133,83 @@ DIEU_DE_HOURS = (
     ),
 )
 
+VIEWED_3011 = "2026-11-30"
+BAOVANHOA_QTG = (
+    "https://baovanhoa.vn/van-hoa/ha-giai-de-tu-bo-di-tich-truong-hoc-duoi-trieu-nguyen-222443.html",
+    "fact-cited (báo; chỉ lấy dữ kiện)",
+    (
+        "Báo Văn hóa (xem 30/11/2026): Trung tâm Bảo tồn Di tích Cố đô Huế đang hạ giải công trình trong khuôn viên"
+        " Quốc Tử Giám để tu bổ; dự án dự kiến hoàn thành cuối 2029 (baovanhoa.vn/.../trung-tu-di-tich-van-mieu-va-"
+        "quoc-tu-giam-trieu-nguyen-198490.html). Di tích không phải điểm tham quan bình thường trong thời gian này."
+    ),
+)
+
+GMAPS_REF = (
+    "https://www.google.com/maps",
+    "estimate (nhóm tự xem tham khảo, không sao chép dữ liệu Google)",
+    (
+        "Khang (nhóm 40) xem Google Maps ngày 30/11/2026 để tham khảo giờ mở cửa và mức giá/người của quán, tự tổng hợp"
+        " lại. Giá là BẬC ƯỚC TÍNH (không phải giá niêm yết); giờ có thể đổi, cần đối chiếu khi quán đăng chính thức."
+    ),
+)
+LOVING_HUT_REF = (
+    "https://www.foody.vn/hue/loving-hut-mon-chay",
+    "estimate (nhóm tự tổng hợp, chỉ tham khảo; không sao chép dữ liệu nền tảng)",
+    (
+        "Khang (nhóm 40) tra 30/11/2026: quán Loving Hut - Món Chay, 128 An Dương Vương, P. An Cựu, TP Huế (còn gọi"
+        " Nhà Hàng Chay Thiên Ý). Giờ thu được không thống nhất (07:30-20:30 hoặc 08:00-21:30) nên ghi phần giao"
+        " 08:00-20:30; giá tham khảo 50.000-100.000/người (một số nguồn cũ ghi cao hơn). Cần xác nhận lại với quán."
+    ),
+)
+
+KHANG_REF_3011 = (
+    "https://www.google.com/search",
+    "estimate (nhóm tự tra tham khảo, 1 nguồn tổng hợp, chưa đối chiếu nguồn chính thức)",
+    (
+        "Khang (nhóm 40) tra 30/11/2026, thông tin tổng hợp trên công cụ tìm kiếm, chỉ tham khảo. Khung giờ có dải"
+        " (vd 7:00-7:30) thì ghi phần giao để không xếp khách ngoài giờ mở. Cần đối chiếu nguồn chính thức khi có."
+    ),
+)
+BAOVANHOA_CO_MAT = (
+    "https://baovanhoa.vn/van-hoa/di-tich-co-mat-vien-se-thanh-khong-gian-sang-tao-the-nghiem-188567.html",
+    "fact-cited (báo; chỉ lấy dữ kiện)",
+    (
+        "Báo Văn hóa (xem 30/11/2026): theo Trung tâm Bảo tồn Di tích Cố đô Huế, không gian văn hóa sáng tạo ở Cơ Mật viện"
+        " ban đầu mở cửa đón khách tham quan miễn phí. Di tích đang là trụ sở làm việc của Trung tâm (33 Tống Duy Tân)."
+    ),
+)
+HOTEL_REF_3011 = (
+    "https://www.google.com/travel/hotels",
+    "estimate (nhóm tự tra tham khảo, giá phòng/đêm đã làm tròn, đổi theo mùa/hạng phòng)",
+    (
+        "Khang (nhóm 40) tra giá phòng tham khảo trên công cụ tìm kiếm khách sạn 30/11/2026, làm tròn khoảng giá/đêm"
+        " (hạng phòng tiêu chuẩn đến cao hơn). KHÔNG phải giá niêm yết; lễ tân 24/24, nhận phòng 14:00, trả phòng 12:00."
+    ),
+)
+HOTELS_3011 = {
+    "hue-indochine-palace": (1400000, 2300000),
+    "hue-la-residence": (4100000, 6900000),
+    "hue-saigon-morin": (900000, 1600000),
+    "hue-senna": (1100000, 1800000),
+    "hue-silk-path": (1600000, 2400000),
+}
+
+NEW_URLS_3011 = {KHANG_REF_3011[0], BAOVANHOA_CO_MAT[0], HOTEL_REF_3011[0], BAOVANHOA_QTG[0], GMAPS_REF[0], LOVING_HUT_REF[0]}
+
+# poi_id -> (giờ mở cửa hoặc None = giữ nguyên, (giá thấp, giá cao) ước tính/người, tags hiện có)
+FOOD_3011 = {
+    "hue-chay-thanh-lieu": ("Mo-Su 07:00-20:00", (0, 100000), ["food"]),
+    "hue-com-hen-hoa-dong": (None, (0, 100000), ["food"]),  # giờ Maps trùng OSM 07:00-21:30
+    "hue-lac-thanh": ("Mo-Su 07:00-22:00", (0, 100000), ["food"]),
+    "hue-lac-thien": ("Mo-Su 09:00-21:00", (0, 100000), ["food"]),
+    "hue-madam-thu": (None, (100000, 200000), ["food"]),  # giữ giờ OSM 08:00-22:00 (uc11-009 dựa vào); Maps ghi 10:00-22:30
+    "hue-quan-hanh": ("Mo-Su 10:00-21:00", (100000, 200000), ["food"]),
+    "hue-san-may": ("Mo-We,Fr-Su 07:00-14:00,16:00-21:00; Th 07:00-21:00", (0, 100000), ["food", "vegetarian"]),
+    "hue-spice-viet": ("Mo-Su 11:00-22:00", (200000, 500000), ["food"]),
+    "hue-lien-hoa": (None, (0, 100000), ["food"]),  # giờ Maps trùng OSM 06:30-21:00
+}
+
+
 # ---------------------------------------------------------------- cập nhật: (poi_id, trường, giá trị, nguồn)
 UPDATES = [
     # Giờ mở cửa — Quần thể di tích do Trung tâm BTDT Cố đô Huế quản lý
@@ -178,6 +255,7 @@ UPDATES = [
     ("hue-bia-quoc-hoc", "ticket_price_vnd", 0, VTC_QUOC_HOC),
     ("hue-lang-huong-thuy-xuan", "ticket_price_vnd", 0, VNEXPRESS_THUY_XUAN),
     ("hue-chua-bao-quoc", "ticket_price_vnd", 0, VNTOURISM_BAO_QUOC),
+    ("hue-quoc-tu-giam", "tags", ["history", "closed_restoration"], BAOVANHOA_QTG),
     # Cột cho validator
     ("hue-dai-noi", "is_outdoor", 1, OUTDOOR_DESC),
     ("hue-lang-tu-duc", "is_outdoor", 1, OUTDOOR_DESC),
@@ -196,6 +274,27 @@ UPDATES = [
         (FEE_NQ22[0], FEE_NQ22[1], "Không có vé riêng; điện nằm trong Hoàng thành, vé Đại Nội đã gồm → UI ghi 'Đã gồm vé Đại Nội'"),
     ),
 ]
+for _poi, _field, _val, _src in (
+    ("hue-chua-dieu-de", "ticket_price_vnd", 0, KHANG_REF_3011),
+    ("hue-cau-thanh-toan", "ticket_price_vnd", 0, KHANG_REF_3011),
+    ("hue-cau-thanh-toan", "opening_hours", "24/7", KHANG_REF_3011),
+    ("hue-chua-bao-quoc", "opening_hours", "Mo-Su 07:30-17:00", KHANG_REF_3011),
+    ("hue-lang-huong-thuy-xuan", "opening_hours", "Mo-Su 07:00-18:00", KHANG_REF_3011),
+    ("hue-vien-co-mat", "ticket_price_vnd", 0, BAOVANHOA_CO_MAT),
+    ("hue-vien-co-mat", "opening_hours", "Mo-Fr 07:30-11:30,13:30-17:00", KHANG_REF_3011),
+):
+    UPDATES.append((_poi, _field, _val, _src))
+for _poi, (_lo, _hi) in HOTELS_3011.items():
+    UPDATES.append((_poi, "opening_hours", "24/7", HOTEL_REF_3011))
+    UPDATES.append((_poi, "tags", ["lodging", f"price_est_night:{_lo}-{_hi}"], HOTEL_REF_3011))
+
+UPDATES.append(("hue-loving-hut", "opening_hours", "Mo-Su 08:00-20:30", LOVING_HUT_REF))
+UPDATES.append(("hue-loving-hut", "tags", ["food", "vegetarian", "price_est:0-100000"], LOVING_HUT_REF))
+
+for _poi, (_hours, (_lo, _hi), _tags) in FOOD_3011.items():
+    if _hours:
+        UPDATES.append((_poi, "opening_hours", _hours, GMAPS_REF))
+    UPDATES.append((_poi, "tags", [*_tags, f"price_est:{_lo}-{_hi}"], GMAPS_REF))
 
 
 def _read(path):
@@ -231,7 +330,7 @@ def apply():
             "record_id": f"{poi_id}#{field}",
             "source_url": url,
             "license": license_,
-            "verified_at": VIEWED,
+            "verified_at": VIEWED_3011 if url in NEW_URLS_3011 else VIEWED,
             "attribution": attribution,
         }
         if rec["record_id"] in src_by_id:

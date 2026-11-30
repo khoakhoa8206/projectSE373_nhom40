@@ -32,4 +32,8 @@ def test_no_identical_image_bytes():
 
 def test_every_image_has_license_and_source():
     for r in ROWS:
-        assert r["license"].strip() and r["source_url"].startswith("https://commons.wikimedia.org/"), r["poi_id"]
+        assert r["license"].strip() and r["author"].strip() and r["retrieved_at"].strip(), r["poi_id"]
+        if r["license"].startswith("Permission"):  # ảnh do cơ quan cho phép: nguồn là trang của họ, không phải Commons
+            assert r["source_url"].startswith("https://"), r["poi_id"]
+        else:
+            assert r["source_url"].startswith("https://commons.wikimedia.org/"), r["poi_id"]

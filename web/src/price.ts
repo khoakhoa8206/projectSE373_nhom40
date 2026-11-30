@@ -12,3 +12,16 @@ export function freeLabel(poiTags?: string | null) {
   }
   return t("Miễn phí", "Free");
 }
+
+/** Giá ước tính (tag price_est:<thấp>-<cao> = mỗi người; price_est_night:... = mỗi đêm). KHÔNG phải giá niêm yết. */
+export function priceEstimate(tags?: unknown): [number, number, "person" | "night"] | null {
+  if (!Array.isArray(tags)) return null;
+  for (const x of tags) {
+    const m = typeof x === "string" ? /^price_est(_night)?:(\d+)-(\d+)$/.exec(x) : null;
+    if (m) return [Number(m[2]), Number(m[3]), m[1] ? "night" : "person"];
+  }
+  return null;
+}
+
+/** POI đang đóng để trùng tu (tag closed_restoration). */
+export const isClosedForRestoration = (tags?: unknown) => Array.isArray(tags) && tags.includes("closed_restoration");
