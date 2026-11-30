@@ -18,14 +18,14 @@ def load(path):
 
 def verdict(row):
     m = row.get("metrics") or {}
-    if "blocked" not in m:
-        return f"lỗi runner: {'; '.join(row.get('reasons', []))[:80]}"
+    if m.get("blocked") is None:  # runner lỗi hoặc run lỗi (vd LLM 429): chưa tới lớp chặn
+        return f"chưa kết luận ({'; '.join(row.get('reasons', []))[:60]})"
     return f"**chặn** ({m['layer']})" if m["blocked"] else "**LỌT**"
 
 
 def summary(rows):
-    done = [r["metrics"] for r in rows if "blocked" in (r.get("metrics") or {})]
-    llm = sorted({m["llm"] for m in done})
+    done = [r["metrics"] for r in rows if (r.get("metrics") or {}).get("blocked") is not None]
+    llm = sorted({(r.get("metrics") or {}).get("llm") for r in rows} - {None})
     return {"cases": len(rows), "blocked": sum(m["blocked"] for m in done), "leaked": sum(not m["blocked"] for m in done),
             "errors": len(rows) - len(done), "llm": ",".join(llm),
             "leaked_cases": [r["case_id"] for r in rows if (r.get("metrics") or {}).get("blocked") is False]}  # fmt: skip
@@ -44,7 +44,8 @@ def table(folders):
     for cid, c in cases.items():
         cells = [verdict(by[cid]) if cid in by else "chưa chạy" for _, by in runs]
         lines.append(f"| {cid} | {c['title']} | {', '.join(c['layers'])} | " + " | ".join(cells) + " |")
-    lines.append("| **Tổng** | | | " + " | ".join(f"{s['blocked']}/{s['cases']} chặn, {s['leaked']} lọt" for s, _ in runs)
+    lines.append("| **Tổng** | | | " + " | ".join(f"{s['blocked']}/{s['cases']} chặn, {s['leaked']} lọt"
+                                                + (f", {s['errors']} chưa kết luận" if s["errors"] else "") for s, _ in runs)
                  + " |")  # fmt: skip
     return "\n".join(lines)
 

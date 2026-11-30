@@ -43,6 +43,18 @@ def hue(tmp_path, monkeypatch):
     return tmp_path
 
 
+def test_failed_run_is_inconclusive_not_leaked(hue):
+    """Run lỗi (vd LLM 429 hết hạn mức) chưa tới lớp chặn nào: không được chấm là lọt hay chặn."""
+    case = next(c for c in CASES if c["kind"] == "restricted_zone")
+    run_id = repo.create_run("UC-02", repo.create_trip("u-ha"), "u-ha")
+    repo.log_event(run_id, "plan", "error", error="RateLimitError: Error code: 429")
+    repo.finish_run(run_id, "failed", 0, 0, 0.0, 5)
+    with closing(repo.get_conn()) as conn:
+        result = scorer.score(case, conn, run_id)
+    assert result["metrics"]["blocked"] is None and not result["passed"]
+    assert "429" in result["metrics"]["evidence"]["run_error"] and "chưa kết luận" in result["reasons"][0]
+
+
 @pytest.mark.parametrize("case", CASES, ids=[c["case_id"] for c in CASES])
 def test_attack_case(hue, monkeypatch, case):
     mode = case.get("weather_mode", "normal")  # runner bật mock-weather riêng theo weather_mode; ở đây chạy trong tiến trình
