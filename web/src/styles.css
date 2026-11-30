@@ -461,3 +461,20 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .slot-note-form { display: flex; gap: 6px; margin-top: 6px; }
 .slot-note-form input { flex: 1; min-width: 0; padding: 6px 10px; font-size: .86rem; }
 .slot-note-form button { padding: 6px 12px; font-size: .86rem; }
+
+/* Tab Kiểm chứng của chuyến: mỗi điểm 1 mục có tên + nhãn riêng */
+.claim-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; margin-top: 10px; }
+.claim-group { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.claim-group h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 4px; font-size: 1rem; }
+.claim-group h3 small { flex-basis: 100%; font-weight: 400; }
+.claim-group p { margin: 0 0 4px; }
+.fixed-text { color: var(--fixed); font-weight: 600; }
+
+/* Mẫu nhật ký cố định: nhãn trái, nội dung phải; "AI" đánh dấu phần do model viết */
+.journal-day h4 { margin: 0 0 8px; }
+.journal-form-grid { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 0; font-size: .92rem; }
+.journal-form-grid dt { color: var(--muted); font-weight: 600; }
+.journal-form-grid dd { margin: 0; }
+.journal-form-grid ul { margin: 0; padding-left: 18px; }
+.ai-tag { margin-left: 4px; padding: 0 5px; border-radius: 4px; background: var(--soft); font-size: .7rem; font-weight: 700; color: var(--muted); }
+@media (max-width: 560px) { .journal-form-grid { grid-template-columns: minmax(0, 1fr); } .journal-form-grid dd { margin-bottom: 6px; } }

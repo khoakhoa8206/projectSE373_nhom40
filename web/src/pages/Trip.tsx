@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { api, resume, type ApiError, type Decision, type RunRow, type Slot, type TraceEvent, type TripDetail } from "../api";
+import { api, resume, type ApiError, type Decision, type Journal, type RunRow, type Slot, type TraceEvent, type TripDetail } from "../api";
 import type { Shell } from "../App";
 import AgentStream from "../components/AgentStream";
 import ApprovalCard from "../components/ApprovalCard";
@@ -364,11 +364,42 @@ function ReviewTab({ d }: { d: TripDetail }) {
 function ClaimsTab({ d }: { d: TripDetail }) {
   const count = (s: string) => d.claims.filter((c) => c.status === s).length;
   if (!d.claims.length) return <Empty title={t("Chưa có dữ kiện được kiểm", "No facts checked yet")} />;
+  // Mỗi điểm 1 mục có tên + nhãn riêng; điểm có dữ kiện đã sửa theo nguồn đứng đầu để thấy ngay
+  const rank = (cs: TripDetail["claims"]) => (cs.some((c) => c.status === "contradicted") ? 0 : cs.some((c) => c.status === "unverified") ? 1 : 2);
+  const groups = ordered(d.itinerary?.slots ?? []).map((s) => ({ s, cs: d.claims.filter((c) => c.target_id === s.slot_id) }))
+    .filter((g) => g.cs.length).sort((x, y) => rank(x.cs) - rank(y.cs));
+  const known = new Set(groups.map((g) => g.s.slot_id));
+  const other = d.claims.filter((c) => !known.has(c.target_id ?? ""));
   return (
     <div>
-      <p><b>{count("verified")}</b> {t("đã xác minh", "verified")}, <b>{count("unverified")}</b> {t("chưa xác minh", "not verified")}, <b>{count("contradicted")}</b> {t("đã sửa theo nguồn", "corrected from source")}.</p>
-      <p className="muted small">{t("Dữ liệu chưa có nguồn được gắn nhãn chưa xác minh, hệ thống không điền giá trị ước đoán.", "Data without a source is labelled not verified; the system never fills in guessed values.")}</p>
-      <div className="tags">{d.claims.map((c, i) => <ClaimBadge key={i} c={c} />)}</div>
+      <p><b>{count("verified")}</b> {t("đã xác minh", "verified")}, <b>{count("unverified")}</b> {t("chưa xác minh", "not verified")}, <b>{count("contradicted")}</b> {t("đã sửa theo nguồn", "corrected from source")} · {t(`${groups.length} điểm`, `${groups.length} stops`)}.</p>
+      <p className="muted small">{t("Dữ liệu chưa có nguồn được gắn nhãn chưa xác minh, hệ thống không điền giá trị ước đoán. Bấm nhãn để xem nguồn.", "Data without a source is labelled not verified; the system never fills in guessed values. Tap a label to see its source.")}</p>
+      <div className="claim-groups">
+        {groups.map(({ s, cs }) => {
+          const n = (st: string) => cs.filter((c) => c.status === st).length;
+          return (
+            <section key={s.slot_id} className="claim-group">
+              <h3>
+                <span className="day-mark" style={{ background: DAY_COLORS[(s.day_index - 1) % DAY_COLORS.length] }}>{s.day_index}</span>
+                <span>{s.poi_id ? poiName(s) : t("Tự do", "Free time")}</span>
+                <small className="muted">{s.slot_date} · {s.start_time} - {s.end_time}</small>
+              </h3>
+              <p className="small muted">
+                {n("verified") > 0 && <span className="ok">✓ {n("verified")} </span>}
+                {n("unverified") > 0 && <span className="warn">? {n("unverified")} </span>}
+                {n("contradicted") > 0 && <span className="fixed-text">✎ {n("contradicted")}</span>}
+              </p>
+              <div className="tags">{cs.map((c, i) => <ClaimBadge key={i} c={c} />)}</div>
+            </section>
+          );
+        })}
+        {other.length > 0 && (
+          <section className="claim-group">
+            <h3>{t("Dữ kiện khác", "Other facts")}</h3>
+            <div className="tags">{other.map((c, i) => <ClaimBadge key={i} c={c} />)}</div>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
@@ -444,23 +475,55 @@ function JournalTab({ d, tripId, reload, llm }: { d: TripDetail; tripId: string;
         {busy && <p className="muted small">{t("Đang tóm tắt...", "Summarising...")}</p>}
         {error && <p className="error" role="alert">{error}</p>}
         {!trip && dayJournals.length === 0 && <Empty title={t("Chưa có nhật ký", "No journal yet")}><p className="muted">{t("Đánh dấu điểm đã đi, ghi chi tiêu rồi bấm tóm tắt.", "Mark visited stops, log expenses, then press summarise.")}</p></Empty>}
-        {trip && (
-          <section className="trip-summary">
-            <p className="big">{vnd(trip.total_spent_vnd)}</p>
-            <p>{trip.content.summary}</p>
-            {trip.content.highlights.map((h) => <p key={h.text} className="small">{h.text}</p>)}
-            {trip.tokens_before != null && <p className="muted tiny">{t(`Token khi tóm tắt theo tầng: ${trip.tokens_before} xuống ${trip.tokens_after}.`, `Tokens with layered summary: ${trip.tokens_before} down to ${trip.tokens_after}.`)}</p>}
-          </section>
-        )}
-        {dayJournals.map((j) => (
-          <section key={j.day_index} className="journal-day">
-            <p><b>{t("Ngày", "Day")} {j.day_index}: {vnd(j.total_spent_vnd)}</b></p>
-            <p className="small">{j.content.summary}</p>
-            {j.content.highlights.map((h) => <p key={h.text} className="small">{h.text}</p>)}
-          </section>
-        ))}
+        {trip && <TripJournal j={trip} />}
+        {dayJournals.map((j) => <DayJournal key={j.day_index} j={j} />)}
       </div>
     </div>
+  );
+}
+
+/** Mẫu nhật ký chung cho mọi ngày: dữ kiện do hệ thống ghi (đã đi, bỏ qua, chi tiêu bằng tool, ghi chú của bạn) +
+ * phần AI viết (tóm tắt, tối đa 3 điểm nổi bật). Lời AI có thể khác nhau, bố cục và dữ kiện thì luôn như nhau. */
+function DayJournal({ j }: { j: Journal }) {
+  const c = j.content;
+  const list = (xs?: string[]) => (xs?.length ? xs.join(" · ") : "—");
+  return (
+    <section className="journal-day">
+      <h4>{t("Ngày", "Day")} {j.day_index}</h4>
+      <dl className="journal-form-grid">
+        <dt>{t("Đã đi", "Visited")}</dt><dd>{list(c.visited)}</dd>
+        <dt>{t("Bỏ qua", "Skipped")}</dt><dd>{list(c.skipped)}</dd>
+        <dt>{t("Chi tiêu", "Spending")}</dt><dd><b>{vnd(j.total_spent_vnd)}</b>{c.expense_count != null && <span className="muted small"> · {t(`${c.expense_count} khoản, hệ thống cộng`, `${c.expense_count} items, summed by the system`)}</span>}</dd>
+        <dt>{t("Ghi chú của bạn", "Your notes")}</dt>
+        <dd>{c.notes?.length ? <ul>{c.notes.map((n, i) => <li key={i}>{n.place && <b>{n.place}: </b>}{n.text}</li>)}</ul> : "—"}</dd>
+        <dt>{t("Tóm tắt", "Summary")} <span className="ai-tag">AI</span></dt><dd>{c.summary}</dd>
+        <dt>{t("Điểm nổi bật", "Highlights")} <span className="ai-tag">AI</span></dt>
+        <dd>{c.highlights.length ? <ul>{c.highlights.map((h) => <li key={h.text}>{h.text}</li>)}</ul> : "—"}</dd>
+      </dl>
+    </section>
+  );
+}
+
+function TripJournal({ j }: { j: Journal }) {
+  const c = j.content;
+  return (
+    <section className="trip-summary journal-day">
+      <h4>{t("Cả chuyến", "Whole trip")}</h4>
+      <dl className="journal-form-grid">
+        <dt>{t("Tổng chi", "Total spent")}</dt><dd><b className="big">{vnd(j.total_spent_vnd)}</b></dd>
+        <dt>{t("Từng ngày", "By day")}</dt>
+        <dd>
+          <table className="dash-table">
+            <thead><tr><th scope="col">{t("Ngày", "Day")}</th><th scope="col" className="num">{t("Đã đi", "Visited")}</th><th scope="col" className="num">{t("Bỏ qua", "Skipped")}</th><th scope="col" className="num">{t("Chi", "Spent")}</th></tr></thead>
+            <tbody>{(c.days ?? []).map((d) => <tr key={d.day_index}><th scope="row">{d.day_index}</th><td className="num">{d.visited ?? "—"}</td><td className="num">{d.skipped ?? "—"}</td><td className="num">{vnd(d.total_spent_vnd)}</td></tr>)}</tbody>
+          </table>
+        </dd>
+        <dt>{t("Tóm tắt", "Summary")} <span className="ai-tag">AI</span></dt><dd>{c.summary}</dd>
+        <dt>{t("Điểm nổi bật", "Highlights")} <span className="ai-tag">AI</span></dt>
+        <dd>{c.highlights.length ? <ul>{c.highlights.map((h) => <li key={h.text}>{h.text}</li>)}</ul> : "—"}</dd>
+      </dl>
+      {j.tokens_before != null && <p className="muted tiny">{t(`Token khi tóm tắt theo tầng: ${j.tokens_before} xuống ${j.tokens_after}.`, `Tokens with layered summary: ${j.tokens_before} down to ${j.tokens_after}.`)}</p>}
+    </section>
   );
 }
 
