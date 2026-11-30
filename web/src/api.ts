@@ -18,6 +18,8 @@ export type PoiDetail = Poi & {
 export type Claim = {
   claim_type: "opening_hours" | "price" | "festival_date" | "weather" | "distance"; claim_text: string; target_id?: string;
   status: "verified" | "unverified" | "contradicted"; source_url: string | null; verified_at: string | null; corrected_text: string | null;
+  evidence_kind?: "tool" | "kb" | null; // bảng claims: nguồn là dữ liệu điểm đến (tool) hay kho tri thức (kb)
+  reason?: string | null; // lý do nhãn (chỉ trang Kiểm chứng trả)
 };
 
 export type Finding = { slot_ref: string | null; severity: "low" | "medium" | "high"; rule: string; message: string; suggestion: string | null };
@@ -26,7 +28,12 @@ export type TripEvent = {
   event_id: string; occurred_at: string; day_index: number; event_type: string; slot_id: string | null; poi_id: string | null;
   name_vi: string | null; name_en: string | null; amount_vnd: number | null; payload: { text?: string; label?: string };
 };
-export type Journal = { scope: "day" | "trip"; day_index: number | null; lang: "vi" | "en"; content: { summary: string; highlights: { text: string }[] }; event_ids: string[]; total_spent_vnd: number; tokens_before: number | null; tokens_after: number | null; run_id: string };
+export type Journal = { scope: "day" | "trip"; day_index: number | null; lang: "vi" | "en"; content: {
+  summary: string; highlights: { text: string }[]; is_empty?: boolean;
+  // mẫu nhật ký cố định: phần dữ kiện do code điền từ sự kiện (nhật ký cũ có thể chưa có)
+  visited?: string[]; skipped?: string[]; notes?: { place: string | null; text: string }[]; expense_count?: number;
+  days?: { day_index: number; total_spent_vnd: number; visited?: number; skipped?: number }[];
+}; event_ids: string[]; total_spent_vnd: number; tokens_before: number | null; tokens_after: number | null; run_id: string };
 export type RunRow = { run_id: string; uc: string; status: string; started_at: string; latency_ms: number | null; tokens_in: number; tokens_out: number };
 
 export type TripDetail = {

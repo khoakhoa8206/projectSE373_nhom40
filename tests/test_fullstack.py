@@ -17,7 +17,7 @@ def client(tmp_path_factory):
     patch = pytest.MonkeyPatch()
     patch.setenv("DB_PATH", str(tmp / "t.db"))
     patch.setenv("TRACE_DIR", str(tmp / "traces"))
-    patch.delenv("LLM_API_KEY", raising=False)
+    patch.setenv("LLM_API_KEY", "")  # rỗng chứ không xoá: load_dotenv() không ghi đè biến đã có, máy có .env vẫn chạy planner giả
     patch.setenv("WEATHER_BASE_URL", "http://127.0.0.1:9")  # không có mock: tool phải báo không có dự báo, không giả định
     from agent.db.init import init_db
     from scripts import load_destination
@@ -84,9 +84,31 @@ def test_verify_corrects_wrong_price(client):
     login(client, "u-minh")
     out = client.post("/api/ui/verify", json={"text": "Đại Nội Huế giá vé 300.000đ."}).json()
     assert "200.000" in out["text"] and "300.000" not in out["text"]
+    assert [c["reason"] for c in out["claims"]] == ["mismatch"]  # UI nói rõ vì sao
 
     lines = client.post("/api/ui/verify", json={"text": "Lăng Tự Đức giá vé 150.000đ. Lăng Khải Định giá vé 150.000đ. Huế rất đẹp."}).json()["lines"]
     assert [len(x["claims"]) for x in lines] == [1, 1, 0]  # cùng con số vẫn nằm đúng câu của nó
+
+
+def test_verify_records_llm_usage_and_closes_failed_run(client, monkeypatch):
+    """Token LLM tách claim vào runs (dashboard); verifier lỗi thì lượt chạy đóng 'failed', không kẹt 'running'."""
+    import fullstack.api as ui
+
+    def fake(text, run_id, target_id, *, ctx, extractor):
+        ctx["usage"].update({"in": 900, "out": 60, "cost": 0.0001})
+        return {"text": text, "claims": [], "blocked": False}
+
+    login(client, "u-minh")
+    monkeypatch.setattr(ui, "verify_and_fix", fake)
+    run = client.post("/api/ui/verify", json={"text": "Huế đẹp."}).json()["run_id"]
+    row = repo.query("SELECT status, tokens_in, tokens_out, cost_usd FROM runs WHERE run_id = ?", (run,))[0]
+    assert dict(row) == {"status": "succeeded", "tokens_in": 900, "tokens_out": 60, "cost_usd": 0.0001}
+
+    monkeypatch.setattr(ui, "verify_and_fix", lambda *a, **k: 1 / 0)
+    with pytest.raises(ZeroDivisionError):
+        client.post("/api/ui/verify", json={"text": "Huế đẹp."})
+    last = repo.query("SELECT status FROM runs WHERE uc = 'UC-11' ORDER BY rowid DESC LIMIT 1")[0]
+    assert last["status"] == "failed"
 
 
 def test_by_line_keeps_claims_when_text_was_replaced():
@@ -132,3 +154,17 @@ def test_route_uses_osrm_geometry_and_falls_back_when_offline(client, monkeypatc
     assert client.get("/api/ui/route", params={"pois": "hue-dai-noi,hue-lang-tu-duc"}).json() == {"coordinates": None, "source": None}
     assert client.get("/api/ui/route", params={"pois": "hue-dai-noi"}).status_code == 422
     assert client.get("/api/ui/route", params={"pois": "hue-dai-noi,khong-co"}).status_code == 404
+
+
+def test_demo_planner_follows_edit_note(client):
+    """Không có key: nút "Sửa" vẫn có tác dụng trong demo (bỏ / thêm điểm, ăn chay theo ghi chú)."""
+    from fullstack.demo_llm import _slots
+
+    profile = {"hard_constraints": [], "start_date": "2026-12-05", "end_date": "2026-12-06", "language": "vi",
+               "pace": "moderate"}  # fmt: skip
+    before = [s["poi_id"] for s in _slots(profile)]
+    after = _slots(profile, "Bỏ Lăng Tự Đức, thêm Chùa Diệu Đế ngày 2, tôi ăn chay")
+    ids = [s["poi_id"] for s in after]
+    assert "hue-lang-tu-duc" in before and "hue-lang-tu-duc" not in ids
+    assert any(s["poi_id"] == "hue-chua-dieu-de" and s["day_index"] == 2 for s in after)
+    assert "hue-com-hen-hoa-dong" in before and "hue-com-hen-hoa-dong" not in ids  # bữa ăn đổi sang quán chay

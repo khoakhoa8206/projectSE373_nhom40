@@ -50,7 +50,19 @@ def test_dashboard_counts_only_own_runs(db):
     assert list(d["by_uc"]) == ["UC-02"]
     assert d["tools"][0] == {"name": "get_poi", "calls": 2, "errors": 1, "error_rate": 0.5}
     assert d["guardrails"] == {"tool_denied": 1}
+    assert d["errors"] == [{"uc": "UC-02", "node": "plan", "cause": "KeyError", "count": 1, "example": "KeyError: x"}]
     assert d["approvals"] == {"pending": 1, "by_kind": {"itinerary_approval:pending": 1}}
+
+
+def test_error_causes():
+    from agent.src.obs.dashboard import cause
+
+    assert cause("RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit exceeded: free-models-per-day."
+                 "'}}") == "rate_limit_daily"  # fmt: skip
+    assert cause("RateLimitError: Error code: 429 - too many requests") == "rate_limit"
+    assert cause("Backend khởi động lại giữa lượt chạy; hãy thử lại") == "backend_restart"
+    assert cause("ReadTimeout: timed out") == "timeout"
+    assert cause("ValueError: x") == "ValueError"
 
 
 def test_dashboard_api_requires_login_and_scopes_user(db):
