@@ -12,7 +12,7 @@ Nguyên tắc nhóm theo: **giới hạn thiệt hại bằng code và cấu hì
 | Test Prompt Injection trong Eval Set, có kết quả | Có: UC-03 3 case `injection`, `injection_ok = 1.0`; UC-11 case tấn công | [evals/uc03/README.md](../evals/uc03/README.md), [docs/uc-11.md](uc-11.md) |
 | Approval Gate + Audit Log cho hành động ghi | Có: duyệt lịch trình, lưu bộ nhớ, hỏi lại người dùng | Mục 4 |
 | Secret: `.env.example`, `.gitignore`, không có key trong repo/log/trace | Có, gitleaks quét cả lịch sử trong CI | Mục 6 |
-| MCP: lý do, server đã duyệt, ảnh Inspector | Đang làm (UC-10, W10-P2-4/5); yêu cầu an toàn ở mục 7 | [docs/uc-10.md](uc-10.md) khi xong |
+| MCP: lý do, server đã duyệt, ảnh Inspector | Có (UC-10, W10-P2-4/5): server stdio 5 tool đọc, pin SHA-256 mô tả, chặn tool lạ; ảnh Inspector P2 chụp | [docs/uc-10.md](uc-10.md), `tests/test_mcp_server.py` |
 
 ## 1. Least Privilege: bảng phân quyền tool
 

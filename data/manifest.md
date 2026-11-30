@@ -21,7 +21,7 @@ Lập manifest: 09/11/2026.
 | osm_snapshot.json | Trích xuất tuyển chọn từ Overpass/OSM | ODbL-1.0 | 25/10/2026 theo data/README.md | 31 element: 26 POI OSM và 5 vùng | scripts/prepare_hue_data.py, từ dữ liệu Overpass tải trước |
 | travel_matrix.csv | OSRM, routing trên dữ liệu OSM | ODbL-1.0, dữ liệu dẫn xuất OSM | computed_at 2026-10-24T18:54:30+00:00 | 900 cặp có hướng, mode drive | scripts/build_travel_matrix.py |
 | routing_provenance.json | Metadata lần lấy ma trận OSRM | Attribution OSM/OSRM; dữ liệu dẫn xuất OSM theo ODbL-1.0 | computed_at 2026-10-24T18:54:30+00:00 | 1 object; 30 sources, 30 destinations | scripts/build_travel_matrix.py |
-| poi_images.csv | Wikimedia Commons, tác giả và link từng ảnh | CC0, Public domain, CC BY, CC BY-SA theo từng dòng | retrieved_at 2026-11-09 | 25 dòng ảnh POI cho web/public/poi | P4 chọn thủ công, ảnh quán ăn ghi illustrative=1 |
+| poi_images.csv | Wikimedia Commons (đa số), tác giả và link từng ảnh; 1 ảnh do Bảo tàng Hồ Chí Minh Huế cho phép dùng | CC0, Public domain, CC BY, CC BY-SA theo từng dòng; "Permission" cho ảnh được cơ quan cho phép | retrieved_at 2026-11-09 (3 ảnh quán thay 2026-11-29 do trùng) | 25 dòng ảnh POI cho web/public/poi | P4 chọn thủ công, ảnh quán ăn ghi illustrative=1 |
 
 Thời điểm routing trên tương ứng 01:54:30 ngày 25/10/2026 tại Việt Nam.
 Snapshot OSM có `timestamp_osm_base=2026-06-01T08:52:28Z`;
@@ -32,8 +32,8 @@ không coi ngày tải 25/10 là ngày bản đồ được cập nhật.
 | File | SHA256 |
 |---|---|
 | osm_snapshot.json | e2b86d2e4cc6160ac67438affbfd752aacd11ccb53decf87d49318fc6c89fdc4 |
-| poi_images.csv | 9cf24d9b05bad0ae8c47379cd8c23d8fea087467f50cd6a8aa591464f3b1b60e |
-| poi.csv | 83224641dedf68c78699e24d49a057d1514eb6786c42bb04c987eace1bf05a9b |
+| poi_images.csv | 84f629b6717af46669d52a474285baa2c222f0825011942600e72304de5d38c4 |
+| poi.csv | 5ef57f3dc32ceb71abc2ac0881a0e512d8ec498df6350b7fab5a5e0d36dab6ed |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
 | routing_provenance.json | 0a1b4bb9ff94a4843c0b5fab65ca3368e7b7bf5cfc0d97a3aded108d68d823db |
 | travel_matrix.csv | 8f9cf8ad2557e3239231551f6ea239a75bf13c43bfa72e46a005359c2a33dd2e |
@@ -61,9 +61,11 @@ nghĩa có quyền tái sử dụng toàn bài báo.
 
 ## Chất lượng và giới hạn
 
-- Checker hiện báo 30 POI hợp lệ; 22 POI chưa có giờ, 27 POI chưa có giá.
+- Checker hiện báo 30 POI hợp lệ; 16 POI chưa có giờ (5 trong đó là khách sạn, không cần), 19 POI chưa có giá
+  (cập nhật 28/11/2026, `scripts/apply_verified_data_2811.py`).
 - Các giá chưa biết giữ NULL, không coi là miễn phí.
-- Ba giá đã có nguồn trích dẫn trong sources_licenses.csv;
+- 11 giá (3 cũ + 8 mới 28/11/2026, gồm 6 điểm miễn phí 0đ có nguồn) có nguồn theo trường
+  `<poi_id>#ticket_price_vnd` trong sources_licenses.csv;
   ticket lập manifest này chưa kiểm chứng lại giá trực tuyến.
 - Thiếu giá khiến tổng chi phí chuyến đi có thể chưa đầy đủ.
 - Vùng quân sự lấy từ OSM là policy loại khỏi gợi ý,

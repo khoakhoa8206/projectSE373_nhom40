@@ -502,6 +502,8 @@ def fmt(attribute, value, lang="vi"):
     vi = lang == "vi"
     if value == "closed":
         return "đóng cửa" if vi else "closed"
+    if attribute == "adult_price" and value == 0:
+        return "miễn phí" if vi else "free"
     if attribute == "adult_price":
         return f"{value:,}".replace(",", ".") + "đ" if vi else f"{value:,} VND"
     if attribute in ("temp_min_c", "temp_max_c", "precip_mm", "distance_m"):
@@ -515,7 +517,22 @@ def fmt(attribute, value, lang="vi"):
     return str(value)
 
 
+def included_in(poi_id, lang="vi"):
+    """POI không bán vé riêng mà nằm trong vé điểm khác (tag `included_in:<poi_id>`) → câu hiển thị, hoặc None."""
+    try:
+        tags = get_poi(poi_id).get("tags") or []
+        parent = next((t.split(":", 1)[1] for t in tags if t.startswith("included_in:")), None)
+        if not parent:
+            return None
+        name = get_poi(parent)["name_vi" if lang == "vi" else "name_en"] or get_poi(parent)["name_vi"]
+    except (ValueError, KeyError, StopIteration):
+        return None
+    return f"đã gồm trong vé {name}" if lang == "vi" else f"included in the {name} ticket"
+
+
 def corrected_text(claim: DraftClaim, ev: Evidence, lang="vi"):
+    if claim.attribute == "adult_price" and ev.value_norm == 0 and claim.poi_id and (label := included_in(claim.poi_id, lang)):
+        return label
     if claim.attribute == "closed_day":  # nguồn nói vẫn mở cửa ngày đó
         return f"mở cửa {claim.value_raw}" if lang == "vi" else f"open on {claim.value_raw}"
     return fmt(claim.attribute, ev.value_norm, lang)

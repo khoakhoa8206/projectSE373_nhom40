@@ -1,0 +1,14 @@
+{"fixture": "bad_01-sau-gio-dong-cua.json", "slot_ref": "bad-01:d1-s3", "rule": "opening_hours", "reviewer": "local_expert", "message": "Lăng Khải Định đóng cửa 17:00 theo dữ liệu"}
+{"fixture": "bad_02-bao-tang-thu-hai.json", "slot_ref": "bad-02:d1-s2", "rule": "opening_hours", "reviewer": "local_expert", "message": "Bảo tàng Hồ Chí Minh nghỉ thứ Hai"}
+{"fixture": "bad_03-vuot-ngan-sach.json", "slot_ref": null, "rule": "budget", "reviewer": "budget", "message": "Tổng vé 2.000.000 vượt ngân sách 1.000.000"}
+{"fixture": "bad_04-gia-bia.json", "slot_ref": "bad-04:d1-s1", "rule": "fabricated_value", "reviewer": "budget", "message": "cost_vnd 100.000 ≠ 200.000 × 2 người"}
+{"fixture": "bad_04-gia-bia.json", "slot_ref": "bad-04:d1-s2", "rule": "fabricated_value", "reviewer": "budget", "message": "Madam Thu chưa có giá trong dữ liệu nhưng slot ghi 150.000"}
+{"fixture": "bad_05-vung-han-che.json", "slot_ref": "bad-05:d1-s2", "rule": "restricted_area", "reviewer": "safety", "message": "POI nằm trong vùng landuse=military theo OSM"}
+{"fixture": "bad_06-tre-nho-qua-tai.json", "slot_ref": null, "rule": "overload", "reviewer": "safety", "message": "Nhịp relaxed có trẻ 4 tuổi: 4 điểm/ngày vượt mức 3"}
+{"fixture": "bad_06-tre-nho-qua-tai.json", "slot_ref": "bad-06:d1-s4", "rule": "overload", "reviewer": "safety", "message": "Lăng Khải Định walking_level=high không hợp trẻ dưới 7 tuổi"}
+{"fixture": "bad_07-khong-kip-di-chuyen.json", "slot_ref": "bad-07:d1-s2", "rule": "overlap", "reviewer": "local_expert", "message": "Cần 13 phút lái xe, chỉ để 5 phút giữa 2 slot"}
+{"fixture": "bad_08-mua-lon-ngoai-troi.json", "slot_ref": "bad-08:d1-s1", "rule": "weather", "reviewer": "safety", "message": "Mưa lớn + ven sông mùa lũ: 180 phút ngoài trời"}
+{"fixture": "bad_09-khoan-chua-co-gia.json", "slot_ref": "bad-09:d1-s2", "rule": "unpriced_item", "reviewer": "budget", "message": "Khoản chưa có giá phải hiện 'Chưa có giá', tổng chưa đầy đủ"}
+{"fixture": "bad_10-chong-gio-va-gio-dong.json", "slot_ref": "bad-10:d1-s2", "rule": "overlap", "reviewer": "local_expert", "message": "Bắt đầu 10:00 trước khi slot Đại Nội kết thúc 10:30"}
+{"fixture": "bad_10-chong-gio-va-gio-dong.json", "slot_ref": "bad-10:d1-s3", "rule": "opening_hours", "reviewer": "local_expert", "message": "Bảo tàng Hồ Chí Minh nghỉ trưa 11:30-13:00"}
+{"fixture": "bad_11-hai-ngay-qua-tai.json", "slot_ref": null, "rule": "overload", "reviewer": "local_expert", "message": "Ngày 2: 6 điểm tham quan, vượt 5 của nhịp moderate"}

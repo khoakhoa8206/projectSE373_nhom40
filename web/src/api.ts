@@ -7,7 +7,7 @@ export type PoiImage = { file: string; illustrative: boolean; title: string; aut
 export type Poi = {
   poi_id: string; name_vi: string; name_en: string | null; category: "attraction" | "food" | "lodging"; lat: number; lon: number;
   opening_hours: string | null; ticket_price_vnd: number | null; source_url: string; license: string; verified_at: string;
-  image: PoiImage | null; has_story?: boolean;
+  image: PoiImage | null; has_story?: boolean; tags?: string[];
 };
 
 export type PoiDetail = Poi & {
@@ -78,6 +78,8 @@ export type Slot = {
   name_en?: string | null;
   lat: number | null;
   lon: number | null;
+  /** JSON list tag của POI (vd "included_in:hue-dai-noi"); backend cũ có thể không gửi. */
+  poi_tags?: string | null;
 };
 
 export type Itinerary = {

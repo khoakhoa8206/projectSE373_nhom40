@@ -43,7 +43,7 @@ def test_real_bundle_counts_and_repeat_load(bundle):
     assert repo.query("SELECT COUNT(*) AS n FROM pois")[0]["n"] == 30
     assert repo.query("SELECT COUNT(*) AS n FROM restricted_zones")[0]["n"] == 5
     assert repo.query("SELECT COUNT(*) AS n FROM travel_matrix")[0]["n"] == 900
-    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == 27  # 3 vé có nguồn báo chí
+    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == 16  # 14 giá điểm tham quan có nguồn (28/11 + 30/11); còn lại quán/khách sạn
 
 
 def test_cli_complete(bundle, monkeypatch):
@@ -150,8 +150,8 @@ def test_api_three_days_with_real_tools(bundle, monkeypatch, condition):
     expected_status = "failed_validation" if condition == "heavy_rain" else "validated"
     assert result["status"] == expected_status and result["error"] is None
     itinerary = client.get(f"/api/trips/{trip_id}/itinerary").json()
-    assert len(itinerary["slots"]) == 3 and itinerary["has_unpriced_item"] == 1
-    # code điền giá từ dữ liệu (Đại Nội 200k + lăng Tự Đức 150k), Thiên Mụ chưa có giá -> has_unpriced_item
+    assert len(itinerary["slots"]) == 3 and itinerary["has_unpriced_item"] == 0
+    # code điền giá từ dữ liệu (Đại Nội 200k + lăng Tự Đức 150k), Thiên Mụ miễn phí có nguồn (0đ) -> không còn mục chưa có giá
     assert itinerary["total_cost_vnd"] == 350000
     if condition == "heavy_rain":
         # Fake luôn nộp lại Thiên Mụ ven sông; chính vụ + mưa lớn phải giữ lỗi, không báo thành công.
