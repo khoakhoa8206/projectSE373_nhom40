@@ -273,7 +273,12 @@ def verify(body: TextIn, user_id: str = Depends(current_user)):
     finally:
         ms = round((time.perf_counter() - t0) * 1000)
         repo.finish_run(run_id, status, usage["in"], usage["out"], usage["cost"], ms)
-    claims = [c.model_dump() for c in result["claims"]]
+    # lý do nhãn (weather_anomalous, no_source...) nằm trong trace guardrail/claim, cùng thứ tự với claims: để UI nói rõ vì sao
+    reasons = [json.loads(r["result"]).get("reason") for r in repo.query(
+        "SELECT result FROM trace_events WHERE run_id = ? AND kind = 'guardrail' AND name = 'claim' ORDER BY seq", (run_id,))]
+    if len(reasons) != len(result["claims"]):
+        reasons = [None] * len(result["claims"])
+    claims = [c.model_dump() | {"reason": why} for c, why in zip(result["claims"], reasons, strict=True)]
     return {"text": result["text"], "blocked": result["blocked"], "claims": claims, "lines": by_line(result["text"], claims), "run_id": run_id}
 
 

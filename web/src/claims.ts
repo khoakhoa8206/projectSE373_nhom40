@@ -8,6 +8,15 @@ export type ClaimLike = {
   verified_at: string | null;
   corrected_text: string | null;
   evidence_kind?: "tool" | "kb" | null;
+  reason?: string | null; // lý do nhãn từ verifier (trace guardrail/claim), có ở trang Kiểm chứng
+};
+
+/** Vì sao chưa xác minh: nói rõ cho người dùng thay vì câu chung "chưa có nguồn". */
+const WHY: Record<string, [string, string]> = {
+  weather_anomalous: ["Nguồn thời tiết trả số liệu bất thường (ngoài miền khí hậu, mưa âm...), không dùng làm bằng chứng", "The weather source returned implausible data (out of climate range, negative rain...), so it is not used as evidence"],
+  entity_not_found: ["Không xác định được địa điểm trong câu để tra nguồn", "Could not tell which place this is about, so no source was checked"],
+  unsupported_format: ["Chưa đọc được định dạng này (vd ngày âm lịch, \"ngày mai\" không kèm ngày)", "This format is not supported yet (e.g. lunar dates, \"tomorrow\" without a date)"],
+  sources_disagree: ["Các nguồn chưa thống nhất với nhau", "The sources disagree with each other"],
 };
 
 type Lang = "vi" | "en";
@@ -37,7 +46,7 @@ export function claimView(c: ClaimLike, lang: Lang) {
   const s = STATE[c.status];
   const detail = {
     verified: pick(["Khớp với nguồn", "Matches the source"]),
-    unverified: pick(["Chưa có nguồn để đối chiếu, hãy kiểm tra lại trước khi đi", "No source to check against, please confirm before you go"]),
+    unverified: pick(WHY[c.reason ?? ""] ?? ["Chưa có nguồn để đối chiếu, hãy kiểm tra lại trước khi đi", "No source to check against, please confirm before you go"]),
     contradicted: `${pick(["Giá trị theo nguồn", "Value from source"])}: ${c.corrected_text ?? ""}`,
   }[c.status];
   const host = sourceHost(c.source_url);

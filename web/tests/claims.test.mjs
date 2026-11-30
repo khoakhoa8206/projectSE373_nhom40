@@ -35,3 +35,10 @@ test("không tạo link cho URL lạ", () => {
   assert.equal(sourceHost("không phải url"), null);
   assert.equal(sourceHost("http://127.0.0.1:8081/forecast?date=2026-11-27"), "127.0.0.1");
 });
+
+test("chưa xác minh nói rõ lý do: nguồn thời tiết bất thường khác với thiếu nguồn", () => {
+  const odd = claimView({ ...base, claim_type: "weather", status: "unverified", reason: "weather_anomalous" }, "vi");
+  assert.match(odd.detail, /bất thường/);
+  const none = claimView({ ...base, status: "unverified", reason: "no_source" }, "vi");
+  assert.match(none.detail, /Chưa có nguồn/);
+});
