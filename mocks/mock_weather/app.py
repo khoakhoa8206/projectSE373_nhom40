@@ -1,5 +1,5 @@
 """mock-weather (P4): tiến trình HTTP riêng, cổng 8081. Chạy: uvicorn mocks.mock_weather.app:app --port 8081
-Dữ liệu cố định theo ngày (mock_data.json) nên chạy lại ra cùng kết quả.
+Dữ liệu cố định theo ngày (mock_data.json, 01/11 → 31/12/2026) nên chạy lại ra cùng kết quả.
 Chế độ bơm lỗi: header X-Mock-Mode, nếu không có thì biến môi trường MOCK_WEATHER_MODE (mặc định normal)."""
 
 import asyncio
