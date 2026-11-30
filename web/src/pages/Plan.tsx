@@ -55,8 +55,9 @@ function dayCount(a: string, b: string) {
 }
 
 export function PlanPage({ shell, preset }: { shell: Shell; preset: string }) {
+  const today = new Date().toLocaleDateString("sv"); // YYYY-MM-DD theo giờ máy; mặc định đi từ ngày mai, 3 ngày
   const [form, setForm] = useState<Form>({
-    start_date: "2026-11-25", end_date: "2026-11-27", adults: 2, children: "", budget: "8000000",
+    start_date: addDays(today, 1)!, end_date: addDays(today, 3)!, adults: 2, children: "", budget: "8000000",
     interests: ["history", "food"], pace: "moderate", language: getLang(), mobility_notes: "",
   });
   const [text, setText] = useState(preset);
