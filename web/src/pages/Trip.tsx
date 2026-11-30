@@ -7,6 +7,7 @@ import { NearestPlace } from "../components/NearestPlace";
 import MapView, { DAY_COLORS } from "../MapView";
 import { getLang, poiName, t } from "../i18n";
 import { nearestPoi, useSessionLocation } from "../location";
+import { applyFilter, bookingLinks, current, ordered, summary, type Filter } from "../progress";
 import { ClaimBadge, Empty, go, interest, localIso, Photo, Skeleton, vnd } from "../ui";
 import { status } from "./Plan";
 
@@ -15,6 +16,7 @@ const TABS = [["plan", ["Lịch trình", "Itinerary"]], ["review", ["Review", "R
 type Tab = (typeof TABS)[number][0];
 const REVIEWER = { local_expert: ["Chuyên gia địa phương", "Local expert"], budget: ["Kiểm ngân sách", "Budget check"], safety: ["An toàn", "Safety"] } as const;
 const SEVERITY = { low: ["thấp", "low"], medium: ["trung bình", "medium"], high: ["cao", "high"] } as const;
+const REFRESH_MS = 15000;
 
 export default function TripPage({ id, run, shell }: { id: string; run: string | null; shell: Shell }) {
   const [d, setD] = useState<TripDetail | null>(null);
@@ -37,6 +39,11 @@ export default function TripPage({ id, run, shell }: { id: string; run: string |
   }, [id, shell.askLogin]);
   useEffect(load, [load, shell.user]);
   useEffect(() => setStream(run), [run]);
+  // Gần thời gian thực: đánh dấu từ máy khác / tab khác, nhật ký vừa tóm tắt xong hiện ra mà không cần tải lại trang
+  useEffect(() => {
+    const timer = setInterval(() => { if (document.visibilityState === "visible") load(); }, REFRESH_MS);
+    return () => clearInterval(timer);
+  }, [load]);
 
   async function decide(decision: Decision, response: unknown) {
     if (!d?.pending) return;
@@ -144,18 +151,35 @@ const EVENT: Record<string, [string, string]> = {
 
 function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell: Shell; claimsOf: (s: string) => TripDetail["claims"]; reload: () => void; tripId: string }) {
   const it = d.itinerary!;
-  const days = [...new Set(it.slots.map((s) => s.day_index))];
+  const allDays = [...new Set(it.slots.map((s) => s.day_index))].sort((a, b) => a - b);
   const canLog = d.trip.status === "approved";
-  async function mark(s: Slot, type: "slot_done" | "slot_skipped") {
-    await api(`/trips/${tripId}/events`, { json: { occurred_at: localIso(), day_index: s.day_index, event_type: type, slot_id: s.slot_id, payload: {} } });
-    reload();
-    if (shell.llm) refreshJournal(tripId, s.day_index, reload);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [error, setError] = useState("");
+  const clock = useClock();
+  async function post(json: object, day: number) {
+    setError("");
+    try {
+      await api(`/trips/${tripId}/events`, { json: { occurred_at: localIso(), day_index: day, ...json } });
+      reload();
+      if (shell.llm) refreshJournal(tripId, day, reload);
+      return true;
+    } catch (e) {
+      setError((e as ApiError).message);
+      return false;
+    }
   }
+  const mark = (s: Slot, type: "slot_done" | "slot_skipped") =>
+    post({ event_type: type, slot_id: s.slot_id, poi_id: s.poi_id, payload: {} }, s.day_index);
   // Vị trí chỉ để vẽ chấm "bạn ở đây" và tìm điểm gần nhất ngay trên trình duyệt; không gửi lên máy chủ.
   const here = useSessionLocation();
   const stops = it.slots.flatMap((s) => (s.lat != null && s.lon != null ? [{ ...s, lat: s.lat, lon: s.lon }] : []));
   const nearest = nearestPoi(here.coords, stops);
   const nearestPlace = nearest && shell.pois.find((p) => p.poi_id === nearest.poi_id); // ảnh, giờ, giá có nguồn của điểm đó
+  const now = current(it.slots, clock.date, clock.time);
+  const visible = ordered(applyFilter(it.slots, filter));
+  const days = allDays.filter((day) => visible.some((s) => s.day_index === day));
+  const filters: [Filter, string][] = [["all", t("Tất cả", "All")], ["done", t("Đã đi", "Visited")], ["todo", t("Chưa đi", "Not yet")],
+    ...allDays.map((x): [Filter, string] => [`day:${x}`, t(`Ngày ${x}`, `Day ${x}`)])];
   return (
     <div className="plan-grid">
       <div>
@@ -166,8 +190,14 @@ function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell:
         </p>
         <p>{t("Chi phí đã có giá", "Priced costs")}: <b>{it.total_cost_vnd == null ? t("chưa có", "none yet") : vnd(it.total_cost_vnd)}</b>{it.has_unpriced_item ? t(", còn các mục chưa có giá", ", some items have no price yet") : ""}</p>
         {it.violations.map((v) => <p key={v.violation_id} className="warn small">[{v.rule}] {v.message}</p>)}
+        <TripProgress slots={it.slots} now={now} />
+        <div className="seg filter" role="group" aria-label={t("Lọc điểm trên danh sách và bản đồ", "Filter stops on the list and map")}>
+          {filters.map(([v, label]) => <button key={v} aria-pressed={filter === v} onClick={() => setFilter(v)}>{label}</button>)}
+        </div>
+        {error && <p className="error" role="alert">{error}</p>}
+        {days.length === 0 && <p className="muted small">{filter === "done" ? t("Chưa đi điểm nào.", "No stops visited yet.") : t("Đã đi hết các điểm.", "All stops are done.")}</p>}
         {days.map((day) => {
-          const slots = it.slots.filter((s) => s.day_index === day);
+          const slots = visible.filter((s) => s.day_index === day);
           return (
             <section key={day} className="day">
               <h3><span className="day-mark" style={{ background: DAY_COLORS[(day - 1) % DAY_COLORS.length] }}>{day}</span>{slots[0].slot_date}</h3>
@@ -175,11 +205,13 @@ function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell:
                 const poi = shell.pois.find((p) => p.poi_id === s.poi_id);
                 const claims = claimsOf(s.slot_id);
                 const priceWrong = claims.some((c) => c.claim_type === "price" && c.status === "contradicted");
+                const notes = d.events.filter((e) => e.event_type === "note" && e.slot_id === s.slot_id);
+                const isNow = now?.slot_id === s.slot_id;
                 return (
-                  <div key={s.slot_id} className={`slot ${s.progress ?? ""}`}>
+                  <div key={s.slot_id} id={`slot-${s.slot_id}`} className={`slot ${s.progress ?? ""}${isNow ? " now" : ""}`}>
                     <div className="slot-photo">{poi && <Photo poi={poi} />}</div>
                     <div>
-                      <p className="slot-time">{s.start_time} - {s.end_time}</p>
+                      <p className="slot-time">{s.start_time} - {s.end_time}{isNow && <span className="tag now-tag">{t("Đang diễn ra", "Happening now")}</span>}</p>
                       <p className="slot-name">{s.poi_id ? <a href={`#/poi/${s.poi_id}`}>{poiName(s)}</a> : t("Tự do", "Free time")}</p>
                       <p className="small">{s.activity}</p>
                       <div className="tags">
@@ -190,12 +222,23 @@ function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell:
                         {claims.filter((c) => c.status !== "unverified").map((c, i) => <ClaimBadge key={i} c={c} />)}
                       </div>
                       {s.note && <p className="muted tiny">{s.note}</p>}
-                      {canLog && (s.progress === "planned" ? (
+                      {s.poi_id && (
+                        <p className="ext-links">
+                          {bookingLinks(poiName(s), poi?.category).map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">{t(...l.label)} ↗</a>)}
+                        </p>
+                      )}
+                      {notes.map((n) => <p key={n.event_id} className="slot-note small">✎ {n.payload?.text}</p>)}
+                      {canLog && s.poi_id && ((s.progress ?? "planned") === "planned" ? (
                         <div className="slot-actions">
                           <button onClick={() => mark(s, "slot_done")}>{t("Đã đi", "Visited")}</button>
                           <button onClick={() => mark(s, "slot_skipped")}>{t("Bỏ qua", "Skip")}</button>
                         </div>
-                      ) : <p className="small"><b>{s.progress === "done" ? t("Đã đi", "Visited") : t("Đã bỏ qua", "Skipped")}</b></p>)}
+                      ) : (
+                        <>
+                          <p className="small"><b>{s.progress === "done" ? t("✓ Đã đi", "✓ Visited") : t("✕ Đã bỏ qua", "✕ Skipped")}</b></p>
+                          <SlotNote onSave={(text) => post({ event_type: "note", slot_id: s.slot_id, poi_id: s.poi_id, payload: { text } }, s.day_index)} />
+                        </>
+                      ))}
                     </div>
                   </div>
                 );
@@ -215,10 +258,78 @@ function PlanTab({ d, shell, claimsOf, reload, tripId }: { d: TripDetail; shell:
           <NearestPlace poi={nearestPlace} here={here.coords} title={t("Điểm gần bạn nhất trong lịch", "Closest stop in your itinerary")} onClear={here.clear}
             extra={<p className="small">{t(`Ngày ${nearest.day_index}`, `Day ${nearest.day_index}`)} · {nearest.start_time} - {nearest.end_time}</p>} />
         )}
-        <MapView slots={it.slots} pois={[]} here={here.coords} nearest={nearest && { lat: nearest.lat, lon: nearest.lon, name: poiName(nearest) }} />
-        <p className="muted tiny">{t("Đường liền là đường đi thực tế bằng ô tô (định tuyến OSRM trên dữ liệu OSM). Nét đứt: chưa lấy được tuyến, chỉ nối thẳng theo thứ tự tham quan.", "Solid lines are real driving routes (OSRM routing on OSM data). Dashed: route unavailable, straight line in visiting order.")} {t("Vị trí của bạn chỉ hiện trên máy này, không gửi lên máy chủ.", "Your location stays on this device and is never sent to the server.")}</p>
+        <MapView slots={it.slots} pois={[]} here={here.coords} filter={filter} nearest={nearest && { lat: nearest.lat, lon: nearest.lon, name: poiName(nearest) }} />
+        <p className="muted tiny">{t("Đường liền là đường đi thực tế bằng ô tô (định tuyến OSRM trên dữ liệu OSM), chỉ vẽ đoạn còn phải đi; điểm đã đi (✓) và bỏ qua (✕) chuyển xám. Nét đứt: chưa lấy được tuyến, chỉ nối thẳng theo thứ tự tham quan.", "Solid lines are real driving routes (OSRM routing on OSM data), drawn only for the part still ahead; visited (✓) and skipped (✕) stops turn grey. Dashed: route unavailable, straight line in visiting order.")} {t("Vị trí của bạn chỉ hiện trên máy này, không gửi lên máy chủ.", "Your location stays on this device and is never sent to the server.")}</p>
       </div>
     </div>
+  );
+}
+
+/** Giờ máy (ngày + HH:MM), cập nhật mỗi 30 s để biết điểm nào đang diễn ra. */
+function useClock() {
+  const read = () => { const iso = localIso(); return { date: iso.slice(0, 10), time: iso.slice(11, 16) }; };
+  const [now, setNow] = useState(read);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(read()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+  return now;
+}
+
+/** Thanh tiến trình: đếm, phần đã qua, dải điểm theo thứ tự (bấm để cuộn tới điểm đó). */
+function TripProgress({ slots, now }: { slots: Slot[]; now: Slot | null }) {
+  const s = summary(slots);
+  if (!s.total) return null;
+  const stops = ordered(slots).filter((x) => x.poi_id);
+  const next = s.next as Slot | null;
+  const jump = (id: string) => document.getElementById(`slot-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  return (
+    <section className="trip-progress" aria-label={t("Tiến trình chuyến đi", "Trip progress")}>
+      <p>
+        <b>{t(`Đã đi ${s.done}/${s.total} điểm`, `Visited ${s.done}/${s.total} stops`)}</b>
+        {s.skipped > 0 && t(` · bỏ qua ${s.skipped}`, ` · skipped ${s.skipped}`)}
+        {next
+          ? <> · {t("Tiếp theo", "Next")}: <a href={`#slot-${next.slot_id}`} onClick={(e) => { e.preventDefault(); jump(next.slot_id); }}>{poiName(next)}</a> ({t("ngày", "day")} {next.day_index}, {next.start_time})</>
+          : t(" · Đã xong hết các điểm", " · All stops done")}
+        {now && <> · <span className="now-tag tag">{t("Đang diễn ra", "Now")}: {poiName(now) || t("Tự do", "Free time")}</span></>}
+      </p>
+      <div className="meter" role="progressbar" aria-label={t("Phần chuyến đi đã qua", "Share of the trip done")} aria-valuemin={0} aria-valuemax={s.total} aria-valuenow={s.done + s.skipped}>
+        <i style={{ width: `${Math.round(s.ratio * 100)}%` }} />
+      </div>
+      <ol className="stops-rail">
+        {stops.map((x, i) => {
+          const state = x.progress ?? "planned";
+          const dayStart = i === 0 || stops[i - 1].day_index !== x.day_index;
+          return (
+            <li key={x.slot_id} className={`${state}${next?.slot_id === x.slot_id ? " next" : ""}${dayStart ? " day-start" : ""}`}>
+              <button aria-label={`${t("Ngày", "Day")} ${x.day_index} · ${x.start_time} · ${poiName(x)}`} title={`${t("Ngày", "Day")} ${x.day_index} · ${x.start_time} · ${poiName(x)}`}
+                onClick={() => jump(x.slot_id)} style={state === "planned" ? { borderColor: DAY_COLORS[(x.day_index - 1) % DAY_COLORS.length] } : undefined}>
+                {state === "done" ? "✓" : state === "skipped" ? "✕" : i + 1}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  );
+}
+
+/** Ghi thêm vào nhật ký cho điểm đã đi (sự kiện note gắn slot; có LLM thì nhật ký ngày tự tóm tắt lại). */
+function SlotNote({ onSave }: { onSave: (text: string) => Promise<boolean> }) {
+  const [text, setText] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    if (await onSave(text.trim())) setText("");
+    setBusy(false);
+  }
+  return (
+    <form className="slot-note-form" onSubmit={save}>
+      <input aria-label={t("Ghi thêm vào nhật ký", "Add to journal")} placeholder={t("Ghi thêm vào nhật ký: cảm nhận, món đã ăn...", "Add to journal: impressions, what you ate...")}
+        maxLength={500} value={text} onChange={(e) => setText(e.target.value)} />
+      <button disabled={busy || !text.trim()}>{t("Lưu", "Save")}</button>
+    </form>
   );
 }
 

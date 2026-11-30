@@ -4,9 +4,11 @@ import { api, type Poi, type Slot } from "./api";
 import { getLang, poiName, t } from "./i18n";
 import { distanceM, formatDistance } from "./geo";
 import type { Coords } from "./location";
+import { applyFilter, ordered, remainingRoute, type Filter } from "./progress";
 
 const HUE: L.LatLngTuple = [16.4637, 107.5909];
 export const DAY_COLORS = ["#0f5f73", "#c2410c", "#7c3aed", "#15803d", "#be123c"];
+const PAST = "#9ca3af"; // điểm đã đi / bỏ qua
 const POI_COLORS = { attraction: "#475569", food: "#b45309", lodging: "#0369a1" };
 // loại POI không chỉ thể hiện bằng màu
 const poiLabel = (c: Poi["category"]) => ({ attraction: t("điểm tham quan", "attraction"), food: t("ăn uống", "food"), lodging: t("lưu trú", "stay") })[c];
@@ -22,8 +24,8 @@ function popup(s: Slot): HTMLElement {
 
 /** Bản đồ OSM: mọi POI + marker đánh số theo thứ tự trong ngày + đường nối các điểm (mỗi ngày một màu) + vị trí người dùng
  * nếu có, nối tới điểm gần nhất (nearest) kèm khoảng cách. */
-export default function MapView({ slots, pois, here, nearest }: {
-  slots: Slot[]; pois: Poi[]; here?: Coords | null; nearest?: { lat: number; lon: number; name: string } | null;
+export default function MapView({ slots, pois, here, nearest, filter = "all" }: {
+  slots: Slot[]; pois: Poi[]; here?: Coords | null; nearest?: { lat: number; lon: number; name: string } | null; filter?: Filter;
 }) {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
@@ -84,6 +86,9 @@ export default function MapView({ slots, pois, here, nearest }: {
     map.current!.fitBounds([pt, to], { padding: [48, 48], maxZoom: 16 });
   }, [here, nLat, nLon, nName, lang]);
 
+  // Khoá nội dung: trang tự tải lại định kỳ tạo mảng mới, chỉ vẽ lại khi điểm / trạng thái / bộ lọc thực sự đổi.
+  const key = slots.map((s) => `${s.slot_id}:${s.progress ?? ""}`).join() + `|${filter}`;
+  const fitted = useRef("");
   useEffect(() => {
     const group = layer.current!;
     group.clearLayers();
@@ -91,11 +96,14 @@ export default function MapView({ slots, pois, here, nearest }: {
     const all: L.LatLngTuple[] = [];
     for (const day of new Set(slots.map((s) => s.day_index))) {
       const color = DAY_COLORS[(day - 1) % DAY_COLORS.length];
-      const stops = slots.filter((s) => s.day_index === day && s.lat != null && s.lon != null);
-      const pts = stops.map((s) => [s.lat!, s.lon!] as L.LatLngTuple);
-      // Vẽ ngay nét đứt nối thẳng; lấy được tuyến OSRM (đường đi thực tế) thì thay bằng đường liền.
-      const line = L.polyline(pts, { color, weight: 3, opacity: 0.7, dashArray: "6 6" }).addTo(group);
-      const ids = stops.map((s) => s.poi_id);
+      const stops = ordered(slots.filter((s) => s.day_index === day && s.lat != null && s.lon != null));
+      const shown = new Set(applyFilter(stops, filter));
+      if (!shown.size) continue;
+      // Chỉ nối đoạn còn phải đi (từ điểm đã đi gần nhất); đoạn đã qua biến mất. Vẽ ngay nét đứt nối thẳng, lấy được tuyến
+      // OSRM (đường đi thực tế) thì thay bằng đường liền.
+      const route = filter === "done" ? [] : remainingRoute(stops);
+      const line = L.polyline(route.map((s) => [s.lat!, s.lon!] as L.LatLngTuple), { color, weight: 3, opacity: 0.7, dashArray: "6 6" }).addTo(group);
+      const ids = route.map((s) => s.poi_id);
       if (ids.length >= 2 && ids.every(Boolean)) {
         api<{ coordinates: L.LatLngTuple[] | null }>(`/ui/route?pois=${encodeURIComponent(ids.join(","))}`).then((r) => {
           if (!alive || !r.coordinates) return;
@@ -104,14 +112,21 @@ export default function MapView({ slots, pois, here, nearest }: {
         }, () => undefined);
       }
       stops.forEach((s, i) => {
-        const icon = L.divIcon({ className: "pin", html: `<span style="background:${color}">${i + 1}</span>`, iconSize: [26, 26] });
-        L.marker(pts[i], { icon, title: poiName(s) || s.activity }).bindPopup(popup(s)).addTo(group);
+        if (!shown.has(s)) return;
+        // đã đi ✓ / bỏ qua ✕ chuyển xám (ký hiệu + màu, không chỉ bằng màu); chưa đi giữ màu ngày + số thứ tự trong ngày
+        const past = s.progress === "done" || s.progress === "skipped";
+        const html = `<span style="background:${past ? PAST : color}">${s.progress === "done" ? "✓" : s.progress === "skipped" ? "✕" : i + 1}</span>`;
+        const icon = L.divIcon({ className: "pin", html, iconSize: [26, 26] });
+        L.marker([s.lat!, s.lon!], { icon, title: poiName(s) || s.activity }).bindPopup(popup(s)).addTo(group);
+        all.push([s.lat!, s.lon!]);
       });
-      all.push(...pts);
     }
-    if (all.length) map.current!.fitBounds(all, { padding: [30, 30], maxZoom: 15 });
+    // canh khung nhìn khi tập điểm hiển thị đổi (đổi bộ lọc, lịch mới), không canh lại mỗi lần đánh dấu đã đi
+    const shownKey = all.join(";");
+    if (all.length && fitted.current !== shownKey) map.current!.fitBounds(all, { padding: [30, 30], maxZoom: 15 });
+    fitted.current = shownKey;
     return () => { alive = false; };
-  }, [slots, lang]);
+  }, [key, lang]); // vẽ theo key (nội dung), không theo định danh mảng slots
 
   return <div ref={el} className="map" role="region" aria-label={t("Bản đồ lịch trình", "Itinerary map")} />;
 }

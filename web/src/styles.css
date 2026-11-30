@@ -440,3 +440,24 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .eval-delta.better { color: var(--ok-text); font-weight: 600; }
 .eval-delta.worse { color: var(--err); font-weight: 600; }
 .eval-delta.same { color: var(--muted); }
+
+/* Tiến trình chuyến đi: thanh đã qua, dải điểm theo thứ tự (✓ đã đi, ✕ bỏ qua, viền màu ngày = chưa đi), bộ lọc, link ngoài */
+.trip-progress { margin: 14px 0 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.trip-progress p { margin: 0 0 8px; }
+.trip-progress .meter { height: 8px; margin-bottom: 10px; }
+.trip-progress .meter i { background: #64748b; transition: width .4s var(--ease); }
+.stops-rail { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.stops-rail li.day-start:not(:first-child) { margin-left: 10px; padding-left: 10px; border-left: 1px dashed var(--line); }
+.stops-rail button { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--card); font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.stops-rail .done button, .stops-rail .skipped button { background: #9ca3af; border-color: #9ca3af; color: #fff; }
+.stops-rail .next button { box-shadow: 0 0 0 3px #fdba74; }
+.seg.filter { flex-wrap: wrap; margin: 4px 0 6px; }
+.slot.done, .slot.skipped { opacity: 1; filter: grayscale(1); color: var(--muted); }
+.slot.skipped .slot-name { text-decoration: line-through; }
+.slot.now { box-shadow: inset 4px 0 0 var(--brand); padding-left: 10px; }
+.now-tag { margin-left: 8px; background: #fff7ed !important; color: var(--brand-dark) !important; font-weight: 600; }
+.ext-links { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0 2px !important; font-size: .84rem; }
+.slot-note { margin: 4px 0 0 !important; padding: 4px 8px; border-left: 3px solid var(--line); background: var(--soft); border-radius: 0 6px 6px 0; }
+.slot-note-form { display: flex; gap: 6px; margin-top: 6px; }
+.slot-note-form input { flex: 1; min-width: 0; padding: 6px 10px; font-size: .86rem; }
+.slot-note-form button { padding: 6px 12px; font-size: .86rem; }
