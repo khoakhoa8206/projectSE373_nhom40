@@ -57,15 +57,20 @@ liệu lễ hội có nguồn thì thêm câu vào đây và cho runner nạp kh
 
 ```bash
 # cần LLM_API_KEY trong .env; tắt mock-weather / run.py đang chạy (runner tự bật mock ở cổng 8081)
-UC11_EXTRACTOR=llm python -m evals.run --uc UC-11        # → results/uc11-<thời gian>/
-python -m evals.uc11.report results/uc11-<thời gian>      # in bảng dưới đây + ghi metrics.json
+UC11_EXTRACTOR=llm python -m evals.run --uc UC-11 --name run1   # → results/run1/uc11/ (trang Eval đọc được)
+python -m evals.uc11.report results/run1/uc11                    # in bảng dưới đây + ghi metrics.json
+UC11_VERIFY=off python -m evals.run --uc UC-11                   # W11-P4-2: cùng bộ câu khi TẮT verifier
 ```
 
 | Lượt | Tách claim | Case pass | Recall claim sai | Báo nhầm | Lọt | Thời tiết bất thường | Token / câu (vào / ra) | Chi phí / câu | Độ trễ / câu |
 |---|---|---|---|---|---|---|---|---|---|
 | 22/11/2026, dữ liệu Huế thật, 24 câu | regex | 24/24 | 100 % | 0 % | 0 | 100 % | 0 / 0 | 0 USD | ~105 ms |
-| run #1 (24/11) | llm + lưới regex | _chưa chạy_ | | | | | | | |
+| 23/11/2026, dữ liệu Huế thật, 24 câu, LLM thật (`nvidia/nemotron-3-ultra-550b-a55b:free`) | llm + lưới regex | 24/24 | 100 % | 0 % | 0 | 100 % | 3 166 / 503 | 0 USD (model free) | ~10,8 s |
+| 23/11/2026, **tắt verifier** (`UC11_VERIFY=off`) | — | 0/24 | 0 % | — | 10/10 giá trị cài sai còn nguyên | 0 % | 0 / 0 | 0 USD | ~4 ms |
 
 Hàng regex đo bằng đúng `run_case` + `score` + `report` trên DB tạm có dữ liệu Huế thật, mock-weather trong tiến trình (như
-`tests/test_uc11_cases.py`). Hàng LLM **chưa có số**: máy soạn ticket chưa có `LLM_API_KEY`; chạy hai lệnh trên ở run #1 rồi điền
-bảng. Số regex lạc quan vì câu và regex do cùng một người viết; số LLM mới cho biết verifier chịu được cách viết tự nhiên.
+`tests/test_uc11_cases.py`). Hàng LLM chạy bằng runner thật ngày 23/11 (24 câu, mỗi câu 1–2 lời gọi LLM tách claim, không lời gọi
+nào rơi về regex). Lần chấm đầu 23/24: case `uc11-004` LLM tách đúng `27` (`temp_max_c`, verified) nhưng bỏ đơn vị, scorer đòi
+khớp nguyên văn `"27 °C"`; W11-P4-2 cho scorer chấp nhận tiền tố cùng loại claim, chấm lại trên đúng DB của lượt đó: 24/24.
+"Lọt" (claim contradicted còn trong văn bản) luôn 0 khi tắt verifier vì không có claim nào: cột "giá trị cài sai còn nguyên"
+(`seeded_leaked`, so với đáp án) mới đo được rủi ro khi tắt. So sánh bật / tắt đầy đủ: `docs/uc-11.md` mục 20.
