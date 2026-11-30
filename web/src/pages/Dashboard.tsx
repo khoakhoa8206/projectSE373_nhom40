@@ -10,11 +10,23 @@ type Stats = {
   success_rate: number | null; avg_tokens: number | null; max_tokens: number | null; cost_usd: number; latency_p95_ms: number | null;
 };
 type ToolStat = { name: string; calls: number; errors: number; error_rate: number };
+type ErrorStat = { uc: string; node: string; cause: string; count: number; example: string };
+
+/** Lỗi do đâu + nên làm gì (agent/src/obs/dashboard.py::cause). */
+const CAUSE: Record<string, [string, string, string, string]> = {
+  rate_limit_daily: ["Model hết hạn mức miễn phí trong ngày (HTTP 429)", "Nạp credit OpenRouter hoặc đổi key / model; riêng UC-11 tự lùi về regex nên không có dữ kiện sai lọt ra",
+    "Free model daily quota exhausted (HTTP 429)", "Add OpenRouter credits or switch key / model; UC-11 alone falls back to regex so no wrong fact slips through"],
+  rate_limit: ["Model báo gọi quá nhanh (HTTP 429)", "Giãn nhịp gọi (LLM_MIN_INTERVAL_SECONDS) hoặc giảm số luồng song song",
+    "Model rate limited (HTTP 429)", "Space out calls (LLM_MIN_INTERVAL_SECONDS) or lower parallelism"],
+  backend_restart: ["Backend tắt giữa lượt chạy", "Bấm thử lại trên trang chuyến đi", "Backend restarted mid-run", "Retry from the trip page"],
+  timeout: ["Hết thời gian chờ (model / tool)", "Kiểm tra mạng, mock-weather (cổng 8081)", "Timed out (model / tool)", "Check the network and mock-weather (port 8081)"],
+};
 export type DashboardData = {
   total: Stats;
   by_uc: Record<string, Stats>;
   tools: ToolStat[];
   guardrails: Record<string, number>;
+  errors?: ErrorStat[];
   approvals: { pending: number; by_kind: Record<string, number> };
 };
 
@@ -47,6 +59,7 @@ const GUARD: Record<string, [string, string]> = {
   llm_retry: ["Thử lại gọi model", "Model call retried"],
   llm_wait: ["Chờ giới hạn tốc độ", "Waited for rate limit"],
   llm_retry_exhausted: ["Hết lượt thử lại model", "Model retries exhausted"],
+  llm_extract_failed: ["LLM tách claim lỗi, dùng regex", "LLM claim extraction failed, regex used"],
 };
 
 const KIND: Record<string, [string, string]> = {
@@ -244,7 +257,40 @@ function Board({ d }: { d: DashboardData }) {
           )}
         </section>
       </div>
+      <ErrorPanel rows={d.errors ?? []} />
     </>
+  );
+}
+
+/** Lỗi theo nguyên nhân: gom mọi sự kiện có lỗi trong trace (tool, gọi model, node), không chỉ tool_call. */
+function ErrorPanel({ rows }: { rows: ErrorStat[] }) {
+  return (
+    <section className="panel">
+      <div className="panel-head">
+        <h2>{t("Lỗi theo nguyên nhân", "Errors by cause")}</h2>
+        <p className="muted small">{t("Mọi bước có lỗi trong trace (tool, gọi model, node), gom theo use case và nguyên nhân.", "Every failed step in the trace (tool, model call, node), grouped by use case and cause.")}</p>
+      </div>
+      {rows.length === 0 ? <p className="muted">{t("Chưa có lỗi nào.", "No errors yet.")}</p> : (
+        <div className="table-scroll">
+          <table className="dash-table">
+            <thead><tr><th scope="col">Use case · node</th><th scope="col">{t("Nguyên nhân", "Cause")}</th><th scope="col">{t("Cách xử lý", "What to do")}</th><th scope="col" className="num">{t("Số lần", "Count")}</th></tr></thead>
+            <tbody>
+              {rows.map((r) => {
+                const c = CAUSE[r.cause];
+                return (
+                  <tr key={`${r.uc}-${r.node}-${r.cause}`}>
+                    <th scope="row"><span className="uc-code">{r.uc}</span><code>{r.node}</code></th>
+                    <td>{c ? t(c[0], c[2]) : <code>{r.cause}</code>}<span className="guard-code" title={r.example}>{r.example.slice(0, 90)}</span></td>
+                    <td className="small">{c ? t(c[1], c[3]) : t("Xem trace của lượt chạy", "Check the run trace")}</td>
+                    <td className="num"><span className="tag warn">{num(r.count)}</span></td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
   );
 }
 
