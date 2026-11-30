@@ -16,6 +16,7 @@ import calendar
 import os
 import re
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date as Date
 from datetime import timedelta
 from typing import Literal
@@ -756,6 +757,37 @@ def _fix_slot(s, labeled, texts, lang):
     return s.model_copy(update=update) if update else s
 
 
+PREFETCH_WORKERS = 4  # model free giới hạn ~20 request/phút; 4 luồng đủ nhanh mà ít bị 429
+
+
+def _prefetched(itinerary: Itinerary, ctx: dict, run_id: str, extractor):
+    """LLM tách claim cho mọi activity/note của lịch trình chạy song song trước (tuần tự thì ~10 s × số slot), rồi trả
+    extractor đọc kết quả đã tách; văn bản khác (vd bản đã sửa ở cổng B8) vẫn gọi extractor gốc. Regex thì giữ nguyên.
+    Mỗi luồng có bộ đếm token riêng, cộng vào ctx["usage"] sau khi xong (cộng chung từ nhiều luồng có thể mất số)."""
+    keys = list(dict.fromkeys((v, s.slot_date.isoformat()) for s in itinerary.slots for f in ("activity", "note")
+                              if (v := getattr(s, f)) and re.search(r"\d", v)))  # fmt: skip
+    if extractor is not extract_llm or len(keys) < 2:
+        return extractor
+
+    def one(key):
+        text, day = key
+        usage = {"in": 0, "out": 0, "cost": 0.0}
+        return extractor(text, ctx | {"trip_dates": [day, day], "usage": usage}, run_id), usage
+
+    with ThreadPoolExecutor(PREFETCH_WORKERS) as pool:
+        done = dict(zip(keys, pool.map(one, keys)))
+    if ctx.get("usage") is not None:
+        for _, u in done.values():
+            for k in ("in", "out", "cost"):
+                ctx["usage"][k] += u[k]
+
+    def cached(text, c, rid):
+        hit = done.pop((text, (c.get("trip_dates") or [None])[0]), None)
+        return extractor(text, c, rid) if hit is None else hit[0]
+
+    return cached
+
+
 def check_itinerary(itinerary: Itinerary, run_id: str, *, extractor=None, fix=False,
                     usage: dict | None = None) -> tuple[list[Claim], Itinerary]:  # fmt: skip
     """Kiểm 1 lịch trình (docs/uc-11.md mục 5, B2). Field có cấu trúc của slot thành claim bằng code: start/end_time ↔
@@ -766,7 +798,7 @@ def check_itinerary(itinerary: Itinerary, run_id: str, *, extractor=None, fix=Fa
     usage: dict token/chi phí của lượt chạy để cộng phần LLM tách claim (W10-P4-2)."""
     ctx = context_for_run(run_id) | {"usage": usage}
     lang = ctx.get("lang", "vi")
-    extractor = extractor or default_extractor()
+    extractor = _prefetched(itinerary, ctx, run_id, extractor or default_extractor())
     _, profile = repo.latest_profile(itinerary.trip_id) if itinerary.trip_id else (None, None)
     people = party_size(profile) if profile else 1
     claims, prev, slots = [], {}, []
