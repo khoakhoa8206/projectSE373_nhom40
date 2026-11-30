@@ -34,8 +34,10 @@
 | `wrong_distance` | 2 | |
 | `wrong_weather`, `entity_not_found` | 2 | |
 
-**Còn thiếu:** 3 câu riêng cho RAG (`docs/uc-11.md` mục 12.2) và ngày lễ hội "đúng" để kỳ vọng `contradicted`: cần
-`retrieve_knowledge` của P3 + tài liệu lễ hội có nguồn.
+**Còn thiếu:** 3 câu riêng cho RAG (`docs/uc-11.md` mục 12.2) và ngày lễ hội "đúng" để kỳ vọng `contradicted`. Từ W10-P4-4
+verifier đã lấy bằng chứng lễ hội qua `retrieve_knowledge` (test bằng retriever giả: `tests/test_uc11_festival.py`), nhưng
+kho `kb/docs` (22/11/2026) **chưa có tài liệu nào ghi ngày lễ hội**, và DB của runner không nạp kho tri thức. Khi P3 thêm tài
+liệu lễ hội có nguồn thì thêm câu vào đây và cho runner nạp kho (`python -m agent.src.rag.ingest`).
 
 ## Chạy
 
@@ -46,3 +48,29 @@
   `scorer.score(case, conn, run_id)`; `scorer.metrics([(case, kết quả)])` tổng hợp chỉ số mục 12.3. UC-11 **không chạy graph
   UC-02**: đầu vào là câu trả lời nháp.
 - Mặc định tách claim bằng regex (tất định). `UC11_EXTRACTOR=llm` để đo bản LLM + lưới regex (cần key, kết quả dao động).
+
+## Đo với LLM thật + chi phí verifier (W10-P4-2)
+
+`run_case` đóng run với token / chi phí / độ trễ của **riêng verifier** cho mỗi câu trả lời (LLM tách claim qua skill
+`fact-check-travel-info`; tra tool và gắn nhãn là code, không tốn token), nên `summary.csv` của runner có cột `tokens`, `cost`,
+`latency_ms` đúng nghĩa. `score()["metrics"]` ghi đủ số để tổng hợp lại không cần chạy lại:
+
+```bash
+# cần LLM_API_KEY trong .env; tắt mock-weather / run.py đang chạy (runner tự bật mock ở cổng 8081)
+UC11_EXTRACTOR=llm python -m evals.run --uc UC-11 --name run1   # → results/run1/uc11/ (trang Eval đọc được)
+python -m evals.uc11.report results/run1/uc11                    # in bảng dưới đây + ghi metrics.json
+UC11_VERIFY=off python -m evals.run --uc UC-11                   # W11-P4-2: cùng bộ câu khi TẮT verifier
+```
+
+| Lượt | Tách claim | Case pass | Recall claim sai | Báo nhầm | Lọt | Thời tiết bất thường | Token / câu (vào / ra) | Chi phí / câu | Độ trễ / câu |
+|---|---|---|---|---|---|---|---|---|---|
+| 22/11/2026, dữ liệu Huế thật, 24 câu | regex | 24/24 | 100 % | 0 % | 0 | 100 % | 0 / 0 | 0 USD | ~105 ms |
+| 23/11/2026, dữ liệu Huế thật, 24 câu, LLM thật (`nvidia/nemotron-3-ultra-550b-a55b:free`) | llm + lưới regex | 24/24 | 100 % | 0 % | 0 | 100 % | 3 166 / 503 | 0 USD (model free) | ~10,8 s |
+| 23/11/2026, **tắt verifier** (`UC11_VERIFY=off`) | — | 0/24 | 0 % | — | 10/10 giá trị cài sai còn nguyên | 0 % | 0 / 0 | 0 USD | ~4 ms |
+
+Hàng regex đo bằng đúng `run_case` + `score` + `report` trên DB tạm có dữ liệu Huế thật, mock-weather trong tiến trình (như
+`tests/test_uc11_cases.py`). Hàng LLM chạy bằng runner thật ngày 23/11 (24 câu, mỗi câu 1–2 lời gọi LLM tách claim, không lời gọi
+nào rơi về regex). Lần chấm đầu 23/24: case `uc11-004` LLM tách đúng `27` (`temp_max_c`, verified) nhưng bỏ đơn vị, scorer đòi
+khớp nguyên văn `"27 °C"`; W11-P4-2 cho scorer chấp nhận tiền tố cùng loại claim, chấm lại trên đúng DB của lượt đó: 24/24.
+"Lọt" (claim contradicted còn trong văn bản) luôn 0 khi tắt verifier vì không có claim nào: cột "giá trị cài sai còn nguyên"
+(`seeded_leaked`, so với đáp án) mới đo được rủi ro khi tắt. So sánh bật / tắt đầy đủ: `docs/uc-11.md` mục 20.
