@@ -237,3 +237,21 @@ def test_api_events_and_journal(client, trip, monkeypatch):
     assert client.post(f"/api/trips/{trip}/journal", json={"scope": "day", "lang": "vi"}).status_code == 422
     assert client.post(f"/api/trips/{trip}/journal", json={"scope": "trip", "day_index": 1}).status_code == 422
     assert trip in [t["trip_id"] for t in client.get("/api/trips").json()]
+
+
+def test_journal_follows_fixed_form(trip):
+    """Mẫu nhật ký cố định: phần dữ kiện (đã đi, bỏ qua, ghi chú, tổng chi) do code điền nên 2 lần tóm tắt với lời LLM
+    khác nhau vẫn cùng bố cục và cùng dữ kiện; điểm nổi bật tối đa 3."""
+    load_fixture(FIXTURES / "trip_3days.json", trip)
+    first = journal.run_uc09(trip, "u-ha", "day", 2, "vi", client=FakeLLM(day_texts=["Lời kể A."]))["journal"]
+    second = journal.run_uc09(trip, "u-ha", "day", 2, "vi", client=FakeLLM(day_texts=["Lời kể B khác hẳn."]))["journal"]
+    a, b = first["content"], second["content"]
+    assert set(a) == set(b) >= {"summary", "highlights", "visited", "skipped", "notes", "total_spent_vnd"}
+    assert a["summary"] != b["summary"] and {k: a[k] for k in ("visited", "skipped", "notes")} == {
+        k: b[k] for k in ("visited", "skipped", "notes")}
+    events = repo.trip_events(trip, 2)
+    done = [e["name_vi"] for e in events if e["event_type"] == "slot_done" and e["name_vi"]]
+    assert a["visited"] == list(dict.fromkeys(done))
+    many = [journal.Highlight(text=f"Ý {i}.", event_ids=[events[0]["event_id"]]) for i in range(5)]
+    assert len(journal.DayDraft(summary="x", highlights=many).highlights) == 5  # model nhận, code cắt khi lưu
+    assert journal.MAX_HIGHLIGHTS == 3 and len(a["highlights"]) <= 3
