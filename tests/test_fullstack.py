@@ -84,6 +84,7 @@ def test_verify_corrects_wrong_price(client):
     login(client, "u-minh")
     out = client.post("/api/ui/verify", json={"text": "Đại Nội Huế giá vé 300.000đ."}).json()
     assert "200.000" in out["text"] and "300.000" not in out["text"]
+    assert [c["reason"] for c in out["claims"]] == ["mismatch"]  # UI nói rõ vì sao
 
     lines = client.post("/api/ui/verify", json={"text": "Lăng Tự Đức giá vé 150.000đ. Lăng Khải Định giá vé 150.000đ. Huế rất đẹp."}).json()["lines"]
     assert [len(x["claims"]) for x in lines] == [1, 1, 0]  # cùng con số vẫn nằm đúng câu của nó
@@ -153,3 +154,17 @@ def test_route_uses_osrm_geometry_and_falls_back_when_offline(client, monkeypatc
     assert client.get("/api/ui/route", params={"pois": "hue-dai-noi,hue-lang-tu-duc"}).json() == {"coordinates": None, "source": None}
     assert client.get("/api/ui/route", params={"pois": "hue-dai-noi"}).status_code == 422
     assert client.get("/api/ui/route", params={"pois": "hue-dai-noi,khong-co"}).status_code == 404
+
+
+def test_demo_planner_follows_edit_note(client):
+    """Không có key: nút "Sửa" vẫn có tác dụng trong demo (bỏ / thêm điểm, ăn chay theo ghi chú)."""
+    from fullstack.demo_llm import _slots
+
+    profile = {"hard_constraints": [], "start_date": "2026-12-05", "end_date": "2026-12-06", "language": "vi",
+               "pace": "moderate"}  # fmt: skip
+    before = [s["poi_id"] for s in _slots(profile)]
+    after = _slots(profile, "Bỏ Lăng Tự Đức, thêm Chùa Diệu Đế ngày 2, tôi ăn chay")
+    ids = [s["poi_id"] for s in after]
+    assert "hue-lang-tu-duc" in before and "hue-lang-tu-duc" not in ids
+    assert any(s["poi_id"] == "hue-chua-dieu-de" and s["day_index"] == 2 for s in after)
+    assert "hue-com-hen-hoa-dong" in before and "hue-com-hen-hoa-dong" not in ids  # bữa ăn đổi sang quán chay
