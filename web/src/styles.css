@@ -336,3 +336,15 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .phase2-itinerary .slot { display: grid; grid-template-columns: 96px 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
 .phase2-itinerary .slot .time { font-variant-numeric: tabular-nums; color: var(--muted); }
 .phase2-itinerary .slot .title { font-weight: 600; }
+
+/* W11-P4-3: dashboard eval run1 so với run2. Bảng rộng cuộn ngang trong khung, trang không tràn ngang trên điện thoại. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.eval-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.eval-scroll:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.eval-table { border-collapse: collapse; width: 100%; min-width: 960px; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.eval-table th, .eval-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.eval-table thead th { background: var(--soft); text-align: center; }
+.eval-table tbody th { text-align: left; position: sticky; left: 0; background: var(--card); }
+.eval-delta.better { color: var(--ok-text); font-weight: 600; }
+.eval-delta.worse { color: var(--err); font-weight: 600; }
+.eval-delta.same { color: var(--muted); }
