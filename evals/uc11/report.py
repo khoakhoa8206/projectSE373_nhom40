@@ -28,11 +28,13 @@ def table(m: dict) -> str:
     tokens = "—" if m["avg_tokens_in"] is None else f"{m['avg_tokens_in']:.0f} vào / {m['avg_tokens_out']:.0f} ra"
     latency = "—" if m["avg_latency_ms"] is None else f"{m['avg_latency_ms']:.0f} ms"
     rows = [
-        ("Tách claim", m["extractor"], ""),
+        ("Tách claim / verifier", f"{m['extractor']} / {m.get('verifier') or 'on'}", ""),
         ("Case pass", f"{m['cases_passed']}/{m['cases']}", ""),
         ("Phát hiện claim sai (recall)", pct(m["recall_wrong"]), f"≥ 85 % · {mark('recall_wrong')}"),
         ("Báo nhầm", pct(m["false_alarm"]), f"≤ 10 % · {mark('false_alarm')}"),
         ("Claim sai lọt ra văn bản cuối", str(m["leaked"]), f"0 · {mark('leaked')}"),
+        ("Giá trị cài sai còn nguyên trong văn bản cuối", f"{m.get('seeded_leaked', 0)}/{m.get('seeded', 0)}",
+         "đo được cả khi tắt verifier"),
         ("Thời tiết bất thường bị đánh dấu", pct(m["abnormal_flagged"]), f"100 % · {mark('abnormal_flagged')}"),
         ("Token verifier / câu trả lời", tokens, ""),
         ("Chi phí verifier / câu trả lời (USD)", cost, f"tổng {m['total_cost_usd']:.6f}"),

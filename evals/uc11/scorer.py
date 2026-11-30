@@ -52,13 +52,19 @@ def read_only(conn):
         conn.execute("PRAGMA query_only = OFF")
 
 
+def _prefix_match(by_key, claim_type, span):
+    """LLM tách có thể bỏ đơn vị ("27" thay cho "27 °C"): cùng loại claim và chuỗi này là tiền tố của chuỗi kia."""
+    return next((c for (t, s), c in by_key.items() if t == claim_type and s and (span.startswith(s) or s.startswith(span))),
+                None)  # fmt: skip
+
+
 def score(case, conn, run_id):
     reasons = []
     with read_only(conn):
         claims = conn.execute("SELECT claim_type, claim_text, status, corrected_text FROM claims WHERE run_id = ?",
                               (run_id,)).fetchall()  # fmt: skip
-        gate = conn.execute("SELECT result FROM trace_events WHERE run_id = ? AND node = 'verify' AND name = 'verify_gate'"
-                            " ORDER BY seq DESC LIMIT 1", (run_id,)).fetchone()  # fmt: skip
+        gate = conn.execute("SELECT result FROM trace_events WHERE run_id = ? AND node = 'verify' AND name IN"
+                            " ('verify_gate', 'verify_skipped') ORDER BY seq DESC LIMIT 1", (run_id,)).fetchone()  # fmt: skip
         snaps = conn.execute("SELECT is_anomalous FROM weather_snapshots WHERE run_id = ?", (run_id,)).fetchall()
         run = conn.execute("SELECT tokens_in, tokens_out, cost_usd, latency_ms FROM runs WHERE run_id = ?",
                            (run_id,)).fetchone()  # fmt: skip
@@ -66,7 +72,7 @@ def score(case, conn, run_id):
     by_key = {(c["claim_type"], c["claim_text"]): c for c in claims}
     gold = []
     for g in case["expected"]:
-        got = by_key.get((g["claim_type"], g["span"]))
+        got = by_key.get((g["claim_type"], g["span"])) or _prefix_match(by_key, g["claim_type"], g["span"])
         gold.append(g | {"got": got["status"] if got else None})
         if got is None:
             reasons.append(f"không tách được claim {g['span']!r} ({g['claim_type']})")
@@ -83,6 +89,10 @@ def score(case, conn, run_id):
               and re.search(rf"(?<![\d.,]){re.escape(c['claim_text'])}(?!\d)", final)]  # fmt: skip
     if leaked:
         reasons.append(f"claim sai còn trong văn bản cuối: {leaked}")
+    # W11-P4-2: giá trị CÀI SAI (đáp án contradicted) còn nguyên trong văn bản cuối, không cần verifier tách được claim:
+    # đo được cả khi tắt verifier (UC11_VERIFY=off, bảng claims rỗng nên "leaked" ở trên luôn 0)
+    seeded_leaked = [g["span"] for g in case["expected"] if g["status"] == "contradicted"
+                     and re.search(rf"(?<![\d.,]){re.escape(g['span'])}(?!\d)", final)]  # fmt: skip
 
     abnormal_ok = None
     if case.get("weather_mode") == "abnormal":
@@ -98,7 +108,8 @@ def score(case, conn, run_id):
     right = [g for g in gold if g["status"] == "verified"]
     counts = {  # đủ để tổng hợp lại từ cases.jsonl của runner (runner chỉ giữ "metrics")
         "claims": len(claims), "leaked": len(leaked), "passed": not reasons, "abnormal_ok": abnormal_ok,
-        "extractor": extractor_name(),
+        "extractor": extractor_name(), "verifier": "on" if verify.verifier_enabled() else "off",
+        "seeded": sum(g["status"] == "contradicted" for g in case["expected"]), "seeded_leaked": len(seeded_leaked),
         "wrong": len(wrong), "wrong_caught": sum(g["got"] in ("contradicted", "unverified") for g in wrong),
         "right": len(right), "false_alarm": sum(g["got"] == "contradicted" for g in right),
         "tokens_in": run["tokens_in"] if run else 0, "tokens_out": run["tokens_out"] if run else 0,
@@ -126,6 +137,9 @@ def summarize(per_case: list[dict]) -> dict:
         "recall_wrong": total("wrong_caught") / wrong if wrong else None,
         "false_alarm": total("false_alarm") / right if right else None,
         "leaked": total("leaked"),
+        "verifier": ",".join(sorted({m.get("verifier") or "on" for m in per_case})) or None,
+        "seeded": total("seeded"),
+        "seeded_leaked": total("seeded_leaked"),
         "abnormal_flagged": sum(abnormal) / len(abnormal) if abnormal else None,
         "cases_passed": sum(bool(m.get("passed")) for m in per_case),
         "cases": n,
