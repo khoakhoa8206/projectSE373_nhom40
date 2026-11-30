@@ -649,6 +649,9 @@ def verify_and_fix(text: str, run_id: str, target_id: str = "draft", *, ctx: dic
                    target_type: str = "message") -> dict:
     """verify_text + B7 (sửa bằng code) + B8 (cổng chặn). Trả {"text": bản đã sửa hoặc SAFE_FALLBACK, "claims",
     "blocked"}. Đây là hàm node present (Phase 3) sẽ gọi trước khi gửi văn bản xuống UI."""
+    if not verifier_enabled():  # W11-P4-2: chỉ để đo chi phí / rủi ro khi không có verifier
+        repo.log_event(run_id, NODE, "guardrail", name="verify_skipped", result={"target_id": target_id, "text": text})
+        return {"text": text, "claims": [], "blocked": False}
     ctx = ctx or context_for_run(run_id)
     extractor = extractor or extract_llm
     lang = ctx.get("lang", "vi")
@@ -800,6 +803,12 @@ def verify_itinerary(itinerary: Itinerary, run_id: str, *, extractor=None) -> li
     return check_itinerary(itinerary, run_id, extractor=extractor)[0]
 
 
+def verifier_enabled() -> bool:
+    """UC11_VERIFY=off tắt verifier (W11-P4-2: đo token / độ trễ / claim sai lọt khi không có nó). Mặc định bật;
+    không dùng khi chạy app thật."""
+    return os.environ.get("UC11_VERIFY", "on").strip().lower() != "off"
+
+
 def default_extractor():
     """Có key LLM thì LLM tách + lưới regex; không có thì chỉ regex (khỏi gọi LLM chắc chắn lỗi ở mỗi đoạn văn)."""
     return extract_llm if os.environ.get("LLM_API_KEY") else extract_regex
@@ -813,6 +822,9 @@ SLOT_COLUMNS = ("activity", "note", "cost_vnd", "cost_source", "hours_status", "
 def present_itinerary(itinerary: Itinerary, run_id: str, *, extractor=None, usage: dict | None = None) -> Itinerary:
     """Node verify của UC-02 (sau finalize, trước bước duyệt): kiểm + sửa lịch trình đã lưu, ghi bản đã sửa vào DB để
     API chỉ đọc được bản đã sửa. Chạy lại được (backend chết giữa chừng): xoá claim cũ của lịch trình trước khi kiểm."""
+    if not verifier_enabled():  # W11-P4-2: node vẫn chạy (graph của P1 không đổi), chỉ bỏ qua kiểm
+        repo.log_event(run_id, NODE, "guardrail", name="verify_skipped", result={"target_id": itinerary.itinerary_id})
+        return itinerary
     repo.query("DELETE FROM claims WHERE target_type = 'itinerary_slot' AND target_id LIKE ?",
                (f"{itinerary.itinerary_id}:%",))  # fmt: skip
     claims, fixed = check_itinerary(itinerary, run_id, extractor=extractor, fix=True, usage=usage)
