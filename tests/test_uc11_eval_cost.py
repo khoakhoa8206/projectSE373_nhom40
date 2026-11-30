@@ -39,7 +39,8 @@ def test_llm_tokens_and_cost_recorded_per_answer(db, monkeypatch):
     assert res["passed"]
     assert res["metrics"] | {"latency_ms": 0} == {
         "claims": 1, "leaked": 0, "passed": True, "abnormal_ok": None, "extractor": "llm", "wrong": 0, "wrong_caught": 0,
-        "right": 1, "false_alarm": 0, "tokens_in": 900, "tokens_out": 60, "cost_usd": 0.00012, "latency_ms": 0}  # fmt: skip
+        "right": 1, "false_alarm": 0, "tokens_in": 900, "tokens_out": 60, "cost_usd": 0.00012, "latency_ms": 0,
+        "verifier": "on", "seeded": 0, "seeded_leaked": 0}  # fmt: skip
 
 
 def test_report_from_runner_results(tmp_path):
