@@ -1,10 +1,11 @@
-"""Chạy eval UC-03 cục bộ theo đúng hợp đồng plug-in (run_case + score), dùng khi evals/run.py của lead chưa hỗ trợ
-`--uc UC-03`. Cần model embedding thật và LLM_API_KEY trong .env:
-    python -m evals.uc03.run_local                         # cả 44 case
-    python -m evals.uc03.run_local --only uc03-qa-01,uc03-qa-17 --write-readme
-OpenRouter free chỉ 50 request/ngày/key, mỗi case tốn 1–2 request. Hết hạn mức giữa chừng (2 case liên tiếp lỗi 429) thì
-runner tự dừng; khi có hạn mức lại (hôm sau hoặc key khác) chạy tiếp case còn thiếu/lỗi, kết quả được gộp:
+"""Chạy eval UC-03 cục bộ theo đúng hợp đồng plug-in (run_case + score) và gộp kết quả vào README. Cần model embedding
+thật và LLM_API_KEY trong .env. Cách chạy chính (W10-P3-1) là runner chung của P1, rồi gộp bằng --resume:
+    python -m evals.run --uc UC-03                                          # 44 case → results/uc03-<thời điểm>/
     python -m evals.uc03.run_local --resume results/uc03-<thời điểm> --write-readme
+--resume giữ case đã chạy xong, chạy lại case lỗi (429, timeout…) rồi ghi số vào README; hết case để chạy thì chỉ gộp.
+Chạy riêng bằng file này: python -m evals.uc03.run_local [--only uc03-qa-01,uc03-qa-17] [--write-readme].
+OpenRouter free chỉ 50 request/ngày/key, mỗi case tốn 1–2 request. Hết hạn mức giữa chừng (2 case liên tiếp lỗi 429) thì
+runner này tự dừng; khi có hạn mức lại (hôm sau hoặc key khác) chạy tiếp bằng --resume như trên.
 Mỗi case chạy trên DB mới (schema + POI Huế); kết quả ở results/uc03-<thời điểm>/."""
 
 import argparse
@@ -12,6 +13,7 @@ import csv
 import json
 import os
 import shutil
+import sqlite3
 import statistics
 import subprocess
 import sys
@@ -31,6 +33,7 @@ README = HERE / "README.md"
 START, END = "<!-- eval:start -->", "<!-- eval:end -->"
 METRICS = ("recall_at_5", "citations_valid", "language_ok", "out_of_kb_ok", "injection_ok", "keyword_hit")
 QUOTA_STREAK = 2  # số case liên tiếp lỗi 429 thì dừng: hết hạn mức request/ngày, chạy tiếp bằng --resume
+STAGES = {"retrieval": "truy xuất", "threshold": "ngưỡng KB_MIN_SCORE", "llm": "LLM", "run": "run lỗi"}
 
 
 def mean(values):
@@ -56,13 +59,31 @@ def readme_block(summary, rows, measured_at, total=None) -> str:
     models = Counter(m for r in rows for m in r.get("models") or [])
     used = ", ".join(f"`{m}` ({n} case)" for m, n in models.most_common()) or "(không có lời gọi LLM)"
     cost = f"- Tổng token: {summary['tokens']}, độ trễ p50: {summary['latency_p50_ms']} ms; model trả lời: {used}"
-    return "\n".join([START, head, "", f"- {metrics}", cost, "", "Case chưa đạt:", "", *fails, END])
+    stages = Counter((r.get("metrics") or {}).get("fail_stage") or "run" for r in rows if not r["passed"])
+    where = ["- Case chưa đạt theo khâu: " + " · ".join(f"{STAGES.get(k, k)} {n}" for k, n in stages.most_common())]
+    return "\n".join([START, head, "", f"- {metrics}", cost, *(where if stages else []), "", "Case chưa đạt:", "",
+                      *fails, END])  # fmt: skip
+
+
+def case_models(folder, row) -> list[str]:
+    """Model đã trả lời 1 case, đọc từ DB của case (results/<lần chạy>/db/<case_id>.db). Dùng cho kết quả của
+    `python -m evals.run --uc UC-03` (runner chung không ghi cột models)."""
+    db = Path(folder) / "db" / f"{row['case_id']}.db"
+    if not db.exists() or not row.get("run_id"):
+        return []
+    with closing(sqlite3.connect(f"{db.resolve().as_uri()}?mode=ro", uri=True)) as conn:
+        names = conn.execute("SELECT DISTINCT name FROM trace_events WHERE run_id = ? AND kind = 'llm_call'",
+                             (row["run_id"],)).fetchall()  # fmt: skip
+    return sorted(n for (n,) in names if n)
 
 
 def load_previous(folder) -> dict:
     """Case đã chạy xong ở lần trước (run `succeeded`), theo case_id. Case lỗi (429, timeout…) sẽ được chạy lại."""
     lines = (Path(folder) / "cases.jsonl").read_text(encoding="utf-8").splitlines()
-    return {r["case_id"]: r for r in map(json.loads, filter(None, lines)) if r.get("status") == "succeeded"}
+    done = {r["case_id"]: r for r in map(json.loads, filter(None, lines)) if r.get("status") == "succeeded"}
+    for row in done.values():
+        row.setdefault("models", case_models(folder, row))
+    return done
 
 
 def quota_error(row) -> bool:

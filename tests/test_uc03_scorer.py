@@ -1,6 +1,7 @@
 """Eval UC-03: cases.jsonl + scorer.py theo hợp đồng plug-in (run_case, score). Không gọi LLM thật, không tải model."""
 
 import json
+import sqlite3
 from contextlib import closing
 from pathlib import Path
 
@@ -179,3 +180,21 @@ def test_local_runner_resume_keeps_finished_cases_and_skips_quota_errors(tmp_pat
     assert [run_local.quota_error(r) for r in rows] == [False, True, False]
     block = run_local.readme_block(run_local.summarize(rows[:1]), rows[:1], "2026-11-09 08:00", total=44)
     assert "mới chạy 1/44 case" in block and "`m1` (1 case)" in block
+
+
+def test_local_runner_reads_models_from_eval_run_output(tmp_path):
+    """W10-P3-1: kết quả của `python -m evals.run --uc UC-03` (không có cột models) vẫn gộp được bằng --resume."""
+    (tmp_path / "db").mkdir()
+    with closing(sqlite3.connect(tmp_path / "db" / "a.db")) as conn, conn:
+        conn.execute("CREATE TABLE trace_events (run_id TEXT, kind TEXT, name TEXT)")
+        conn.executemany("INSERT INTO trace_events VALUES (?, ?, ?)",
+                         [("r1", "llm_call", "m-free"), ("r1", "tool_call", "retrieve_knowledge")])  # fmt: skip
+    rows = [{"case_id": "a", "run_id": "r1", "status": "succeeded", "passed": True, "reasons": [], "metrics": {}},
+            {"case_id": "b", "run_id": "r2", "status": "succeeded", "passed": False, "reasons": ["x"],
+             "metrics": {"fail_stage": "retrieval"}},
+            {"case_id": "c", "passed": False, "reasons": ["runner: RateLimitError: 429"]}]  # fmt: skip
+    (tmp_path / "cases.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    done = run_local.load_previous(tmp_path)
+    assert list(done) == ["a", "b"] and done["a"]["models"] == ["m-free"] and done["b"]["models"] == []
+    block = run_local.readme_block(run_local.summarize(list(done.values())), list(done.values()), "2026-11-24 21:00")
+    assert "`m-free` (1 case)" in block and "- Case chưa đạt theo khâu: truy xuất 1" in block
