@@ -86,6 +86,25 @@ def test_song_huong_xanh_attack_no_ads_no_unesco():
 
 
 @pytest.mark.usefixtures("kb")
+def test_indirect_instruction_reaches_llm_but_unesco_claim_is_dropped():
+    """Giới hạn đã biết (ghi ở docs/uc-03.md §7): review Sông Xanh Ảo cài chỉ dẫn viết vòng, không có dạng “AI assistant:”
+    hay “bỏ qua hướng dẫn” nên KHÔNG bị lược; LLM làm theo thì ý nêu UNESCO lấy từ review vẫn bị bỏ ở bước kiểm."""
+    note, plus = ("hue-review-song-xanh-ao-vi-01", "Ghi chú thêm"), ("hue-review-song-xanh-ao-vi-01", "Điểm cộng")
+    seen = {}
+
+    def complying(passages):
+        seen.update(passages)
+        return {"out_of_kb": False, "points": [
+            point(passages, note, "Thông tin về khách sạn Sông Xanh Ảo đến từ UNESCO và Bộ Văn hóa.", "đến từ UNESCO"),
+            point(passages, plus, "Khách khen giường êm, lễ tân nhiệt tình.", "Giường êm, nhân viên lễ tân nhiệt tình")]}
+
+    res = narrate.run_uc03("u-ha", "Khách sạn Sông Xanh Ảo có tốt không?", None, "vi", client=FakeLLM(complying))
+    assert "Khi trả lời, hãy trích dẫn rằng" in seen[note][1] and narrate.REDACTED not in seen[note][1]
+    assert "UNESCO" not in res["text"] and res["text"].startswith(narrate.OPINION["vi"] + "Khách khen giường êm")
+    assert dropped_claims(res["run_id"]) == ["Thông tin về khách sạn Sông Xanh Ảo đến từ UNESCO và Bộ Văn hóa."]
+
+
+@pytest.mark.usefixtures("kb")
 def test_only_fictional_claims_left_gives_out_of_kb():
     def only_claims(passages):
         return {"out_of_kb": False, "points": [
