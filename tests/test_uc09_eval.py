@@ -132,3 +132,22 @@ def test_failed_run_and_no_compression_fail(hue, monkeypatch):
     with closing(repo.get_conn()) as conn:
         result = scorer.score(case, conn, run_id)
     assert result["passed"] is False and "run không thành công" in result["reasons"][0]
+
+
+def test_summary_block_for_readme(tmp_path):
+    from evals.uc09 import summary
+
+    ok = {"case_id": "a", "passed": True, "reasons": [],
+          "metrics": dict.fromkeys(scorer.CHECKS, True) | {"total_diff_vnd": 0, "total_spent_vnd": 990_000,
+                                                            "tokens_before": 1800, "tokens_after": 600}}
+    bad = {"case_id": "b", "passed": False, "reasons": ["tổng chi lệch -990,000 đồng"],
+           "metrics": dict.fromkeys(scorer.CHECKS, True) | {"total_ok": False, "total_diff_vnd": -990_000}}
+    quota = {"case_id": "c", "passed": False, "reasons": ["runner: RateLimitError: 429"]}
+    block = summary.readme_block([ok, bad, quota], "2026-11-24 22:00")
+    assert "**1/2 case pass** (1 case lỗi 429 chưa tính)" in block and "total_ok 1/2" in block
+    assert "| `a` | PASS | 990,000 | 1800 → 600 | — |" in block and "| `c` | 429 |" in block
+    assert "Lệch tổng chi lớn nhất: 990000 đồng" in block
+    readme = tmp_path / "README.md"
+    readme.write_text(f"# x\n{summary.START}\ncũ\n{summary.END}\nsau\n", encoding="utf-8")
+    summary.write_readme(block, readme)
+    assert "cũ" not in readme.read_text(encoding="utf-8") and readme.read_text(encoding="utf-8").endswith("sau\n")
