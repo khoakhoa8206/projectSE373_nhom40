@@ -119,3 +119,17 @@ def test_failed_run_is_reported(db, monkeypatch):
     with closing(repo.get_conn()) as conn:
         result = scorer.score(case, conn, run_id)
     assert result["passed"] is False and result["reasons"][0].startswith("run không thành công")
+
+
+def test_summary_block_counts_fields_and_quota():
+    from evals.context import summary
+
+    ok = {"case_id": "a", "passed": True, "reasons": [], "metrics": {
+        "fields_ok": 9, "fields_total": 9, "compressed": True, "compression_ratio": 0.44,
+        "messages_before": 25, "messages_after": 7, "tokens_before": 712, "tokens_after": 314}}
+    bad = {"case_id": "b", "passed": False, "reasons": ["ràng buộc cuối sai: pace: None ≠ 'relaxed'"],
+           "metrics": {"fields_ok": 8, "fields_total": 9, "compressed": True, "compression_ratio": 0.27}}
+    quota = {"case_id": "c", "passed": False, "reasons": ["runner: RateLimitError: 429"]}
+    block = summary.readme_block([ok, bad, quota], "2026-11-29 21:00")
+    assert "**1/2 case pass** (1 case lỗi 429 chưa tính)" in block and "17/18 trường; có nén: 2/2 case" in block
+    assert "| `a` | PASS | 25 → 7 | 712 → 314 | 9/9 | — |" in block and "trung bình 0.355" in block
