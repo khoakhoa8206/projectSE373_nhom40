@@ -1,10 +1,11 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { api, resume, type ApiError, type Decision, type RunRow, type Slot, type TraceEvent, type TripDetail } from "../api";
 import type { Shell } from "../App";
 import AgentStream from "../components/AgentStream";
 import ApprovalCard from "../components/ApprovalCard";
 import MapView, { DAY_COLORS } from "../MapView";
 import { ClaimBadge, Empty, go, INTEREST, localIso, Photo, Skeleton, vnd } from "../ui";
+import { JournalTab } from "./Journal";
 import { STATUS } from "./Plan";
 
 const TABS = [["plan", "Lịch trình"], ["review", "Review"], ["claims", "Kiểm chứng"], ["journal", "Nhật ký"], ["trace", "Trace"]] as const;
@@ -194,95 +195,6 @@ function ClaimsTab({ d }: { d: TripDetail }) {
       <p><b>{count("verified")}</b> đã xác minh, <b>{count("unverified")}</b> chưa xác minh, <b>{count("contradicted")}</b> đã sửa theo nguồn.</p>
       <p className="muted small">Dữ liệu chưa có nguồn được gắn nhãn chưa xác minh, hệ thống không điền giá trị ước đoán.</p>
       <div className="tags">{d.claims.map((c, i) => <ClaimBadge key={i} c={c} />)}</div>
-    </div>
-  );
-}
-
-function JournalTab({ d, tripId, reload, llm }: { d: TripDetail; tripId: string; reload: () => void; llm: boolean }) {
-  const days = [...new Set(d.itinerary!.slots.map((s) => s.day_index))];
-  const [day, setDay] = useState(days[0]);
-  const [kind, setKind] = useState<"expense" | "note">("expense");
-  const [amount, setAmount] = useState("");
-  const [note, setNote] = useState("");
-  const [lang, setLang] = useState<"vi" | "en">("vi");
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  async function add(e: FormEvent) {
-    e.preventDefault();
-    setError("");
-    const body = kind === "expense"
-      ? { event_type: "expense", amount_vnd: Number(amount), payload: { category: "other", ...(note ? { label: note } : {}) } }
-      : { event_type: "note", payload: { text: note } };
-    try {
-      await api(`/trips/${tripId}/events`, { json: { occurred_at: localIso(), day_index: day, ...body } });
-      setAmount("");
-      setNote("");
-      reload();
-    } catch (err) {
-      setError((err as ApiError).message);
-    }
-  }
-  async function build(json: object) {
-    setBusy(true);
-    setError("");
-    try {
-      await api(`/trips/${tripId}/journal`, { json: { ...json, lang } });
-      reload();
-    } catch (err) {
-      setError((err as ApiError).message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  const trip = d.journal.find((j) => j.scope === "trip" && j.lang === lang);
-  const dayJournals = d.journal.filter((j) => j.scope === "day" && j.lang === lang);
-  return (
-    <div className="journal">
-      <form className="journal-form" onSubmit={add}>
-        <h3>Ghi vào nhật ký</h3>
-        <label>Ngày
-          <select value={day} onChange={(e) => setDay(Number(e.target.value))}>{days.map((x) => <option key={x} value={x}>Ngày {x}</option>)}</select>
-        </label>
-        <label>Loại
-          <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}><option value="expense">Chi tiêu</option><option value="note">Ghi chú</option></select>
-        </label>
-        {kind === "expense" && <label>Số tiền (VND)<input type="number" min={0} required value={amount} onChange={(e) => setAmount(e.target.value)} /></label>}
-        <label>Nội dung<input maxLength={500} required={kind === "note"} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-        <button>Thêm</button>
-        <p className="muted tiny">Đã ghi {d.events.length} sự kiện.</p>
-      </form>
-      <div>
-        <div className="journal-head">
-          <div className="seg">
-            <button className="primary" disabled={busy} onClick={() => build({ scope: "day", day_index: day })}>Tóm tắt ngày {day}</button>
-            <button disabled={busy} onClick={() => build({ scope: "trip" })}>Tóm tắt cả chuyến</button>
-          </div>
-          <div className="seg" role="group" aria-label="Ngôn ngữ nhật ký">
-            <button aria-pressed={lang === "vi"} onClick={() => setLang("vi")}>Tiếng Việt</button>
-            <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
-          </div>
-        </div>
-        {!llm && <p className="note small">Tóm tắt nhật ký cần khoá LLM. Ghi sự kiện vẫn dùng được.</p>}
-        {busy && <p className="muted small">Đang tóm tắt...</p>}
-        {error && <p className="error" role="alert">{error}</p>}
-        {!trip && dayJournals.length === 0 && <Empty title="Chưa có nhật ký"><p className="muted">Đánh dấu điểm đã đi, ghi chi tiêu rồi bấm tóm tắt.</p></Empty>}
-        {trip && (
-          <section className="trip-summary">
-            <p className="big">{vnd(trip.total_spent_vnd)}</p>
-            <p>{trip.content.summary}</p>
-            {trip.content.highlights.map((h) => <p key={h.text} className="small">{h.text}</p>)}
-            {trip.tokens_before != null && <p className="muted tiny">Token khi tóm tắt theo tầng: {trip.tokens_before} xuống {trip.tokens_after}.</p>}
-          </section>
-        )}
-        {dayJournals.map((j) => (
-          <section key={j.day_index} className="journal-day">
-            <p><b>Ngày {j.day_index}: {vnd(j.total_spent_vnd)}</b></p>
-            <p className="small">{j.content.summary}</p>
-            {j.content.highlights.map((h) => <p key={h.text} className="small">{h.text}</p>)}
-          </section>
-        ))}
-      </div>
     </div>
   );
 }

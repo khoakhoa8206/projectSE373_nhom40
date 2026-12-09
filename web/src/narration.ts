@@ -1,4 +1,5 @@
-// UC-03 (P3 · W11-P3-6): hàm thuần cho màn hình Thuyết minh, không dùng React để test được bằng `node --test`.
+// UC-03, UC-09 (P3 · W11-P3-6): hàm thuần cho màn hình Thuyết minh và Nhật ký, không dùng React để test được
+// bằng `node --test`.
 import type { Citation } from "./api";
 
 /** Trích dẫn backend ghép cuối mỗi ý (agent/src/nodes/narrate.py, compose): [doc_id §section]. */
@@ -58,4 +59,10 @@ export function guardrailNote(name: string | null, result: unknown): string | nu
     default:
       return null;
   }
+}
+
+/** UC-09: % token prompt giảm khi tóm tắt chuyến từ các tóm tắt ngày thay cho sự kiện thô; thiếu số thì null. */
+export function tokenSaving(before: number | null | undefined, after: number | null | undefined): number | null {
+  if (before == null || after == null || before <= 0) return null;
+  return Math.round((1 - after / before) * 100);
 }

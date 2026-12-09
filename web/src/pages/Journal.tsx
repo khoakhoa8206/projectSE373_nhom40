@@ -1,274 +1,148 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { api, type ApiError, type Poi, type User } from "../api";
+import { useState, type FormEvent } from "react";
+import { api, type ApiError, type TripDetail } from "../api";
+import { tokenSaving } from "../narration";
+import { Empty, localIso, Skeleton, vnd } from "../ui";
+import "./narrate-journal.css";
 
-// UC-09 (P3 · W9-P3-4): ghi sự kiện chuyến đi, xem nhật ký ngày / tóm tắt chuyến, token trước → sau, tổng chi (tool).
-type TripRow = { trip_id: string; status: string; created_at: string; start_date: string | null; end_date: string | null };
-type EventType = "slot_done" | "slot_skipped" | "note" | "expense" | "photo_meta" | "adjustment";
-type TripEventRow = {
-  event_id: string;
-  occurred_at: string;
-  day_index: number;
-  event_type: EventType;
-  poi_id: string | null;
-  amount_vnd: number | null;
-  payload: Record<string, string>;
-  name_vi: string | null;
-};
-type Highlight = { text: string; event_ids?: string[]; day_indexes?: number[] };
-type Journal = {
-  journal_id: string;
-  scope: "day" | "trip";
-  day_index: number | null;
-  lang: "vi" | "en";
-  content: { summary: string; highlights: Highlight[]; is_empty?: boolean; days?: { day_index: number; total_spent_vnd: number }[] };
-  event_ids: string[];
-  total_spent_vnd: number;
-  tokens_before: number | null;
-  tokens_after: number | null;
-  run_id: string;
-};
+// UC-09 (P3): tab “Nhật ký” của trang chuyến đi (Trip.tsx). Ghi chi tiêu / ghi chú, tóm tắt ngày hoặc cả chuyến
+// (POST /api/trips/{trip_id}/journal). Tổng chi do tool sum_expenses cộng; token prompt trước → sau lấy từ usage của LLM.
 
-const LABEL: Record<EventType, string> = {
-  slot_done: "Đã đi", slot_skipped: "Bỏ", note: "Ghi chú", expense: "Chi tiêu", photo_meta: "Ảnh", adjustment: "Điều chỉnh",
-};
-const CATEGORY: Record<string, string> = { food: "Ăn uống", tickets: "Vé", transport: "Di chuyển", lodging: "Lưu trú", other: "Khác" };
-const vnd = (n: number) => `${n.toLocaleString("vi-VN")} đ`;
+type Journal = TripDetail["journal"][number];
+type Building = { scope: "day" | "trip"; day: number } | null;
+const LANG_NAME = { vi: "tiếng Việt", en: "English" };
 
-/** Giờ máy kèm độ lệch múi giờ (vd 2026-11-21T15:36:00+07:00), không dùng toISOString() vì đó là giờ UTC:
- * danh sách sự kiện và prompt nhật ký đọc HH:MM từ chuỗi này. */
-function localIso(d = new Date()) {
-  const off = -d.getTimezoneOffset();
-  const pad = (n: number) => String(Math.trunc(Math.abs(n))).padStart(2, "0");
-  const wall = new Date(d.getTime() + off * 60000).toISOString().slice(0, 19);
-  return `${wall}${off >= 0 ? "+" : "-"}${pad(off / 60)}:${pad(off % 60)}`;
-}
-
-function describe(e: TripEventRow) {
-  const p = e.payload ?? {};
-  const where = e.name_vi ?? e.poi_id ?? "";
-  if (e.event_type === "expense")
-    return [p.label || CATEGORY[p.category] || p.category, where, vnd(e.amount_vnd ?? 0)].filter(Boolean).join(" · ");
-  if (e.event_type === "note") return p.text ?? "";
-  if (e.event_type === "photo_meta") return p.caption ?? "";
-  if (e.event_type === "adjustment") return `${p.change ?? ""}${p.reason ? ` (${p.reason})` : ""}`;
-  return `${where}${p.reason ? ` — ${p.reason}` : ""}`;
-}
-
-export default function JournalPage({ user, onExpired }: { user: User; onExpired: () => void }) {
-  const [trips, setTrips] = useState<TripRow[] | null>(null);
-  const [tripId, setTripId] = useState("");
-  const [events, setEvents] = useState<TripEventRow[]>([]);
-  const [pois, setPois] = useState<Poi[]>([]);
-  const [form, setForm] = useState({ type: "slot_done" as EventType, day: 1, poiId: "", text: "", amount: "", category: "food" });
-  const [day, setDay] = useState(1);
-  const [lang, setLang] = useState<"vi" | "en">(user.preferred_lang);
-  const [journal, setJournal] = useState<Journal | null>(null);
-  const [busy, setBusy] = useState("");
-  const [error, setError] = useState("");
-
-  const fail = useCallback((err: unknown) => {
-    const e = err as ApiError;
-    if (e.status === 401) onExpired();
-    else setError(e.message);
-  }, [onExpired]);
-
-  useEffect(() => {
-    api<TripRow[]>("/trips").then((rows) => {
-      setTrips(rows);
-      setTripId((t) => t || rows[0]?.trip_id || "");
-    }, fail);
-    api<Poi[]>("/pois").then(setPois, fail);
-  }, [fail]);
-
-  const loadEvents = useCallback(() => {
-    if (tripId) api<TripEventRow[]>(`/trips/${tripId}/events`).then(setEvents, fail);
-  }, [tripId, fail]);
-  useEffect(() => {
-    setJournal(null);
-    loadEvents();
-  }, [loadEvents]);
-
-  async function addEvent(e: FormEvent) {
-    e.preventDefault();
-    setError("");
-    const f = form;
-    const needsPoi = f.type === "slot_done" || f.type === "slot_skipped";
-    const text = f.text.trim();
-    if (needsPoi && !f.poiId) return setError("Chọn địa điểm cho sự kiện đã đi / bỏ.");
-    if (f.type === "note" && !text) return setError("Nhập nội dung ghi chú.");
-    if (f.type === "expense" && !(f.amount !== "" && Number(f.amount) >= 0)) return setError("Nhập số tiền (VND).");
-    // Chỉ gửi trường có nội dung; không bao giờ gửi toạ độ (server cũng từ chối lat/lon trong payload).
-    const payload = f.type === "note" ? { text } : f.type === "slot_skipped" ? (text ? { reason: text } : {})
-      : f.type === "expense" ? { category: f.category, ...(text ? { label: text } : {}) } : {};
-    const body = {
-      occurred_at: localIso(), day_index: f.day, event_type: f.type, payload,
-      ...(f.poiId && f.type !== "note" ? { poi_id: f.poiId } : {}),
-      ...(f.type === "expense" ? { amount_vnd: Math.round(Number(f.amount)) } : {}),
-    };
-    setBusy("event");
-    try {
-      await api(`/trips/${tripId}/events`, { json: body });
-      setForm({ ...f, text: "", amount: "" });
-      loadEvents();
-    } catch (err) {
-      fail(err);
-    } finally {
-      setBusy("");
-    }
-  }
-
-  async function summarize(scope: "day" | "trip") {
-    setError("");
-    setJournal(null);
-    setBusy(scope);
-    try {
-      setJournal(await api<Journal>(`/trips/${tripId}/journal`, { json: scope === "day" ? { scope, day_index: day, lang } : { scope, lang } }));
-    } catch (err) {
-      fail(err);
-    } finally {
-      setBusy("");
-    }
-  }
-
-  if (trips && trips.length === 0)
-    return (
-      <main className="page">
-        <p className="card">
-          Chưa có chuyến đi. Lập lịch trình ở tab “Lịch trình”, hoặc nạp log mẫu:{" "}
-          <code>python scripts/load_trip_events.py evals/uc09/fixtures/trip_3days.json --user {user.user_id}</code>
-        </p>
-      </main>
-    );
-
-  const days = [...new Set(events.map((e) => e.day_index))].sort((a, b) => a - b);
-  const saved = journal?.tokens_before && journal.tokens_after ? 1 - journal.tokens_after / journal.tokens_before : null;
+/** Token prompt của tóm tắt chuyến: trước = đưa toàn bộ sự kiện thô, sau = chỉ đưa các tóm tắt ngày (nén theo tầng). */
+function TokenBars({ before, after }: { before: number; after: number }) {
+  const saving = tokenSaving(before, after);
+  const width = (n: number) => `${Math.max(4, Math.min(100, (n / Math.max(before, after)) * 100))}%`;
   return (
-    <main className="page">
-      <section className="card">
-        <label>
-          Chuyến đi
-          <select value={tripId} onChange={(e) => setTripId(e.target.value)}>
-            {trips?.map((t) => (
-              <option key={t.trip_id} value={t.trip_id}>
-                {t.trip_id} · {t.start_date ? `${t.start_date} → ${t.end_date}` : t.created_at.slice(0, 10)}
-              </option>
-            ))}
-          </select>
+    <div className="token-bars" aria-label={`Token prompt ${before} xuống ${after}`}>
+      <p className="small"><b>Token prompt: {before} → {after}</b>{saving !== null && ` (${saving >= 0 ? "giảm" : "tăng"} ${Math.abs(saving)}%)`}</p>
+      <div className="token-bar"><span style={{ width: width(before) }} /><small>Sự kiện thô: {before}</small></div>
+      <div className="token-bar after"><span style={{ width: width(after) }} /><small>Tóm tắt ngày: {after}</small></div>
+      <p className="muted tiny">Số lấy từ usage của từng request LLM, không ước lượng. Tầng 2 chỉ đọc tóm tắt ngày, không đọc lại sự kiện thô.</p>
+    </div>
+  );
+}
+
+export function JournalTab({ d, tripId, reload, llm }: { d: TripDetail; tripId: string; reload: () => void; llm: boolean }) {
+  const days = [...new Set(d.itinerary!.slots.map((s) => s.day_index))];
+  const [day, setDay] = useState(days[0]);
+  const [kind, setKind] = useState<"expense" | "note">("expense");
+  const [amount, setAmount] = useState("");
+  const [note, setNote] = useState("");
+  const [lang, setLang] = useState<"vi" | "en">("vi");
+  const [error, setError] = useState<{ message: string; runId: string | null } | null>(null);
+  const [building, setBuilding] = useState<Building>(null);
+  const [saving, setSaving] = useState(false);
+
+  async function add(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setSaving(true);
+    const body = kind === "expense"
+      ? { event_type: "expense", amount_vnd: Number(amount), payload: { category: "other", ...(note ? { label: note } : {}) } }
+      : { event_type: "note", payload: { text: note } };
+    try {
+      await api(`/trips/${tripId}/events`, { json: { occurred_at: localIso(), day_index: day, ...body } });
+      setAmount("");
+      setNote("");
+      reload();
+    } catch (err) {
+      setError({ message: (err as ApiError).message, runId: null });
+    } finally {
+      setSaving(false);
+    }
+  }
+  async function build(scope: "day" | "trip") {
+    setBuilding({ scope, day });
+    setError(null);
+    try {
+      await api(`/trips/${tripId}/journal`, { json: scope === "day" ? { scope, day_index: day, lang } : { scope, lang } });
+      reload();
+    } catch (err) {
+      const e = err as ApiError;
+      setError({ message: e.message, runId: (e.detail as { run_id?: string } | undefined)?.run_id ?? null });
+    } finally {
+      setBuilding(null);
+    }
+  }
+  const trip = d.journal.find((j) => j.scope === "trip" && j.lang === lang);
+  const dayJournals = d.journal.filter((j) => j.scope === "day" && j.lang === lang);
+  const other = lang === "vi" ? "en" : "vi";
+  const hasOther = d.journal.some((j) => j.lang === other);
+  return (
+    <div className="journal">
+      <form className="journal-form" onSubmit={add}>
+        <h3>Ghi vào nhật ký</h3>
+        <label>Ngày
+          <select value={day} onChange={(e) => setDay(Number(e.target.value))}>{days.map((x) => <option key={x} value={x}>Ngày {x}</option>)}</select>
         </label>
-      </section>
-
-      <form className="card" onSubmit={addEvent}>
-        <fieldset className="grid" disabled={busy !== ""}>
-          <legend>Thêm sự kiện</legend>
-          <label>
-            Loại
-            <select value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value as EventType })}>
-              {(["slot_done", "slot_skipped", "note", "expense"] as const).map((t) => <option key={t} value={t}>{LABEL[t]}</option>)}
-            </select>
-          </label>
-          <label>
-            Ngày thứ
-            <select value={form.day} onChange={(e) => setForm({ ...form, day: Number(e.target.value) })}>
-              {[0, 1, 2, 3, 4, 5].map((d) => <option key={d} value={d}>{d === 0 ? "0 (trước chuyến)" : d}</option>)}
-            </select>
-          </label>
-          {form.type !== "note" && (
-            <label className="wide">
-              Địa điểm {form.type === "expense" && <small>(tuỳ chọn)</small>}
-              <select value={form.poiId} onChange={(e) => setForm({ ...form, poiId: e.target.value })}>
-                <option value="">(không chọn)</option>
-                {pois.map((p) => <option key={p.poi_id} value={p.poi_id}>{p.name_vi}</option>)}
-              </select>
-            </label>
-          )}
-          {form.type === "expense" && (
-            <>
-              <label>
-                Số tiền (VND)
-                <input type="number" min={0} value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} />
-              </label>
-              <label>
-                Nhóm
-                <select value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>
-                  {Object.entries(CATEGORY).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-                </select>
-              </label>
-            </>
-          )}
-          {form.type !== "slot_done" && (
-            <label className="wide">
-              {form.type === "note" ? "Ghi chú" : form.type === "slot_skipped" ? "Lý do bỏ" : "Mô tả"}
-              <input value={form.text} onChange={(e) => setForm({ ...form, text: e.target.value })} />
-            </label>
-          )}
-          <button className="wide primary" type="submit" disabled={!tripId}>{busy === "event" ? "Đang lưu…" : "Lưu sự kiện"}</button>
-        </fieldset>
+        <label>Loại
+          <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)}><option value="expense">Chi tiêu</option><option value="note">Ghi chú</option></select>
+        </label>
+        {kind === "expense" && <label>Số tiền (VND)<input type="number" min={0} required value={amount} onChange={(e) => setAmount(e.target.value)} /></label>}
+        <label>Nội dung<input maxLength={500} required={kind === "note"} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+        <button disabled={saving}>{saving ? "Đang lưu..." : "Thêm"}</button>
+        <p className="muted tiny">Đã ghi {d.events.length} sự kiện. Chỉ lưu tên địa điểm, không lưu toạ độ.</p>
       </form>
-
-      <section className="card">
-        <h2>Sự kiện ({events.length})</h2>
-        {days.length === 0 && <p className="muted">Chưa có sự kiện nào.</p>}
-        {days.map((d) => (
-          <div key={d} className="day">
-            <h3>{d === 0 ? "Trước chuyến" : `Ngày ${d}`}</h3>
-            <ul className="events">
-              {events.filter((e) => e.day_index === d).map((e) => (
-                <li key={e.event_id}>
-                  <span className="tag">{LABEL[e.event_type]}</span> {e.occurred_at.slice(11, 16)} · {describe(e)}
-                </li>
-              ))}
-            </ul>
+      <div>
+        <div className="journal-head">
+          <div className="seg">
+            <button className="primary" disabled={building !== null || !llm} onClick={() => build("day")}>Tóm tắt ngày {day}</button>
+            <button disabled={building !== null || !llm} onClick={() => build("trip")}>Tóm tắt cả chuyến</button>
           </div>
-        ))}
-      </section>
-
-      <section className="card">
-        <h2>Nhật ký</h2>
-        <div className="row">
-          <select value={day} onChange={(e) => setDay(Number(e.target.value))} aria-label="Ngày">
-            {[0, 1, 2, 3, 4, 5].map((d) => <option key={d} value={d}>{d === 0 ? "Trước chuyến" : `Ngày ${d}`}</option>)}
-          </select>
-          <select value={lang} onChange={(e) => setLang(e.target.value as "vi" | "en")} aria-label="Ngôn ngữ">
-            <option value="vi">Tiếng Việt</option>
-            <option value="en">English</option>
-          </select>
-          <button type="button" onClick={() => summarize("day")} disabled={!tripId || busy !== ""}>
-            {busy === "day" ? "Đang viết…" : "Tóm tắt ngày"}
-          </button>
-          <button type="button" className="primary" onClick={() => summarize("trip")} disabled={!tripId || busy !== ""}>
-            {busy === "trip" ? "Đang tóm tắt…" : "Tóm tắt cả chuyến"}
-          </button>
+          <div className="seg" role="group" aria-label="Ngôn ngữ nhật ký">
+            <button aria-pressed={lang === "vi"} onClick={() => setLang("vi")}>Tiếng Việt</button>
+            <button aria-pressed={lang === "en"} onClick={() => setLang("en")}>English</button>
+          </div>
         </div>
-        {busy === "trip" && <p className="muted small">Tóm tắt từng ngày trước, rồi tóm tắt chuyến từ các tóm tắt ngày…</p>}
-        {error && <p className="error" role="alert">{error}</p>}
-        {journal && (
-          <div className="journal">
-            <h3>{journal.scope === "trip" ? "Tóm tắt cả chuyến" : journal.day_index === 0 ? "Trước chuyến" : `Ngày ${journal.day_index}`}</h3>
-            <p>{journal.content.summary}</p>
-            {journal.content.highlights.length > 0 && (
-              <ul>
-                {journal.content.highlights.map((h, i) => (
-                  <li key={i}>
-                    {h.text} <small>{h.event_ids ? `(${h.event_ids.length} sự kiện)` : `(ngày ${h.day_indexes?.join(", ")})`}</small>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="stats">
-              <div><small>Tổng chi (tool sum_expenses)</small><b>{vnd(journal.total_spent_vnd)}</b></div>
-              <div>
-                <small>Token prompt {journal.scope === "trip" ? "trước → sau khi nén" : "(sự kiện thô)"}</small>
-                <b>
-                  {journal.tokens_before ?? "—"}
-                  {journal.scope === "trip" && ` → ${journal.tokens_after ?? "—"}`}
-                  {saved !== null && ` (giảm ${Math.round(saved * 100)}%)`}
-                </b>
-              </div>
-            </div>
-            <p className="muted small">{journal.event_ids.length} sự kiện · run_id <code>{journal.run_id}</code></p>
+        {!llm && <p className="note small">Tóm tắt nhật ký cần khoá LLM. Ghi sự kiện vẫn dùng được.</p>}
+        {building && (
+          <div className="journal-loading" aria-live="polite">
+            <p className="small">
+              <span className="spinner" aria-hidden />{" "}
+              {building.scope === "trip" ? "Đang tóm tắt từng ngày, rồi tóm tắt cả chuyến từ các tóm tắt ngày…" : `Đang viết nhật ký ngày ${building.day}…`}
+            </p>
+            <Skeleton rows={2} />
           </div>
         )}
-      </section>
-    </main>
+        {error && (
+          <div role="alert">
+            <p className="error">{error.message}</p>
+            {error.runId && <p className="muted small">run_id <code>{error.runId}</code>: xem các bước ở tab Trace.</p>}
+          </div>
+        )}
+        {!building && !trip && dayJournals.length === 0 && (
+          <Empty title={`Chưa có nhật ký ${LANG_NAME[lang]}`}>
+            <p className="muted">Đánh dấu điểm đã đi, ghi chi tiêu rồi bấm tóm tắt.</p>
+            {hasOther && <button className="link" onClick={() => setLang(other)}>Đã có nhật ký {LANG_NAME[other]}, xem bản đó</button>}
+          </Empty>
+        )}
+        {trip && <TripSummary j={trip} />}
+        {dayJournals.map((j) => (
+          <section key={j.day_index} className="journal-day">
+            <p><b>Ngày {j.day_index}: {vnd(j.total_spent_vnd)}</b> <span className="muted tiny">tổng chi do tool sum_expenses cộng</span></p>
+            <p className="small">{j.content.summary}</p>
+            {j.content.highlights.map((h) => <p key={h.text} className="small">• {h.text}</p>)}
+            <p className="muted tiny">{j.event_ids.length} sự kiện{j.tokens_before != null && ` · token prompt (sự kiện thô của ngày): ${j.tokens_before}`}</p>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function TripSummary({ j }: { j: Journal }) {
+  return (
+    <section className="trip-summary">
+      <p className="muted tiny">Tóm tắt cả chuyến · tổng chi do tool sum_expenses cộng</p>
+      <p className="big">{vnd(j.total_spent_vnd)}</p>
+      <p>{j.content.summary}</p>
+      {j.content.highlights.map((h) => <p key={h.text} className="small">• {h.text}</p>)}
+      {j.tokens_before != null && j.tokens_after != null
+        ? <TokenBars before={j.tokens_before} after={j.tokens_after} />
+        : <p className="muted tiny">Chưa có số token trước → sau cho bản tóm tắt này.</p>}
+    </section>
   );
 }

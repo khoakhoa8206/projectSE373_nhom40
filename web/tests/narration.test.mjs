@@ -46,3 +46,12 @@ test("guardrail của UC-03 thành câu đọc được; tên lạ thì null", (
   assert.equal(lib.guardrailNote("memory_write", {}), null);
   assert.equal(lib.guardrailNote(null, null), null);
 });
+
+test("token trước → sau: % giảm làm tròn; thiếu số hoặc trước = 0 thì null", () => {
+  assert.equal(lib.tokenSaving(2400, 900), 63);
+  assert.equal(lib.tokenSaving(1000, 1000), 0);
+  assert.equal(lib.tokenSaving(800, 1000), -25); // tóm tắt dài hơn sự kiện thô: hiện đúng là tăng, không giấu
+  assert.equal(lib.tokenSaving(null, 900), null);
+  assert.equal(lib.tokenSaving(1200, null), null);
+  assert.equal(lib.tokenSaving(0, 0), null);
+});

@@ -15,3 +15,12 @@
 .steps summary { cursor: pointer; font-size: .9rem; }
 .steps .timeline { max-height: 260px; }
 .step-note { color: var(--fixed); }
+.journal-loading { margin: 8px 0 16px; }
+.journal-loading .spinner { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+.journal-loading .skeleton span { height: 22px; }
+.token-bars { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.token-bars p { margin: 0; }
+.token-bar { display: grid; grid-template-columns: minmax(0, 1fr) 150px; align-items: center; gap: 10px; }
+.token-bar span { height: 12px; border-radius: 999px; background: #94a3b8; }
+.token-bar.after span { background: var(--ok-text); }
+.token-bar small { color: var(--muted); }
