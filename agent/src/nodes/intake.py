@@ -1,4 +1,5 @@
-"""UC-01: trích hồ sơ qua harness, kiểm route bằng code; không phụ thuộc checkpointer của P1."""
+"""UC-01: trích hồ sơ qua harness, kiểm route bằng code; không phụ thuộc checkpointer của P1.
+Hội thoại dài vượt CONTEXT_BUDGET_TOKENS thì nén các lượt cũ trước khi trích (W11-P3-3, agent/src/memory/compress.py)."""
 
 import json
 import re
@@ -10,6 +11,7 @@ from pydantic import BaseModel, model_validator
 from agent.db import repo
 from agent.schemas import TripProfile
 from agent.src.graph.loop import AgentLoopLimitError, agent_loop, load_skill
+from agent.src.memory.compress import compress, context_budget, llm_summarizer
 
 
 class IntakeResult(BaseModel):
@@ -125,6 +127,9 @@ def intake(state, client, usage) -> dict:
         "SELECT role, content FROM messages WHERE trip_id=? AND user_id=? ORDER BY created_at, rowid",
         (state["trip_id"], state["user_id"]),
     )
+    _, current = repo.latest_profile(state["trip_id"])  # ràng buộc đã chốt: chép nguyên vào tin tóm tắt nếu phải nén
+    messages = compress(messages, context_budget(), summarize=llm_summarizer(client, state["run_id"], usage),
+                        profile=current.model_dump(mode="json") if current else None, run_id=state["run_id"])
     result = extract_intake(messages, client, state["run_id"], usage)
     repo.log_event(state["run_id"], "intake", "guardrail", name="intake_result",
                    result={**result, "profile": result["profile"].model_dump(mode="json")})

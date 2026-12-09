@@ -21,7 +21,6 @@ from pydantic import BaseModel, Field
 
 from agent.db import repo
 from agent.src.graph.loop import agent_loop
-from agent.src.nodes.journal import GENERATE_TURNS
 
 DEFAULT_BUDGET_TOKENS = 1000
 SUMMARY_TITLE = "Tóm tắt hội thoại trước"
@@ -98,6 +97,8 @@ def llm_summarizer(client, run_id, usage, node="intake"):
     """summarize() gọi LLM như journal.py: agent_loop không tool, kết quả nộp theo schema ConversationSummary."""
 
     def summarize(old, profile):
+        from agent.src.nodes.journal import GENERATE_TURNS  # nhập muộn: journal → graph.app → intake → module này
+
         known = f"Ràng buộc đã chốt: {json.dumps(profile, ensure_ascii=False)}\n" if profile else ""
         prompt = f"{known}<hoi_thoai>\n{json.dumps(old, ensure_ascii=False)}\n</hoi_thoai>"
         return agent_loop(client, SUMMARY_SYSTEM, prompt, [], ConversationSummary, run_id, node, usage,
