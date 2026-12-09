@@ -28,5 +28,14 @@ python -m evals.context.summary results/context-<thời điểm> --write-readme
 ```
 
 <!-- eval:start -->
-Chưa chạy với LLM thật.
+Chạy lúc 2026-12-10 01:12: **3/3 case pass**.
+
+- Ràng buộc cuối đúng: 27/27 trường; có nén: 3/3 case
+- Token ước lượng sau / trước: trung bình 0.86
+
+| Case | Kết quả | Tin trước → sau | Token trước → sau | Trường đúng | Lý do |
+|---|---|---|---|---|---|
+| `ctx-budget-change` | PASS | 25 → 7 | 712 → 671 | 9/9 | — |
+| `ctx-child-pace` | PASS | 25 → 7 | 610 → 454 | 9/9 | — |
+| `ctx-people-dates-change` | PASS | 25 → 7 | 523 → 467 | 9/9 | — |
 <!-- eval:end -->
