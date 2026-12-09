@@ -1,13 +1,15 @@
-import { useState, type FormEvent } from "react";
-import { api, type ApiError, type Citation, type Narration } from "../api";
+import { useEffect, useState, type FormEvent } from "react";
+import { api, type ApiError, type Citation, type Claim, type Narration, type Poi, type TraceEvent } from "../api";
 import type { Shell } from "../App";
 import { distanceM, nearestPoi, useSessionLocation } from "../location";
-import { opinionLine, splitCitations } from "../narration";
-import { Empty } from "../ui";
+import { guardrailNote, opinionLine, splitCitations } from "../narration";
+import { ClaimBadge, Empty, hoursText, priceText, Skeleton, vnd } from "../ui";
 import "./narrate-journal.css";
 
 // UC-03 (P3): màn hình Thuyết minh, route #/narrate. Chỉ gửi poi_id và/hoặc câu hỏi lên POST /api/narrate, không gửi
 // toạ độ: “Đang ở đây” tìm điểm gần nhất ngay trên trình duyệt (hook vị trí của P4, web/src/location.ts).
+
+type Failure = { message: string; runId: string | null };
 
 /** 1 ý của câu trả lời: marker [doc_id §section] thành link tới source_url (rê chuột xem quote); ý từ review hư cấu có thẻ. */
 function AnswerLine({ line, citations }: { line: string; citations: Citation[] }) {
@@ -30,6 +32,60 @@ function AnswerLine({ line, citations }: { line: string; citations: Citation[] }
   );
 }
 
+/** Giờ, giá của điểm đang thuyết minh gắn ClaimBadge (P4). Lời thuyết minh không nêu giờ, giá (UC-03), nên phần này lấy
+ * thẳng dữ liệu nguồn của POI: có giá trị → đã xác minh (source_url, verified_at của dòng POI); NULL → chưa xác minh. */
+function PoiFacts({ poi }: { poi: Poi }) {
+  const base = { target_id: poi.poi_id, source_url: poi.source_url, verified_at: poi.verified_at, corrected_text: null };
+  const rows: { label: string; value: string; claim: Claim }[] = [
+    { label: "Giờ mở cửa", value: poi.opening_hours ? hoursText(poi.opening_hours) : "chưa có dữ liệu",
+      claim: { ...base, claim_type: "opening_hours", claim_text: poi.opening_hours ?? "", status: poi.opening_hours ? "verified" : "unverified" } },
+    { label: "Vé", value: poi.ticket_price_vnd != null ? priceText(poi) : "chưa có dữ liệu",
+      claim: { ...base, claim_type: "price", claim_text: poi.ticket_price_vnd != null ? vnd(poi.ticket_price_vnd) : "",
+               status: poi.ticket_price_vnd != null ? "verified" : "unverified" } },
+  ];
+  return (
+    <div className="poi-facts">
+      <p className="small"><b>Giờ, giá của {poi.name_vi}</b> <span className="muted">· dữ liệu nguồn của địa điểm, lời thuyết minh không nêu giờ, giá</span></p>
+      <ul className="verify-lines">
+        {rows.map((r) => (
+          <li key={r.label}>
+            <span className="small">{r.label}: {r.value}</span>
+            <div className="tags"><ClaimBadge c={r.claim} /></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Các bước của agent theo run_id (GET /api/runs/{run_id}/trace): node, tool, LLM; guardrail kèm 1 câu giải thích. */
+function Steps({ runId, open = false }: { runId: string; open?: boolean }) {
+  const [events, setEvents] = useState<TraceEvent[] | null>(null);
+  const [error, setError] = useState("");
+  const load = () => { if (!events) api<TraceEvent[]>(`/runs/${runId}/trace`).then(setEvents, (e: ApiError) => setError(e.message)); };
+  useEffect(() => { if (open) load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps -- mở sẵn (lỗi) thì tải ngay
+  return (
+    <details className="trace steps" open={open} onToggle={(e) => e.currentTarget.open && load()}>
+      <summary>Các bước của agent · <code>{runId}</code></summary>
+      {!events && !error && <p className="muted small">Đang tải log…</p>}
+      {error && <p className="error small">{error}</p>}
+      {events && (
+        <ol className="timeline">
+          {events.filter((e) => e.kind !== "node_end").map((e) => {
+            const note = e.kind === "guardrail" ? guardrailNote(e.name, e.result) : null;
+            return (
+              <li key={e.seq} className={e.error ? "err" : undefined}>
+                <b>{e.node}</b> · {e.kind}{e.name && ` · ${e.name}`}{note && <span className="step-note"> — {note}</span>}
+                {e.error && ` · lỗi: ${e.error}`}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+    </details>
+  );
+}
+
 export default function NarratePage({ shell, preset }: { shell: Shell; preset: string | null }) {
   const attractions = shell.pois.filter((p) => p.category === "attraction").sort((a, b) => a.name_vi.localeCompare(b.name_vi, "vi"));
   const [poiId, setPoiId] = useState(preset ?? "");
@@ -37,8 +93,9 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
   const [detail, setDetail] = useState(false);
   const [lang, setLang] = useState<"vi" | "en">(shell.user?.preferred_lang ?? "vi");
   const [result, setResult] = useState<Narration | null>(null);
+  const [asked, setAsked] = useState<{ q: string; poi: string } | null>(null);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [failure, setFailure] = useState<Failure | null>(null);
   const here = useSessionLocation();
   const nearest = nearestPoi(here.coords, attractions);
 
@@ -47,12 +104,16 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
   }
   async function ask(q: string, poi: string) {
     setBusy(true);
-    setError("");
+    setFailure(null);
     setResult(null);
+    setAsked({ q, poi });
     try {
       setResult(await api<Narration>("/narrate", { json: { question: q.trim() || null, poi_id: poi || null, lang, length: detail ? "detail" : "short" } }));
     } catch (e) {
-      setError((e as ApiError).message);
+      const err = e as ApiError;
+      if (err.status === 401) shell.askLogin();
+      // 500 của /api/narrate trả kèm run_id để xem các bước đã chạy tới đâu
+      setFailure({ message: err.message, runId: (err.detail as { run_id?: string } | undefined)?.run_id ?? null });
     } finally {
       setBusy(false);
     }
@@ -74,13 +135,14 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
     setQuestion("");
     ask("", nearest.poi_id);
   }
+  const askedPoi = attractions.find((p) => p.poi_id === asked?.poi);
 
   return (
     <div className="wrap page narrow">
       <h1>Thuyết minh điểm tham quan</h1>
       <p className="muted">Trả lời theo ngôn ngữ bạn chọn, kèm trích dẫn. Kho tri thức không có thì hệ thống nói rõ.</p>
       {!shell.llm && <p className="note small">Thuyết minh cần khoá LLM. Thêm LLM_API_KEY vào file .env rồi khởi động lại.</p>}
-      <form className="stack" onSubmit={submit}>
+      <form className="stack" onSubmit={submit} aria-busy={busy}>
         <label htmlFor="n-poi">Địa điểm</label>
         <select id="n-poi" value={poiId} onChange={(e) => setPoiId(e.target.value)}>
           <option value="">Tìm trong toàn bộ kho</option>
@@ -105,17 +167,39 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
         {nearest && here.coords && (
           <div className="here-found">
             <p>Gần bạn nhất: <b>{nearest.name_vi}</b>, khoảng {(distanceM(here.coords, nearest) / 1000).toFixed(1)} km đường chim bay.</p>
-            <button className="primary" onClick={hereNow}>Thuyết minh điểm này</button>
+            <button className="primary" onClick={hereNow} disabled={busy}>Thuyết minh điểm này</button>
             <button className="ghost" onClick={here.clear}>Tắt vị trí</button>
           </div>
         )}
       </section>
 
-      {error && <p className="error" role="alert">{error}</p>}
+      {busy && (
+        <section className="answer narrate-loading" aria-live="polite">
+          <p className="small"><span className="spinner" aria-hidden /> Agent đang tìm trong kho tri thức (vector + từ khoá) rồi viết câu trả lời có trích dẫn…</p>
+          <Skeleton rows={3} />
+        </section>
+      )}
+
+      {failure && (
+        <section className="answer narrate-failed" role="alert">
+          <p className="error">Chưa thuyết minh được: {failure.message}</p>
+          <p className="muted small">Không có câu trả lời nào được hiển thị thay cho lỗi.{failure.runId && " Các bước đã chạy được ghi theo run_id bên dưới."}</p>
+          {asked && <button onClick={() => ask(asked.q, asked.poi)}>Thử lại</button>}
+          {failure.runId && <Steps key={failure.runId} runId={failure.runId} open />}
+        </section>
+      )}
+
       {result && (
-        <section className="answer" aria-live="polite">
+        <section className={`answer${result.out_of_kb ? " narrate-oob" : ""}`} aria-live="polite">
           {result.out_of_kb ? (
-            <p className="warn">{result.text}</p>
+            <>
+              <p><span className="tag warn">Ngoài kho tri thức</span></p>
+              <p className="oob-text">{result.text}</p>
+              <p className="muted small">
+                Kho tri thức Huế chưa có tài liệu trả lời câu này nên agent không đoán và không trích dẫn. Hãy hỏi về một
+                địa điểm khác hoặc chọn điểm trong danh sách.
+              </p>
+            </>
           ) : (
             <>
               {result.text.split("\n").map((line, i) => <AnswerLine key={i} line={line} citations={result.citations} />)}
@@ -131,6 +215,8 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
               </ol>
             </>
           )}
+          {askedPoi && <PoiFacts poi={askedPoi} />}
+          <Steps key={result.run_id} runId={result.run_id} />
         </section>
       )}
     </div>

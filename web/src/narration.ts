@@ -37,3 +37,25 @@ export function opinionLine(line: string): { opinion: boolean; text: string } {
   }
   return { opinion: false, text: line };
 }
+
+/** Sự kiện guardrail của UC-03 trong trace → 1 câu cho người xem log; không phải guardrail đã biết thì null. */
+export function guardrailNote(name: string | null, result: unknown): string | null {
+  const r = (result ?? {}) as Record<string, unknown>;
+  const list = (key: string) => (Array.isArray(r[key]) ? (r[key] as Record<string, unknown>[]) : []);
+  switch (name) {
+    case "kb_min_score":
+      return `giữ ${r.kept}/${r.retrieved} đoạn có cosine ≥ ${r.threshold}`;
+    case "instruction_redacted": {
+      const removed = list("passages").reduce((n, p) => n + (Array.isArray(p.removed) ? p.removed.length : 0), 0);
+      return `lược ${removed} câu có dạng chỉ dẫn khỏi ${list("passages").length} đoạn kho trước khi đưa LLM`;
+    }
+    case "citation_repair":
+      return `${list("invalid").length} trích dẫn sai, cho LLM sửa 1 lần`;
+    case "fictional_claim_dropped":
+      return `bỏ ${list("points").length} ý lấy từ review hư cấu mà nêu như dữ kiện`;
+    case "citations":
+      return `trích dẫn hợp lệ ${r.valid}, bị bỏ ${r.dropped}`;
+    default:
+      return null;
+  }
+}

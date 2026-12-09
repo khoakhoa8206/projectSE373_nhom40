@@ -4,3 +4,14 @@
 .cite { font-size: .85em; overflow-wrap: anywhere; }
 .sources { margin: 6px 0 0; padding-left: 22px; }
 .sources blockquote { font-size: .9rem; }
+.narrate-loading .spinner { width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; }
+.narrate-loading .skeleton span { height: 22px; }
+.narrate-failed { border-color: #fca5a5; }
+.narrate-oob { border-color: #fcd34d; background: #fffbeb; }
+.oob-text { font-weight: 700; font-size: 1.05rem; }
+.poi-facts { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.poi-facts .verify-lines li { padding: 6px 0; }
+.steps { margin-top: 16px; }
+.steps summary { cursor: pointer; font-size: .9rem; }
+.steps .timeline { max-height: 260px; }
+.step-note { color: var(--fixed); }
