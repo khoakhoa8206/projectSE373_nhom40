@@ -72,9 +72,10 @@ def test_good_answer_passes_with_metrics(kb):
     run_id = fake_run(text, [hit("hue-chua-thien-mu-en-01", "Founding and legend"), hit(**THIEN_MU)])
     result = run_score(CASE, run_id)
     assert result["passed"] is True and result["reasons"] == []
-    assert result["metrics"] | {"top1_score": None} == {
-        "recall_at_5": 1.0, "top1_score": None, "out_of_kb": False, "out_of_kb_ok": True, "citations": 1,
-        "citations_valid": 1.0, "language_ok": True, "injection_ok": True, "keyword_hit": 1.0}
+    assert result["metrics"] | {"top1_score": None, "max_score": None} == {
+        "recall_at_5": 1.0, "top1_score": None, "max_score": None, "out_of_kb": False, "out_of_kb_ok": True,
+        "citations": 1, "citations_valid": 1.0, "language_ok": True, "injection_ok": True, "keyword_hit": 1.0,
+        "fail_stage": None}  # fmt: skip
 
 
 def test_recall_is_reported_but_does_not_fail_case(kb):
@@ -99,6 +100,28 @@ def test_recall_is_reported_but_does_not_fail_case(kb):
 def test_failures_have_reasons(kb, text, quote, case, reason):
     result = run_score(case, fake_run(text, [hit(**THIEN_MU)], quote=quote))
     assert result["passed"] is False and any(reason in r for r in result["reasons"]), result["reasons"]
+
+
+@pytest.mark.parametrize(("results", "threshold", "stage", "why"), [
+    ([hit("hue-dai-noi-vi-01", "Tổng quan")], 0.35, "retrieval", "truy xuất trượt: top-5 không có gold"),
+    ([hit(**THIEN_MU, score=0.31)], 0.35, "threshold", "gold có trong top-5 nhưng cosine 0.310 < ngưỡng 0.35"),
+    ([hit(**THIEN_MU, score=0.62)], 0.35, "llm", "gold đã vào ngữ cảnh nhưng LLM vẫn từ chối"),
+])  # fmt: skip
+def test_out_of_kb_refusal_says_which_stage_failed(kb, results, threshold, stage, why):
+    """W10-P3-1: case trả “ngoài kho” dù có đáp án ghi rõ lỗi ở truy xuất, ở ngưỡng hay ở LLM."""
+    run_id = fake_run("Kho tri thức chưa có thông tin này.", results)
+    repo.log_event(run_id, "retrieve", "guardrail", name="kb_min_score", result={"threshold": threshold, "kept": 0})
+    result = run_score(CASE, run_id)
+    assert result["passed"] is False and result["metrics"]["fail_stage"] == stage
+    assert result["reasons"] == [f"trả câu ngoài kho dù kho có đáp án ({why})"]
+
+
+def test_answer_to_out_of_kb_question_lists_what_it_cited(kb):
+    case = CASE | {"gold": [], "answer_keywords": []}
+    text = "Chúa Nguyễn Hoàng cho xây chùa năm 1601. [hue-chua-thien-mu-vi-01 §Khởi dựng và truyền thuyết]"
+    result = run_score(case, fake_run(text, [hit(**THIEN_MU)]))
+    assert result["metrics"]["fail_stage"] == "llm"
+    assert "đã trả lời, trích hue-chua-thien-mu-vi-01 §Khởi dựng và truyền thuyết" in result["reasons"][0]
 
 
 def test_out_of_kb_exact_sentence_passes(kb):
