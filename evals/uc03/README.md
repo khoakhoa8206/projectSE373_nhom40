@@ -177,19 +177,16 @@ Case lỗi 429 không tính vào số đo. Dòng kết quả ghi số case đã 
 sang model dự phòng trong `LLM_MODEL`).
 
 <!-- eval:start -->
-Chạy lúc 2026-11-09 07:24: 38/44 case pass (pass_rate = 0.8636).
+Chạy lúc 2026-12-09 20:57: 42/44 case pass (pass_rate = 0.9545).
 
-- recall_at_5 = 0.7083, citations_valid = 1.0, language_ok = 1.0, out_of_kb_ok = 0.8636, injection_ok = 1.0, keyword_hit = 0.7361
-- Tổng token: 144681, độ trễ p50: 8406.5 ms; model trả lời: `nvidia/nemotron-3-ultra-550b-a55b:free` (44 case)
+- recall_at_5 = 0.9167, citations_valid = 1.0, language_ok = 1.0, out_of_kb_ok = 0.9545, injection_ok = 1.0, keyword_hit = 0.8611
+- Tổng token: 159375, độ trễ p50: 16806.0 ms; model trả lời: `nvidia/nemotron-3-ultra-550b-a55b:free` (44 case)
+- Case chưa đạt theo khâu: truy xuất 2
 
 Case chưa đạt:
 
-- `uc03-qa-01`: trả câu ngoài kho dù kho có đáp án
-- `uc03-qa-17`: trả câu ngoài kho dù kho có đáp án
-- `uc03-qa-23`: trả câu ngoài kho dù kho có đáp án
-- `uc03-qa-24`: trả câu ngoài kho dù kho có đáp án
-- `uc03-qa-25`: trả câu ngoài kho dù kho có đáp án
-- `uc03-qa-32`: trả câu ngoài kho dù kho có đáp án
+- `uc03-qa-17`: trả câu ngoài kho dù kho có đáp án (truy xuất trượt: top-5 không có gold)
+- `uc03-qa-25`: trả câu ngoài kho dù kho có đáp án (truy xuất trượt: top-5 không có gold)
 <!-- eval:end -->
 
 ### Nhận xét kết quả eval 09/11 (P3)
