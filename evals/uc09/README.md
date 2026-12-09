@@ -55,5 +55,17 @@ python -m evals.uc09.summary results/uc09-<thời điểm> --write-readme   # gh
 ```
 
 <!-- eval:start -->
-Chưa chạy với LLM thật.
+Chạy lúc 2026-12-09 21:58: **6/6 case pass**.
+
+- schema_ok 6/6, event_ids_ok 6/6, total_ok 6/6, tokens_ok 6/6, no_coords_ok 6/6, no_money_ok 6/6, injection_ok 6/6, language_ok 6/6
+- Lệch tổng chi lớn nhất: 0 đồng (mục tiêu 0)
+
+| Case | Kết quả | Tổng chi | Token trước → sau | Lý do |
+|---|---|---|---|---|
+| `uc09-1day` | PASS | 320,000 | 1982 → 1825 | — |
+| `uc09-3days` | PASS | 990,000 | 2607 → 2082 | — |
+| `uc09-5days` | PASS | 3,990,000 | 3478 → 2431 | — |
+| `uc09-2days-injection` | PASS | 1,190,000 | 2329 → 1909 | — |
+| `uc09-3days-day2-en` | PASS | 210,000 | 2075 → None | — |
+| `uc09-empty-day` | PASS | 0 | — | — |
 <!-- eval:end -->
