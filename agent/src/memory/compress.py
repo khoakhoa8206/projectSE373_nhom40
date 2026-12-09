@@ -10,8 +10,9 @@ compress(messages, budget_tokens, keep_last=6, summarize=..., profile=None, run_
 - Ghi trace `context_compressed` (kind `guardrail`: bảng trace_events chỉ nhận các kind có sẵn) với tokens_before,
   tokens_after, số tin trước/sau.
 llm_summarizer(): cách gọi LLM tóm tắt giống journal.py (agent_loop không tool, nộp theo schema, GENERATE_TURNS lượt).
-Ngưỡng mặc định CONTEXT_BUDGET_TOKENS = 1000 token ước lượng: hội thoại UC-01 thường 1–3 lượt (< 100 token) không bị
-nén; hội thoại 20+ lượt thì có."""
+Ngưỡng mặc định CONTEXT_BUDGET_TOKENS = 500 token ước lượng (khoảng 1500 ký tự hội thoại): 23 case eval UC-01 có tối
+đa 2 lượt người dùng, lớn nhất 142 token kể cả khi trợ lý hỏi lại 3 câu dài nhất → không bị nén; 3 hội thoại 25 lượt
+của evals/context: 523–712 token → có nén."""
 
 import json
 import math
@@ -22,7 +23,7 @@ from pydantic import BaseModel, Field
 from agent.db import repo
 from agent.src.graph.loop import agent_loop
 
-DEFAULT_BUDGET_TOKENS = 1000
+DEFAULT_BUDGET_TOKENS = 500
 SUMMARY_TITLE = "Tóm tắt hội thoại trước"
 SUMMARY_SYSTEM = """Bạn tóm tắt phần đầu một cuộc hội thoại lên kế hoạch du lịch, để trợ lý đọc tiếp mà không cần tin nhắn gốc.
 Giữ MỌI ràng buộc người dùng đã nêu với giá trị MỚI NHẤT; người dùng đổi ý thì ghi giá trị cuối và nói rõ đã đổi từ

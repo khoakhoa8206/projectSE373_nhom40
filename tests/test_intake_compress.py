@@ -2,6 +2,7 @@
 
 import copy
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -100,3 +101,26 @@ def test_budget_comes_from_env(state, monkeypatch):
     llm = TwoRoleLLM()
     intake(state, llm, usage())
     assert len(llm.requests) == 1 and events(state, "context_compressed") == []
+
+
+def test_default_budget_leaves_uc01_eval_conversations_alone():
+    """Ngưỡng mặc định không chạm hội thoại UC-01 bình thường (eval của P2: tối đa 2 lượt người dùng)."""
+    from agent.src.memory.compress import DEFAULT_BUDGET_TOKENS, estimate_tokens
+    from agent.src.nodes.intake import QUESTIONS
+    from evals.uc01.scorer import expand_case
+
+    lines = Path("evals/uc01/cases.jsonl").read_text(encoding="utf-8").splitlines()
+    cases = [expand_case(json.loads(line)) for line in lines if line.strip()]
+    sizes = []
+    for lang in (0, 1):  # tin hỏi lại dài nhất có thể: 3 câu dài nhất, dạng JSON (app lưu dạng chữ, ngắn hơn)
+        longest = sorted(QUESTIONS.items(), key=lambda kv: -len(kv[1][lang]))[:3]
+        ask = json.dumps({"questions": [{"field": f, "text": t[lang]} for f, t in longest], "conflicts": []},
+                         ensure_ascii=False)  # fmt: skip
+        for case in cases:
+            messages = []
+            for i, text in enumerate(case["turns"]):
+                messages.append({"role": "user", "content": text})
+                if i < len(case["turns"]) - 1:
+                    messages.append({"role": "assistant", "content": ask})
+            sizes.append(estimate_tokens(messages))
+    assert len(cases) == 23 and max(sizes) == 142 < DEFAULT_BUDGET_TOKENS / 2  # số ghi trong docstring compress.py
