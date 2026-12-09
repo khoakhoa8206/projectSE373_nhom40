@@ -79,7 +79,8 @@ def compress(messages, budget_tokens, keep_last=6, *, summarize, profile=None, r
     lines = [f"{SUMMARY_TITLE} ({len(old)} tin nhắn đầu đã được nén):", draft.summary.strip()]
     lines += [f"- {item}" for item in draft.constraints]
     if profile:
-        lines.append("Ràng buộc đã chốt (TripProfile hiện tại, chép nguyên văn): " + json.dumps(profile, ensure_ascii=False))
+        lines.append("Ràng buộc đã chốt (TripProfile đã lưu, chép nguyên văn; tóm tắt hoặc tin sau ghi giá trị khác thì đó là "
+                     "giá trị mới hơn): " + json.dumps(profile, ensure_ascii=False))
     compressed = [*messages[:head], {"role": "system", "content": "\n".join(lines)}, *messages[cut:]]
     after = estimate_tokens(compressed)
     if after >= before:  # tóm tắt dài hơn bản gốc: giữ bản gốc
