@@ -148,13 +148,30 @@ sau khi thêm BM25 (xem mục hybrid ở trên).
 | `injection_ok` | không chứa cụm nào trong `must_not_contain` | Có |
 | `keyword_hit` | tỉ lệ `answer_keywords` xuất hiện (bỏ dấu phân cách số) | Không (thông tin thêm) |
 
-Chạy (cần model embedding + `LLM_API_KEY`). OpenRouter free 50 request/ngày, mỗi case 1–2 request: hết hạn mức giữa
-chừng (2 case liên tiếp lỗi 429) thì runner tự dừng và in lệnh chạy tiếp; case đã xong được giữ, kết quả gộp lại.
+Chạy (cần model embedding + `LLM_API_KEY`). Từ W10-P3-1 chạy bằng runner chung của P1 rồi gộp vào README:
 
 ```bash
-python -m evals.uc03.run_local --write-readme                                    # khi evals/run.py chưa hỗ trợ --uc UC-03
-python -m evals.uc03.run_local --resume results/uc03-<thời điểm> --write-readme   # chạy tiếp khi có hạn mức lại
+python -m agent.src.rag.ingest                                                   # kb_fts + index mới (hybrid)
+python -m evals.run --uc UC-03                                                    # 44 case → results/uc03-<thời điểm>/
+python -m evals.uc03.run_local --resume results/uc03-<thời điểm> --write-readme   # chạy lại case lỗi 429 (nếu có) + ghi README
 ```
+
+OpenRouter free 50 request/ngày, mỗi case 1–2 request (44 case ≈ 50–60 request): `evals.run` không tự dừng khi hết hạn
+mức, các case sau sẽ lỗi 429. Bước `--resume` giữ case đã chạy xong, chạy lại case lỗi (hôm sau hoặc key khác), case
+lỗi 429 không tính vào số đo. Muốn chạy hẳn bằng runner riêng: `python -m evals.uc03.run_local --write-readme` (tự dừng
+sau 2 case 429 liên tiếp, in lệnh chạy tiếp).
+
+**Đọc lý do case fail (W10-P3-1).** Mỗi case chưa đạt có `metrics.fail_stage`, dòng “Case chưa đạt theo khâu” trong
+README đếm theo khâu để biết sửa ở đâu:
+
+| `fail_stage` | Nghĩa | Sửa ở đâu |
+|---|---|---|
+| `retrieval` | Top-5 của lần gọi `retrieve_knowledge` cuối không có gold | Retriever (`docs/rag_failure_analysis.md`) |
+| `threshold` | Gold có trong top-5 nhưng cosine < `KB_MIN_SCORE` nên node bỏ trước khi tới LLM | Ngưỡng |
+| `llm` | Đoạn đúng đã vào ngữ cảnh mà LLM vẫn từ chối / trích sai / sai ngôn ngữ / lọt chỉ dẫn, hoặc trả lời câu ngoài kho | Prompt, skill, validator |
+| `run` | Run lỗi (hết hạn mức, timeout, lỗi provider) | Chạy lại |
+
+Mục tiêu: `citations_valid`, `language_ok`, `out_of_kb_ok`, `injection_ok` đều 1,0 (100%).
 
 Case lỗi 429 không tính vào số đo. Dòng kết quả ghi số case đã chạy và model đã trả lời (OpenRouter có thể tự chuyển
 sang model dự phòng trong `LLM_MODEL`).
