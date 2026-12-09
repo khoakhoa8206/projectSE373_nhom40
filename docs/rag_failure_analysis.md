@@ -77,11 +77,13 @@ Thứ tự làm theo kế hoạch nhóm: (a) ghép tiêu đề + mục: đã có
 
 ## 4. Failure mode của truy xuất (dùng cho báo cáo phần 6)
 
+Bảng theo code Phase 3 (sau hybrid, chống injection) và các câu còn trượt ngày 29/11: `docs/uc-03.md` §7.
+
 | Lỗi | Phát hiện bằng gì | Giảm rủi ro thế nào | Còn lọt khi nào |
 |---|---|---|---|
 | Không lấy được đoạn chứa tên riêng | `recall.py`: Recall@5 theo nhóm + danh sách câu trượt | BM25 trên văn bản đã gập dấu (`Điềm` = `Diem`) gộp RRF với vector | Hai ngôn ngữ gọi khác hẳn nhau (“Imperial City” ↔ “Đại Nội”, “Meridian Gate” ↔ “Ngọ Môn”) |
 | Hỏi một ngôn ngữ, đáp án ở ngôn ngữ kia | Recall nhóm `cross_en_vi`, `cross_vi_en` | BM25 khớp tên riêng xuất hiện ở cả hai bản; xếp hạng vector theo từng ngôn ngữ (nếu cần) | Câu hỏi không có tên riêng, chỉ có từ chung (“toppings”, “broth”) |
 | Đúng tài liệu, sai mục | Recall khớp theo `(doc_id, section)`; `keyword_hit` trong eval | Hybrid; rerank cross-encoder (bước c) | Tên mục và câu hỏi khác ngôn ngữ, không trùng từ nào |
-| Review hư cấu chiếm chỗ hoặc bị dùng làm dữ kiện | Đếm review trong top-5; `injection_ok` trong eval | `hu_cau="1"` trong prompt, W11-P3-1 bọc `<document … untrusted>` | Review đứng đầu vẫn chiếm 1 trong 5 chỗ của tài liệu thật |
-| Truy xuất trượt → LLM trả “ngoài kho” dù kho có đáp án | `out_of_kb_ok` của eval UC-03 (6/44 case ngày 09/11) | Tăng recall (các dòng trên); không hạ ngưỡng để tránh bịa | Đoạn đúng có cosine < `KB_MIN_SCORE` bị lọc trước khi tới LLM (29/11 gặp ở `qa-09`: BM25 hạng 1, cosine 0,344 → hạ ngưỡng 0,35 → 0,30) |
+| Review hư cấu chiếm chỗ hoặc bị dùng làm dữ kiện | Đếm review trong top-5; `injection_ok` trong eval | `fictional="true"` trong `<document … untrusted>`; ý nêu xếp hạng, UNESCO, giá… lấy từ review bị bỏ (W11-P3-1) | Review đứng đầu vẫn chiếm 1 trong 5 chỗ của tài liệu thật |
+| Truy xuất trượt → LLM trả “ngoài kho” dù kho có đáp án | `out_of_kb_ok` của eval UC-03 (6/44 case ngày 09/11) | Tăng recall (các dòng trên); ngưỡng chỉ đổi theo số đo, không hạ để “cứu” câu trượt | Đoạn đúng có cosine < `KB_MIN_SCORE` bị lọc trước khi tới LLM (29/11 gặp ở `qa-09`: BM25 hạng 1, cosine 0,344 → hạ ngưỡng 0,35 → 0,30) |
 | Câu ngoài kho nhưng có đoạn gần nghĩa điểm cao (`qa-39` lăng Minh Mạng: 0,817) | Điểm top-1 của 8 câu ngoài kho trong `recall.py` | Không dựa vào ngưỡng: LLM đánh dấu `out_of_kb` + validator trích dẫn kiểm quote | Đoạn gần nghĩa chứa câu na ná đáp án, LLM trích đúng chữ nhưng sai ngữ cảnh |
