@@ -1,0 +1,6 @@
+/* Thuyết minh (UC-03) + Nhật ký (UC-09), P3 · W11-P3-6; biến màu lấy từ styles.css */
+.answer-line { margin: 0 0 10px; }
+.answer-line .tag { margin-right: 4px; vertical-align: 1px; }
+.cite { font-size: .85em; overflow-wrap: anywhere; }
+.sources { margin: 6px 0 0; padding-left: 22px; }
+.sources blockquote { font-size: .9rem; }

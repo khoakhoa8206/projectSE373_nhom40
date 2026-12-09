@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, type ApiError, type Poi, type User } from "./api";
 import Home from "./pages/Home";
+import NarratePage from "./pages/Narrate";
 import PoiPage from "./pages/Poi";
 import { PlanPage, TripsPage } from "./pages/Plan";
 import ProfilePage from "./pages/Profile";
 import TripPage from "./pages/Trip";
-import { CreditsPage, MemoryPage, NarratePage, VerifyPage } from "./pages/Tools";
+import { CreditsPage, MemoryPage, VerifyPage } from "./pages/Tools";
 import { Empty } from "./ui";
 
 const NAV = [["/", "Khám phá"], ["/chat", "Hội thoại"], ["/plan", "Lập lịch"], ["/trips", "Chuyến đi"], ["/narrate", "Thuyết minh"], ["/memory", "Bộ nhớ"], ["/verify", "Kiểm chứng"]];

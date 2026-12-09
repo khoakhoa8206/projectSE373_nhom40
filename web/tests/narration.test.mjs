@@ -1,0 +1,38 @@
+// Unit test hàm thuần của màn hình Thuyết minh / Nhật ký (web/src/narration.ts); không gọi mạng, không cần backend.
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import ts from "typescript";
+
+const source = await readFile(new URL("../src/narration.ts", import.meta.url), "utf8");
+const { outputText } = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+});
+const lib = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+
+const THIEN_MU = { doc_id: "hue-chua-thien-mu-vi-01", section: "Khởi dựng và truyền thuyết", source_url: "https://vi.wikipedia.org/wiki/Chùa_Thiên_Mụ", quote: "năm 1601" };
+
+test("marker [doc_id §section] khớp citation thành phần có source_url, chữ xung quanh giữ nguyên", () => {
+  const parts = lib.splitCitations("Chùa dựng năm 1601 [hue-chua-thien-mu-vi-01 §Khởi dựng và truyền thuyết]", [THIEN_MU]);
+  assert.deepEqual(parts, [
+    { kind: "text", text: "Chùa dựng năm 1601 " },
+    { kind: "cite", doc_id: THIEN_MU.doc_id, section: THIEN_MU.section, citation: THIEN_MU },
+  ]);
+});
+
+test("marker không có trong citations thì không bịa link", () => {
+  const parts = lib.splitCitations("Ý A [hue-dai-noi-en-01 §Overview] và ý B.", [THIEN_MU]);
+  assert.equal(parts[1].citation, null);
+  assert.deepEqual(parts.map((p) => p.kind), ["text", "cite", "text"]);
+});
+
+test("dòng không có marker trả nguyên 1 phần chữ; dòng trống không có phần nào", () => {
+  assert.deepEqual(lib.splitCitations("Kho tri thức chưa có thông tin này.", []), [{ kind: "text", text: "Kho tri thức chưa có thông tin này." }]);
+  assert.deepEqual(lib.splitCitations("", []), []);
+});
+
+test("ý từ review hư cấu: bỏ câu nhãn ở đầu (vi, en), ý thường giữ nguyên", () => {
+  assert.deepEqual(lib.opinionLine(lib.OPINION.vi + "Khách khen bún bò đậm vị."), { opinion: true, text: "Khách khen bún bò đậm vị." });
+  assert.deepEqual(lib.opinionLine(lib.OPINION.en + "Guests liked the view."), { opinion: true, text: "Guests liked the view." });
+  assert.deepEqual(lib.opinionLine("Chùa dựng năm 1601."), { opinion: false, text: "Chùa dựng năm 1601." });
+});
