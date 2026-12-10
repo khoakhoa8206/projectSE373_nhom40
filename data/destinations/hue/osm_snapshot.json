@@ -1623,6 +1623,172 @@
         "diet:vegan": "yes",
         "name": "Ca Phe Che Nong “5km/h” (sesame desserts and coffee)"
       }
+    },
+    {
+      "type": "node",
+      "id": 2628520035,
+      "lat": 16.4823051,
+      "lon": 107.5892512,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh Bèo Nậm Lọc Bà Đỏ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12622681012,
+      "lat": 16.4764913,
+      "lon": 107.581178,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh Bèo O Thảo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10304457911,
+      "lat": 16.4649762,
+      "lon": 107.5891501,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh canh Nam Phổ Thúy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14026565802,
+      "lat": 16.4662838,
+      "lon": 107.5954754,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh canh cá lóc A Tài",
+        "opening_hours": "Mo-Su 15:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12622692062,
+      "lat": 16.4756153,
+      "lon": 107.5822085,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nem lụi Ku Huế"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6766081687,
+      "lat": 16.4802402,
+      "lon": 107.5831313,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nem Lui Ba Ty"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12632050596,
+      "lat": 16.4748117,
+      "lon": 107.5954102,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Hương Cơm Hến"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13412747802,
+      "lat": 16.4743228,
+      "lon": 107.5957707,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Com Hen 05 Han Mac Tu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6305298885,
+      "lat": 16.462752,
+      "lon": 107.5988923,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Cafe Muối",
+        "name:en": "Salted coffee",
+        "opening_hours": "Mo-Su 06:30-11:15, 14:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6403425082,
+      "lat": 16.471122,
+      "lon": 107.5729027,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Cà phê muối",
+        "name:en": "Salt coffee cafe",
+        "opening_hours": "Mo-Su 06:30-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9185956823,
+      "lat": 16.4660617,
+      "lon": 107.5720949,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Di Nhiên Trà Thất",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4388564794,
+      "lat": 16.4627169,
+      "lon": 107.5627879,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Ancient Hue Royal Gellery Cuisine",
+        "name:en": "Ancient Hue Royal Gellery Cuisine",
+        "name:vi": "Ancient Hue Royal Gellery Cuisine",
+        "opening_hours": "Mo-Su 08:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11260371137,
+      "lat": 16.4692812,
+      "lon": 107.5956716,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bếp Thị",
+        "name:en": "Thi's Kitchen",
+        "opening_hours": "Su-Sa 10:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6168926335,
+      "lat": 16.4686656,
+      "lon": 107.5969034,
+      "tags": {
+        "amenity": "restaurant",
+        "diet:vegetarian": "only",
+        "name": "Quán Chay Tinh"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7114211887,
+      "lat": 16.450299,
+      "lon": 107.5826418,
+      "tags": {
+        "amenity": "fast_food",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "only",
+        "name": "My Chay",
+        "name:en": "My Chay vegan sandwich",
+        "name:vi": "Banh Mi Chay Vegetarian Bread"
+      }
     }
   ]
 }

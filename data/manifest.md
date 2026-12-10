@@ -31,12 +31,12 @@ không coi ngày tải 25/10 là ngày bản đồ được cập nhật.
 
 | File | SHA256 |
 |---|---|
-| osm_snapshot.json | d17112710ee07ecf72cf16f62b8dd3b8c657ea05bd61c0cd01d58637f7d65b57 |
+| osm_snapshot.json | f13510344eb002be616552aedd21455d7901f0cbd5dcbbe0d15a67911fd4ebff |
 | poi_images.csv | 9cf24d9b05bad0ae8c47379cd8c23d8fea087467f50cd6a8aa591464f3b1b60e |
-| poi.csv | d3285d2c317b1da04db0359f85c3ee9ef62dccecc1e4fea396b5a02ab8543dbe |
+| poi.csv | 8726c14dcbec7499fb4c7482454d895276cae06b930ef246a39d2a21529ce47b |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
-| routing_provenance.json | 7c1e19833d37c6ffab437c5d47b408c47796dd76d6c1949160505552aa807fed |
-| travel_matrix.csv | 0007ce517088e4d20d510cb2da7e6ca1d78850e72dfba6ff0545853a7d5f5e04 |
+| routing_provenance.json | cceb68a3e513910df71a57de01f5ae0ec8e4be7e738e6d96c14daada59aac9c8 |
+| travel_matrix.csv | f520c17c9bdc1dd0d5860f50c1a4552320f1ec4934cb1ba8237478d9b4b59797 |
 
 ## Nguồn và attribution
 
