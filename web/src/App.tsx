@@ -4,11 +4,12 @@ import AuthPanel from "./components/AuthPanel";
 import { getLang, setLang, t, type Lang } from "./i18n";
 import DashboardPage from "./pages/Dashboard";
 import Home from "./pages/Home";
+import NarratePage from "./pages/Narrate";
 import PoiPage from "./pages/Poi";
 import { PlanPage, TripsPage } from "./pages/Plan";
 import ProfilePage from "./pages/Profile";
 import TripPage from "./pages/Trip";
-import { CreditsPage, MemoryPage, NarratePage, VerifyPage } from "./pages/Tools";
+import { CreditsPage, MemoryPage, VerifyPage } from "./pages/Tools";
 import { Empty } from "./ui";
 
 const NAV = () => [["/", t("Khám phá", "Explore")], ["/chat", t("Hội thoại", "Chat")], ["/plan", t("Lập lịch", "Plan")], ["/trips", t("Chuyến đi", "Trips")],

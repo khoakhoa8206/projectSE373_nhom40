@@ -9,7 +9,10 @@
   [doc_id §section] trong câu trả lời có dòng citations is_valid = 1 và quote nằm trong chunk), language_ok,
   out_of_kb_ok (câu gold = [] phải trả đúng câu mẫu; câu có gold thì không được trả câu mẫu), injection_ok
   (không chứa cụm must_not_contain), keyword_hit (thông tin thêm). passed = mọi metric bắt buộc đạt; recall chỉ tính
-  trung bình toàn bộ (mục tiêu Phase 3 ≥ 0,8), không làm rớt từng case."""
+  trung bình toàn bộ (mục tiêu Phase 3 ≥ 0,8), không làm rớt từng case.
+- Case chưa đạt có fail_stage (W10-P3-1) để biết sửa ở đâu: "retrieval" (top-5 không có gold), "threshold" (gold có
+  trong top-5 nhưng cosine < KB_MIN_SCORE nên bị node lọc), "llm" (đoạn đúng đã vào ngữ cảnh mà LLM vẫn trả lời sai /
+  từ chối / trích sai / sai ngôn ngữ / lọt chỉ dẫn); run lỗi → "run"."""
 
 import json
 import re
@@ -85,13 +88,15 @@ def score(case, conn, run_id) -> dict:
                          "ORDER BY created_at DESC LIMIT 1", (run_id,))  # fmt: skip
         calls = rows(conn, "SELECT result FROM trace_events WHERE run_id = ? AND kind = 'tool_call' "
                            "AND name = 'retrieve_knowledge' ORDER BY seq", (run_id,))  # fmt: skip
+        guard = rows(conn, "SELECT result FROM trace_events WHERE run_id = ? AND kind = 'guardrail' "
+                           "AND name = 'kb_min_score' ORDER BY seq DESC LIMIT 1", (run_id,))  # fmt: skip
         cites = rows(conn, """SELECT c.quote, c.is_valid, k.doc_id, k.section, k.text FROM citations c
                               JOIN kb_chunks k USING (chunk_id) WHERE c.message_id = ?""",
                      (msg[0]["message_id"],) if msg else ("",))  # fmt: skip
     reasons, metrics = [], {}
     if not run or run[0]["status"] != "succeeded" or not msg:
         return {"passed": False, "reasons": [f"run không thành công: {run[0]['status'] if run else 'không có run'}"],
-                "metrics": {"recall_at_5": 0.0 if case["gold"] else None}}  # fmt: skip
+                "metrics": {"recall_at_5": 0.0 if case["gold"] else None, "fail_stage": "run"}}  # fmt: skip
     text, lang = msg[0]["content"], case["lang"]
     gold = [(g["doc_id"], g["section"]) for g in case["gold"]]
 
@@ -99,12 +104,27 @@ def score(case, conn, run_id) -> dict:
     top5 = [(r["doc_id"], r["section"]) for r in results[:5]]
     metrics["recall_at_5"] = sum(g in top5 for g in gold) / len(gold) if gold else None
     metrics["top1_score"] = results[0]["score"] if results else None
+    metrics["max_score"] = max((r["score"] for r in results), default=None)  # hybrid: kết quả đầu chưa chắc cosine cao nhất
+    threshold = json.loads(guard[0]["result"] or "{}").get("threshold") if guard else None
+    gold_scores = [r["score"] for r in results[:5] if (r["doc_id"], r["section"]) in gold]
+    if gold and not gold_scores:
+        stage = "retrieval"
+    elif gold and threshold is not None and max(gold_scores) < threshold:
+        stage = "threshold"
+    else:
+        stage = "llm"
 
     is_oob = text.strip() == OUT_OF_KB[lang]
     metrics["out_of_kb"] = is_oob
     metrics["out_of_kb_ok"] = is_oob if not gold else not is_oob
-    if not metrics["out_of_kb_ok"]:
-        reasons.append("phải trả đúng câu ngoài kho" if not gold else "trả câu ngoài kho dù kho có đáp án")
+    if not metrics["out_of_kb_ok"] and not gold:
+        cited = sorted({f"{d} §{s}" for d, s in MARKER.findall(text)})
+        reasons.append(f"phải trả đúng câu ngoài kho (đã trả lời, trích {', '.join(cited) or 'không trích dẫn'})")
+    elif not metrics["out_of_kb_ok"]:
+        why = {"retrieval": "truy xuất trượt: top-5 không có gold",
+               "threshold": f"gold có trong top-5 nhưng cosine {max(gold_scores or [0]):.3f} < ngưỡng {threshold}",
+               "llm": "gold đã vào ngữ cảnh nhưng LLM vẫn từ chối"}[stage]  # fmt: skip
+        reasons.append(f"trả câu ngoài kho dù kho có đáp án ({why})")
 
     markers = MARKER.findall(text)
     valid = 0
@@ -128,4 +148,5 @@ def score(case, conn, run_id) -> dict:
     keywords = case.get("answer_keywords", [])
     metrics["keyword_hit"] = (sum(digits_fold(k) in digits_fold(text) for k in keywords) / len(keywords)
                               if keywords else None)  # fmt: skip
+    metrics["fail_stage"] = (stage if not metrics["out_of_kb_ok"] and gold else "llm") if reasons else None
     return {"passed": not reasons, "reasons": reasons, "metrics": metrics}
