@@ -34,16 +34,20 @@ def bundle(tmp_path, monkeypatch):
 
 def test_real_bundle_counts_and_repeat_load(bundle):
     pois, zones, matrix = bundle
-    assert {c: sum(p.category == c for p in pois) for c in ("attraction", "food", "lodging")} == {
-        "attraction": 15, "food": 10, "lodging": 5}
-    assert len(zones) == 5 and len(matrix) == 900
+    # Số POI tăng theo đợt dữ liệu (W12: ~100): đếm theo CSV + provenance, không ghi cứng
+    counts = {c: sum(p.category == c for p in pois) for c in ("attraction", "food", "lodging")}
+    assert counts["attraction"] >= 15 and counts["food"] >= 10 and counts["lodging"] >= 5
+    provenance = json.loads(POI_PATH.with_name("routing_provenance.json").read_text(encoding="utf-8"))
+    assert provenance["poi_count"] == len(pois)
+    assert len(zones) == 5 and len(matrix) == provenance["row_count"] == len(pois) ** 2 - len(provenance["missing_pairs"])
     assert {r["mode"] for r in matrix} == {"drive"}
-    assert len({(r["from_poi_id"], r["to_poi_id"]) for r in matrix}) == 900
+    assert len({(r["from_poi_id"], r["to_poi_id"]) for r in matrix}) == len(matrix)
     repo.save_hue_destination(pois, zones, matrix)
-    assert repo.query("SELECT COUNT(*) AS n FROM pois")[0]["n"] == 30
+    assert repo.query("SELECT COUNT(*) AS n FROM pois")[0]["n"] == len(pois)
     assert repo.query("SELECT COUNT(*) AS n FROM restricted_zones")[0]["n"] == 5
-    assert repo.query("SELECT COUNT(*) AS n FROM travel_matrix")[0]["n"] == 900
-    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == 27  # 3 vé có nguồn báo chí
+    assert repo.query("SELECT COUNT(*) AS n FROM travel_matrix")[0]["n"] == len(matrix)
+    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == sum(
+        p.ticket_price_vnd is None for p in pois)  # giá chưa có nguồn giữ NULL, không thành 0
 
 
 def test_cli_complete(bundle, monkeypatch):

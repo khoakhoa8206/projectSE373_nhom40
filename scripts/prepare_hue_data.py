@@ -45,6 +45,14 @@ OSM_POIS = [
     ("way", 240266283, "hue-la-residence", "lodging"),
     ("way", 251616147, "hue-silk-path", "lodging"),
     ("way", 1280445132, "hue-senna", "lodging"),
+    # W12-P4-3 (Overpass 10/12/2026): bún bò Huế, chè
+    ("node", 9850587987, "hue-bun-bo-di-gai", "food"),
+    ("node", 11127299205, "hue-bun-bo-quan-cam", "food"),
+    ("node", 4874131222, "hue-bun-bo-ba-nga", "food"),
+    ("node", 4326317004, "hue-bun-bo-kim-dong", "food"),
+    ("node", 12624712339, "hue-che-cam", "food"),
+    ("node", 12633494663, "hue-che-thanh", "food"),
+    ("node", 12620728401, "hue-che-nong-5kmh", "food"),
 ]
 ZONE_IDS = [1033694882, 1172668060, 1332926251, 1346325479, 1493416350]
 # Tên hiển thị (vi, en) khi OSM chỉ có tên Latin không dấu, thiếu name:en hoặc name:vi bất nhất. Chỉ thêm dấu/dịch tên,
@@ -67,6 +75,13 @@ NAMES = {
     "hue-la-residence": ("La Résidence Huế", "La Residence Hue"),
     "hue-silk-path": ("Khách sạn Silk Path Grand Huế", "Silk Path Grand Hue Hotel"),
     "hue-senna": ("Khách sạn Senna Huế", "Senna Hue Hotel"),
+    "hue-bun-bo-di-gai": ("Dì Gái Bún Bò Huế", "Di Gai Hue Beef Noodle Soup"),
+    "hue-bun-bo-quan-cam": ("Quán Cẩm - Bún Bò Huế", "Cam Hue Beef Noodle Soup"),
+    "hue-bun-bo-ba-nga": ("Bún bò bà Nga", "Bun Bo Mrs Nga"),
+    "hue-bun-bo-kim-dong": ("Bún bò Huế Kim Đồng", "Kim Dong Hue Beef Noodle Soup"),
+    "hue-che-cam": ("Chè Cầm", "Che Cam Sweet Soup"),
+    "hue-che-thanh": ("Chè Thanh", "Che Thanh Sweet Soup"),
+    "hue-che-nong-5kmh": ("Cà phê Chè nóng 5km/h", "5km/h Hot Sweet Soup & Coffee"),
 }
 ZONE_NAMES = {1493416350: "Bộ đội Biên phòng"}  # OSM name = "Vietnamese Border Guard"
 
