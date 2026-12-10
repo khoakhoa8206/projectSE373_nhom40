@@ -45,7 +45,11 @@ OSM_POIS = [
     ("way", 240266283, "hue-la-residence", "lodging"),
     ("way", 251616147, "hue-silk-path", "lodging"),
     ("way", 1280445132, "hue-senna", "lodging"),
-    # W12-P4-3 (Overpass 10/12/2026): bún bò Huế, chè
+]
+# W12-P4-3: Overpass 10/12/2026 (timestamp_osm_base 2026-12-10T16:02:33Z), verified_at riêng
+VERIFIED_W12 = "2026-12-10"
+OSM_POIS_W12 = [
+    # bún bò Huế, chè
     ("node", 9850587987, "hue-bun-bo-di-gai", "food"),
     ("node", 11127299205, "hue-bun-bo-quan-cam", "food"),
     ("node", 4874131222, "hue-bun-bo-ba-nga", "food"),
@@ -53,7 +57,7 @@ OSM_POIS = [
     ("node", 12624712339, "hue-che-cam", "food"),
     ("node", 12633494663, "hue-che-thanh", "food"),
     ("node", 12620728401, "hue-che-nong-5kmh", "food"),
-    # W12-P4-3: bánh bèo, bánh canh, nem lụi, cơm hến, cà phê, món Huế, chay (tag culture của Ancient Hue nhập tay, nguồn #tags)
+    # bánh bèo, bánh canh, nem lụi, cơm hến, cà phê, món Huế, chay (tag culture Ancient Hue nhập tay, nguồn #tags)
     ("node", 2628520035, "hue-banh-beo-ba-do", "food"),
     ("node", 12622681012, "hue-banh-beo-o-thao", "food"),
     ("node", 10304457911, "hue-banh-canh-nam-pho-thuy", "food"),
@@ -69,7 +73,7 @@ OSM_POIS = [
     ("node", 11260371137, "hue-bep-thi", "food"),
     ("node", 6168926335, "hue-quan-chay-tinh", "food"),
     ("node", 7114211887, "hue-my-chay", "food"),
-    # W12-P4-3: chỗ ở tầm trung, hostel/guesthouse, homestay, resort, gần ga Huế
+    # chỗ ở tầm trung, hostel/guesthouse, homestay, resort, gần ga Huế
     ("node", 4196392989, "hue-thai-binh-2", "lodging"),
     ("node", 6315935944, "hue-hong-thien-ruby", "lodging"),
     ("node", 4510879990, "hue-tre-xanh", "lodging"),
@@ -163,7 +167,8 @@ def prepare(snapshot: Path):
         row = POI(poi_id=pid, destination_id="hue", name_vi=vi, name_en=en, category="attraction",
                   lat=lat, lon=lon, source_url=f"{WIKI}#{anchor}", license="CC-BY-SA-4.0", verified_at=VERIFIED)
         rows.append(row.model_dump())
-    for kind, eid, pid, category in OSM_POIS:
+    for kind, eid, pid, category, verified in ([(*p, VERIFIED) for p in OSM_POIS]
+                                                + [(*p, VERIFIED_W12) for p in OSM_POIS_W12]):
         e = elements[kind, eid]
         tags = e["tags"]
         if kind == "node":
@@ -180,7 +185,7 @@ def prepare(snapshot: Path):
         row = POI(poi_id=pid, destination_id="hue", name_vi=name_vi,
                   name_en=name_en, category=category, lat=location["lat"], lon=location["lon"],
                   opening_hours=tags.get("opening_hours"), tags=labels,
-                  source_url=f"https://www.openstreetmap.org/{kind}/{eid}", license="ODbL-1.0", verified_at=VERIFIED)
+                  source_url=f"https://www.openstreetmap.org/{kind}/{eid}", license="ODbL-1.0", verified_at=verified)
         rows.append(row.model_dump())
         keep = {k: v for k, v in e.items() if k in ("type", "id", "lat", "lon", "center", "bounds", "geometry")}
         keep["tags"] = {k: v for k, v in tags.items() if k in (
@@ -206,7 +211,7 @@ def prepare(snapshot: Path):
     OUT.mkdir(parents=True, exist_ok=True)
     for row in rows:
         provenance.append({"record_id": row["poi_id"], "source_url": row["source_url"], "license": row["license"],
-                           "verified_at": VERIFIED, "attribution": "Wikivoyage contributors" if row["license"] ==
+                           "verified_at": row["verified_at"], "attribution": "Wikivoyage contributors" if row["license"] ==
                            "CC-BY-SA-4.0" else "OpenStreetMap contributors"})
         row["tags"] = json.dumps(row["tags"], ensure_ascii=False)
     provenance.extend({k: p[k] for k in ("source_url", "license", "verified_at")} |

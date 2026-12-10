@@ -5,12 +5,12 @@
 ## Nội dung và nguồn
 | File | Nội dung | Quyền sử dụng / nguồn |
 |---|---|---|
-| `destinations/hue/poi.csv` | 30 POI: 15 attraction, 10 food, 5 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 26 OSM; license theo từng dòng |
+| `destinations/hue/poi.csv` | 67 POI: 15 attraction, 32 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 63 OSM; license theo từng dòng |
 | `destinations/hue/restricted_zones.geojson` | 5 polygon gốc OSM `landuse=military` | © OpenStreetMap contributors, ODbL-1.0 |
 | `destinations/hue/osm_snapshot.json` | Trích xuất yếu tố nguồn dùng để tái tạo | © OpenStreetMap contributors, ODbL-1.0 |
-| `destinations/hue/travel_matrix.csv` | 900 cặp có hướng, **drive**; gồm 30 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
+| `destinations/hue/travel_matrix.csv` | 4489 cặp có hướng, **drive**; gồm 67 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
 | `destinations/hue/routing_provenance.json` | Endpoint, thời điểm, profile, snap points, số cặp thiếu | Cùng nguồn ma trận |
-| `sources_licenses.csv` | 35 nguồn POI/vùng + 3 nguồn giá + 1 nguồn tag | Không thay thế điều khoản giấy phép gốc |
+| `sources_licenses.csv` | 72 nguồn POI/vùng + 3 nguồn giá + 2 nguồn tag | Không thay thế điều khoản giấy phép gốc |
 
 ### Attribution và license
 - **© OpenStreetMap contributors**, https://www.openstreetmap.org/copyright ; dữ liệu OSM/trích xuất/vùng
@@ -38,7 +38,7 @@ way["landuse"="military"](16.2,107.3,16.7,107.9);
 way["access"="no"](16.43,107.53,16.49,107.64);
 );out center geom;
 ```
-- Chọn 26 POI và 5 polygon theo danh sách ID ổn định trong `scripts/prepare_hue_data.py`.
+- Đợt 25/10: chọn 26 POI và 5 polygon theo danh sách ID ổn định trong `scripts/prepare_hue_data.py`.
   Way POI dùng **tâm bounding box**, node dùng toạ độ nguồn, Wikivoyage dùng listing point.
   Đây **không phải cổng vào được xác minh**; OSRM snap lên mạng đường, có thể cho tuyến tiếp cận chưa phù hợp thực địa.
   Lần cache hiện tại có 3 snap point lệch >100m, lớn nhất khoảng 334m: không dùng để dẫn đường tới đúng cổng.
@@ -56,6 +56,33 @@ way["access"="no"](16.43,107.53,16.49,107.64);
   (`<poi_id>#ticket_price_vnd`). Còn lại **NULL**. Chạy lại `prepare_hue_data.py` sẽ xoá 3 giá này: nhập lại tay.
   Chỉ giữ opening_hours thật có trong nguồn; một số cú pháp chưa hỗ trợ sẽ trả unverified.
   Điện Thái Hoà là điểm con Đại Nội: không coi là vé độc lập hoặc đếm như một lần ghé riêng khi xếp lịch.
+
+### Đợt W12-P4-3 (10/12/2026): +22 quán ăn, +15 chỗ ở
+- Nguồn: Overpass `https://z.overpass-api.de/api/interpreter` (máy chủ chính và kumi.systems từ chối/quá tải hôm đó),
+  `timestamp_osm_base=2026-12-10T16:02:33Z`, verified_at `2026-12-10`. Danh sách node ở `OSM_POIS_W12` của
+  `prepare_hue_data.py` (chạy lại vẫn ra đúng ngày xác minh này). Query:
+```text
+[out:json][timeout:120];(
+nwr["amenity"~"^(restaurant|cafe|fast_food|food_court)$"]["name"](16.38,107.52,16.52,107.66);
+nwr["tourism"~"^(hotel|hostel|guest_house|motel|apartment|chalet)$"]["name"](16.36,107.50,16.52,107.66);
+nwr["shop"~"^(confectionery|deli|tea|pastry|food|seafood)$"]["name"](16.43,107.55,16.49,107.62);
+nwr["place"~"islet|island"]["name"](16.45,107.57,16.49,107.61);
+);out center tags;
+```
+- Chọn theo tên món trong `name`/`cuisine` OSM: 4 bún bò Huế, 3 chè, 2 bánh bèo/nậm/lọc, 2 bánh canh, 2 nem lụi,
+  2 cơm hến, 3 cà phê/trà, 2 món Huế (Ancient Hue, Bếp Thị), 2 chay (`diet:vegetarian=only`). Chỗ ở: 4 khách sạn
+  trung tâm, 4 hostel/guesthouse quanh Phạm Ngũ Lão, 3 homestay phía tây/đường Lê Ngô Cát, 2 resort, 2 gần ga Huế
+  (OSM node 7619993810). Không điểm nào nằm trong 5 vùng hạn chế.
+- **Không có trên OSM nên bỏ** (quy tắc: không thấy nguồn thì không thêm): Bún bò Mụ Rớt, Bún bò O Cương Chú Điệp,
+  Chè Hẻm, Cơm âm phủ, cửa hàng mè xửng/tôm chua/trà cung đình. Cồn Hến (OSM way 52656963) chỉ có Cơm hến Hoa Đông
+  (đã có) và một quán chay, nên 2 quán cơm hến mới ở bên Vỹ Dạ, không gắn `riverside`.
+- Tên: giữ tên OSM; chỉ thêm dấu khi chắc chắn (vd `Com Hen 05 Han Mac Tu` có `addr:street=Hàn Mặc Tử`), còn lại giữ
+  không dấu (Tran Ly, Thai Binh 2, Nem lụi Ba Ty) thay vì đoán thanh điệu. `name_en` là dịch mô tả, không phải dữ kiện.
+- Giá món, giá phòng: **để trống** (chưa có nguồn đáng tin; chưa tạo `lodging_prices.csv`, chưa đổi schema).
+  Giờ mở cửa chỉ chép từ `opening_hours` OSM (10/37 điểm); `Mo-Su 16:00+` (Chè Thanh) là cú pháp chưa hỗ trợ nên
+  app trả "chưa xác minh".
+- Tag `culture` của `hue-ancient-hue-royal-cuisine`: nguồn theo trường `#tags` (trang chính thức, mục Phú Mộng
+  Private & Royal Dining). Như tag riverside, `prepare_hue_data.py` không giữ phần nhập tay này.
 
 ## Vùng hạn chế
 5 way nguồn: `1033694882`, `1172668060`, `1332926251`, `1346325479`, `1493416350`.
