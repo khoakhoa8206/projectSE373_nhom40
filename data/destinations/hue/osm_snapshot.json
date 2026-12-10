@@ -1789,6 +1789,163 @@
         "name:en": "My Chay vegan sandwich",
         "name:vi": "Banh Mi Chay Vegetarian Bread"
       }
+    },
+    {
+      "type": "node",
+      "id": 4196392989,
+      "lat": 16.4655319,
+      "lon": 107.5908676,
+      "tags": {
+        "name": "Thai Binh 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6315935944,
+      "lat": 16.469426,
+      "lon": 107.596362,
+      "tags": {
+        "name": "Hong Thien Ruby Hotel",
+        "name:en": "Hong Thien Ruby Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4510879990,
+      "lat": 16.4638576,
+      "lon": 107.5943077,
+      "tags": {
+        "name": "Tre Xanh **",
+        "name:en": "Bamboo Green Hotel **",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 668713430,
+      "lat": 16.4704922,
+      "lon": 107.5945042,
+      "tags": {
+        "name": "Tran Ly",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 668605353,
+      "lat": 16.469621,
+      "lon": 107.5941586,
+      "tags": {
+        "name": "Hue Backpackers",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4345407089,
+      "lat": 16.4715829,
+      "lon": 107.595608,
+      "tags": {
+        "name": "Amy Hostel Hue",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5327180521,
+      "lat": 16.4687891,
+      "lon": 107.5967069,
+      "tags": {
+        "name": "Ibiza Guest House",
+        "name:en": "ibiza guest house",
+        "opening_hours": "24/7",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6260139487,
+      "lat": 16.4696845,
+      "lon": 107.5961721,
+      "tags": {
+        "name": "MaiLy Hostel",
+        "opening_hours": "24/7",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14369985833,
+      "lat": 16.4669049,
+      "lon": 107.5599395,
+      "tags": {
+        "name": "Ansora Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11409097934,
+      "lat": 16.4523125,
+      "lon": 107.5648117,
+      "tags": {
+        "name": "Sahi Homestay Retreat",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12386160201,
+      "lat": 16.4388401,
+      "lon": 107.5782853,
+      "tags": {
+        "name": "Hajime Homestay Hue",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 697249882,
+      "lat": 16.4250786,
+      "lon": 107.5794609,
+      "tags": {
+        "name": "Pilgrimage Village",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4401172306,
+      "lat": 16.471645,
+      "lon": 107.5942339,
+      "tags": {
+        "name": "Huong Giang Hotel Resort & Spa",
+        "name:vi": "Huong Giang Hotel Resort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13296620876,
+      "lat": 16.4568879,
+      "lon": 107.5777129,
+      "tags": {
+        "name": "Nhà Nghỉ Hoàng",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348001309,
+      "lat": 16.4607128,
+      "lon": 107.5877886,
+      "tags": {
+        "name": "Hoa Cuc Xanh Mini Hotel",
+        "tourism": "hotel"
+      }
     }
   ]
 }
