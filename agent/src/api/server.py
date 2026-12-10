@@ -5,16 +5,19 @@ import hashlib
 import hmac
 import json
 import os
+import re
 import secrets
 import sqlite3
 import threading
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager, closing
 from pathlib import Path
 from typing import Any, Literal
 
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.sessions import SessionMiddleware
 
@@ -54,8 +57,56 @@ async def lifespan(_app):
 
 
 app = FastAPI(title="Tour Guide Agent API", version="0.1.0", lifespan=lifespan)
+
+# ponytail: đếm trong RAM của 1 process; chạy nhiều worker / nhiều máy thì chuyển sang Redis
+HITS: dict[str, deque] = defaultdict(deque)
+HITS_LOCK = threading.Lock()
+# Route có gọi LLM: giới hạn theo người dùng để bot không đốt tiền key (denial of wallet, OWASP LLM10)
+LLM_ROUTES = re.compile(r"^/api/(trips/[^/]+/(plan|resume|revise|messages|journal)|narrate|ui/(start-form|start-text|verify))$")
+LLM_PER_HOUR = 30
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "same-origin",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",  # API chỉ trả JSON/SSE
+    "Cache-Control": "no-store",
+}
+
+
+def rate_limit(key: str, limit: int, window_s: int):
+    """Cửa sổ trượt: quá `limit` lần trong `window_s` giây → 429 kèm Retry-After."""
+    now = time.monotonic()
+    with HITS_LOCK:
+        hits = HITS[key]
+        while hits and hits[0] <= now - window_s:
+            hits.popleft()
+        if len(hits) >= limit:
+            wait = int(hits[0] + window_s - now) + 1
+            raise HTTPException(429, f"Thao tác quá nhiều lần, thử lại sau {wait} giây",
+                                headers={"Retry-After": str(wait)})
+        hits.append(now)
+
+
+@app.middleware("http")  # khai báo trước SessionMiddleware → chạy bên trong nó, đọc được request.session
+async def guard(request: Request, call_next):
+    if request.method == "POST" and LLM_ROUTES.match(request.url.path):
+        who = request.session.get("user_id") or (request.client.host if request.client else "?")
+        try:
+            rate_limit(f"llm:{who}", LLM_PER_HOUR, 3600)
+        except HTTPException as error:
+            response = JSONResponse({"detail": error.detail}, 429, headers=error.headers)
+        else:
+            response = await call_next(request)
+    else:
+        response = await call_next(request)
+    response.headers.update(SECURITY_HEADERS)
+    return response
+
+
 # ponytail: thiếu SESSION_SECRET thì sinh ngẫu nhiên → restart server là phải chọn lại người dùng
-app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SESSION_SECRET") or secrets.token_hex(32))
+# SameSite=lax chặn trình duyệt gửi cookie trong POST từ trang khác (CSRF); đưa lên HTTPS thì đặt SESSION_HTTPS_ONLY=1
+app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SESSION_SECRET") or secrets.token_hex(32),
+                   same_site="lax", https_only=os.environ.get("SESSION_HTTPS_ONLY") == "1", max_age=7 * 24 * 3600)
 
 
 def session_user(request: Request) -> str | None:
@@ -166,6 +217,7 @@ def _sign_in(request: Request, user_id: str):
 @app.post("/api/auth/register", status_code=201)
 def register(body: RegisterIn, request: Request):
     """Tạo tài khoản (mật khẩu băm scrypt, có salt riêng) rồi đăng nhập luôn."""
+    rate_limit(f"register:{request.client.host if request.client else '?'}", 20, 3600)  # chặn bot tạo tài khoản hàng loạt
     name = body.display_name.strip()
     if not name:
         raise HTTPException(422, "Cần tên hiển thị")
@@ -176,10 +228,12 @@ def register(body: RegisterIn, request: Request):
     return _sign_in(request, user_id)
 
 
-# ponytail: chưa giới hạn số lần thử sai; thêm bộ đếm theo IP/email trước khi đưa lên mạng công khai
 @app.post("/api/auth/login")
 def login(body: LoginIn, request: Request):
-    account = repo.account_by_email(body.email.strip().lower())
+    email = body.email.strip().lower()
+    # Dò mật khẩu: 10 lần / 15 phút cho mỗi email (sau proxy Vite mọi request cùng IP 127.0.0.1 nên không khoá theo IP)
+    rate_limit(f"login:{email}", 10, 900)
+    account = repo.account_by_email(email)
     ok = check_password(body.password, account["password_hash"] if account else DUMMY_HASH)
     if not (account and ok):
         raise HTTPException(401, "Email hoặc mật khẩu không đúng")  # không nói rõ sai email hay sai mật khẩu
@@ -325,7 +379,7 @@ def list_memory(user_id: str = Depends(current_user)):
 
 
 class MemoryIn(BaseModel):
-    value: str
+    value: str = Field(min_length=1, max_length=500)  # mục bộ nhớ được đưa vào prompt planner: chặn chuỗi khổng lồ
 
 
 @app.post("/api/memory/consent/revoke")
