@@ -76,6 +76,7 @@ ghi `skill_use`. Mỗi SKILL.md có: khi dùng / không dùng, I/O, quy trình, 
 | Human-in-the-loop | `interrupt()` + checkpointer + `thread_id = trip_id`; thao tác ghi đặt sau `interrupt()` |
 | Phân quyền theo rủi ro | Đọc tự động; ghi (chốt lịch trình, lưu bộ nhớ) phải duyệt |
 | Multi-agent | UC-06: 3 reviewer chỉ đọc chạy song song (chuyên gia địa phương, ngân sách, an toàn), trao đổi bằng `ReviewFinding` có cấu trúc |
+| "Workflow giảm số bước Model phải phỏng đoán", P(thành công) = pⁿ | UC-02: tra cứu tất định (giờ mở cửa, vùng hạn chế của mọi ứng viên × ngày) do code lấy trước (`prefetch_facts` trong [plan.py](../agent/src/nodes/plan.py)); LLM chỉ còn gọi `get_travel_time` vì chặng phụ thuộc thứ tự điểm nó chọn. Đo 10/12 (DeepSeek, Huế 2 ngày): từ 28 xuống 6–9 tool call/lượt, token vào ~33k → 31–64k với ít vòng sửa hơn khi bật suy nghĩ |
 
 ## Buổi 09 · Trace, Verifier, Eval Set, Regression
 

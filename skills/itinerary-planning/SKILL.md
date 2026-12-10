@@ -26,11 +26,13 @@ description: Xếp lịch trình nhiều ngày ở Huế từ TripProfile, chỉ
    Interests là xếp hạng ưu tiên, không phải lý do bịa tags. Dùng `get_poi` xem thông tin/nguồn đầy đủ.
 3. Lấy `get_weather_forecast` mỗi ngày. Timeout, no_forecast hoặc anomalous: ghi “không có dự báo”,
    không kết luận trời đẹp. Snapshot lỗi không phải dữ kiện để lập lịch an toàn.
-4. Với mỗi điểm, lấy `get_opening_hours(poi_id, date)`. `open_intervals=[]` là đóng; `null` là chưa biết;
-   phút tính từ 00:00. Giờ đóng/mở và nghỉ trưa đều phải chứa TRỌN slot. Không tự hiểu cú pháp chưa hỗ trợ.
-   Với mỗi POI/ngày dự kiến, gọi `check_restricted_area(poi_id, date)`; gom các tra cứu độc lập cùng lượt.
+4. Giờ mở cửa của mọi ứng viên đã có trong `verified_context.open_intervals_by_date[poi_id][date]`
+   (harness lấy trước bằng `get_opening_hours`; POI = null nghĩa là chưa xác minh mọi ngày). `[]` là đóng; `null` là
+   chưa biết; phút tính từ 00:00. Giờ đóng/mở và nghỉ trưa đều phải chứa TRỌN slot. Không tự hiểu cú pháp chưa hỗ trợ.
+   Vùng hạn chế cũng đã kiểm sẵn cho mọi ứng viên × ngày: `restricted_hits` chỉ liệt kê điểm `inside=true` hoặc
+   chưa kiểm được (`prefetch_errors`). Không gọi lại hai tool này cho ứng viên; chỉ gọi khi cần điểm ngoài danh sách.
    Nếu `inside=true`, loại điểm khỏi lịch và chọn điểm khác.
-   Nếu `status=not_found` hoặc tool báo lỗi, không coi điểm đó là đã qua kiểm tra.
+   Nếu `status=not_found` hoặc kiểm lỗi, không coi điểm đó là đã qua kiểm tra.
    `inside=false` chỉ nghĩa là không thuộc vùng đang hiệu lực trong DB đã nạp,
    không chứng nhận an toàn hoặc pháp lý; tool không kiểm toàn tuyến đường.
 5. Với mỗi cặp điểm liên tiếp cùng ngày, lấy `get_travel_time` đúng hướng và mode.
