@@ -34,16 +34,18 @@ def bundle(tmp_path, monkeypatch):
 
 def test_real_bundle_counts_and_repeat_load(bundle):
     pois, zones, matrix = bundle
-    assert {c: sum(p.category == c for p in pois) for c in ("attraction", "food", "lodging")} == {
-        "attraction": 15, "food": 10, "lodging": 5}
-    assert len(zones) == 5 and len(matrix) == 900
+    n = len(pois)  # đếm theo dữ liệu: nhóm đang bổ sung POI (mục tiêu ~100), test không ghi cứng số lượng
+    counts = {c: sum(p.category == c for p in pois) for c in ("attraction", "food", "lodging")}
+    assert counts["attraction"] >= 15 and counts["food"] >= 10 and counts["lodging"] >= 5 and sum(counts.values()) == n
+    assert len(zones) == 5 and len(matrix) == n * n  # ma trận đủ mọi cặp, kể cả A→A
     assert {r["mode"] for r in matrix} == {"drive"}
-    assert len({(r["from_poi_id"], r["to_poi_id"]) for r in matrix}) == 900
+    assert len({(r["from_poi_id"], r["to_poi_id"]) for r in matrix}) == n * n
     repo.save_hue_destination(pois, zones, matrix)
-    assert repo.query("SELECT COUNT(*) AS n FROM pois")[0]["n"] == 30
+    assert repo.query("SELECT COUNT(*) AS n FROM pois")[0]["n"] == n
     assert repo.query("SELECT COUNT(*) AS n FROM restricted_zones")[0]["n"] == 5
-    assert repo.query("SELECT COUNT(*) AS n FROM travel_matrix")[0]["n"] == 900
-    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == 16  # 14 giá điểm tham quan có nguồn (28/11 + 30/11); còn lại quán/khách sạn
+    assert repo.query("SELECT COUNT(*) AS n FROM travel_matrix")[0]["n"] == n * n
+    unpriced = sum(p.ticket_price_vnd is None for p in pois)
+    assert repo.query("SELECT COUNT(*) AS n FROM pois WHERE ticket_price_vnd IS NULL")[0]["n"] == unpriced
 
 
 def test_cli_complete(bundle, monkeypatch):

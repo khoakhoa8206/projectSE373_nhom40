@@ -1550,6 +1550,385 @@
         "landuse": "military",
         "name": "Vietnamese Border Guard"
       }
+    },
+    {
+      "type": "node",
+      "id": 14379527273,
+      "lat": 16.4688873,
+      "lon": 107.5888672,
+      "tags": {
+        "name": "Cầu Trường Tiền",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "way",
+      "id": 161714451,
+      "bounds": {
+        "minlat": 16.4716298,
+        "minlon": 107.5879251,
+        "maxlat": 16.4734369,
+        "maxlon": 107.5893877
+      },
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Chợ Đông Ba",
+        "name:en": "Dong Ba Market",
+        "name:vi": "Chợ Đông Ba",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "way",
+      "id": 631871502,
+      "bounds": {
+        "minlat": 16.4511232,
+        "minlon": 107.5813349,
+        "maxlat": 16.4521653,
+        "maxlon": 107.5822008
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Ch\\ùa Từ Đàm",
+        "name:en": "Từ Đàm Pagoda"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 18005955,
+      "bounds": {
+        "minlat": 16.3856439,
+        "minlon": 107.5647428,
+        "maxlat": 16.3899379,
+        "maxlon": 107.5709108
+      },
+      "tags": {
+        "historic": "tomb",
+        "name": "Lăng Minh Mạng",
+        "name:en": "Tomb of Minh Mang",
+        "name:vi": "Lăng Minh Mạng"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1172894104,
+      "bounds": {
+        "minlat": 16.4562955,
+        "minlon": 107.5971027,
+        "maxlat": 16.4586381,
+        "maxlon": 107.5987808
+      },
+      "tags": {
+        "charge": "50000",
+        "historic": "manor",
+        "name": "Cung An Định",
+        "name:en": "An Dinh Palace"
+      }
+    },
+    {
+      "type": "way",
+      "id": 264285103,
+      "bounds": {
+        "minlat": 16.4135659,
+        "minlon": 107.5701776,
+        "maxlat": 16.4189834,
+        "maxlon": 107.5754803
+      },
+      "tags": {
+        "historic": "tomb",
+        "name": "Lăng Thiệu Trị",
+        "name:en": "Tomb of Thieu Tri",
+        "name:vi": "Lăng Thiệu Trị"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 17953191,
+      "bounds": {
+        "minlat": 16.4294708,
+        "minlon": 107.5681553,
+        "maxlat": 16.4306586,
+        "maxlon": 107.5701814
+      },
+      "tags": {
+        "fee": "yes",
+        "historic": "tomb",
+        "name": "Lăng Đồng Khánh",
+        "name:en": "Tomb of Dong Khanh",
+        "name:vi": "Lăng Đồng Khánh"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12411957519,
+      "lat": 16.4510937,
+      "lon": 107.5931525,
+      "tags": {
+        "historic": "tomb",
+        "name": "Lăng Dục Đức",
+        "name:en": "Tomb of Duc Duc"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 19381147,
+      "bounds": {
+        "minlat": 16.4483566,
+        "minlon": 107.5543608,
+        "maxlat": 16.4487356,
+        "maxlon": 107.5547578
+      },
+      "tags": {
+        "historic": "building",
+        "name": "Hổ Quyền",
+        "name:en": "Tiger Arena",
+        "wikidata": "Q10772242",
+        "wikipedia": "vi:Hổ Quyền"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1075014568,
+      "bounds": {
+        "minlat": 16.4218495,
+        "minlon": 107.5628068,
+        "maxlat": 16.4220798,
+        "maxlon": 107.5630348
+      },
+      "tags": {
+        "name": "Điện Hòn Chén"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13426351181,
+      "lat": 16.4535274,
+      "lon": 107.5387369,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Văn Thánh Miếu"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 1843591,
+      "bounds": {
+        "minlat": 16.47606,
+        "minlon": 107.57422,
+        "maxlat": 16.4790516,
+        "maxlon": 107.5776854
+      },
+      "tags": {
+        "name": "Hồ Tịnh Tâm",
+        "name:en": "Tinh Tam lake",
+        "natural": "water"
+      }
+    },
+    {
+      "type": "way",
+      "id": 519775822,
+      "bounds": {
+        "minlat": 16.4388117,
+        "minlon": 107.5718858,
+        "maxlat": 16.4390088,
+        "maxlon": 107.5720929
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Chùa Từ Hiếu",
+        "name:en": "Từ Hiếu Pagoda",
+        "religion": "buddhist",
+        "wikidata": "Q10748576",
+        "wikipedia": "vi:Chùa Từ Hiếu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5614454822,
+      "lat": 16.4508253,
+      "lon": 107.4938092,
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Huyen Khong Son Thuong Pagoda",
+        "name:vi": "Chùa Huyền Không Sơn Thượng",
+        "religion": "buddhist"
+      }
+    },
+    {
+      "type": "way",
+      "id": 118792054,
+      "bounds": {
+        "minlat": 16.452306,
+        "minlon": 107.5875013,
+        "maxlat": 16.4529773,
+        "maxlon": 107.5879853
+      },
+      "tags": {
+        "name": "Nhà Thờ Phủ Cam",
+        "name:en": "Immaculate Heart of Mary Cathedral",
+        "tourism": "attraction",
+        "wikidata": "Q28197251",
+        "wikipedia": "vi:Nhà thờ chính tòa Phủ Cam"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1075018793,
+      "bounds": {
+        "minlat": 16.4254391,
+        "minlon": 107.5613099,
+        "maxlat": 16.431214,
+        "maxlon": 107.5668197
+      },
+      "tags": {
+        "name": "Vong Canh Hill",
+        "name:en": "Hill of Scenic Views"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5285085021,
+      "lat": 16.589672,
+      "lon": 107.5600626,
+      "tags": {
+        "name": "Phá Tam Giang",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9960123517,
+      "lat": 16.6382356,
+      "lon": 107.3099399,
+      "tags": {
+        "name": "Làng cổ Phước Tích",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "way",
+      "id": 218427614,
+      "bounds": {
+        "minlat": 16.4660205,
+        "minlon": 107.579844,
+        "maxlat": 16.4666944,
+        "maxlon": 107.5806485
+      },
+      "tags": {
+        "name": "Kỳ Đài",
+        "name:en": "Flag Tower",
+        "name:vi": "Kỳ Đài"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1174199427,
+      "bounds": {
+        "minlat": 16.4374624,
+        "minlon": 107.5823534,
+        "maxlat": 16.4378038,
+        "maxlon": 107.5827094
+      },
+      "tags": {
+        "name": "Đàn Nam Giao",
+        "name:en": "Esplanade of Sacrifice to the Heaven and Earth",
+        "wikidata": "Q10840433",
+        "wikipedia": "vi:Đàn Nam Giao (triều Nguyễn)"
+      }
+    },
+    {
+      "type": "way",
+      "id": 486744936,
+      "bounds": {
+        "minlat": 16.3598951,
+        "minlon": 107.5933653,
+        "maxlat": 16.3664182,
+        "maxlon": 107.5996101
+      },
+      "tags": {
+        "historic": "tomb",
+        "name": "Lăng Gia Long",
+        "name:en": "Tomb of Gia Long",
+        "name:vi": "Lăng Gia Long"
+      }
+    },
+    {
+      "type": "way",
+      "id": 695810694,
+      "bounds": {
+        "minlat": 16.4774021,
+        "minlon": 107.5836508,
+        "maxlat": 16.4775933,
+        "maxlon": 107.5838416
+      },
+      "tags": {
+        "historic": "city_gate",
+        "name": "Cửa Đông Ba"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2628520040,
+      "lat": 16.4696081,
+      "lon": 107.5918343,
+      "tags": {
+        "leisure": "marina",
+        "name": "Bến thuyền Tòa Khâm"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1172894102,
+      "bounds": {
+        "minlat": 16.4577371,
+        "minlon": 107.5949793,
+        "maxlat": 16.4581956,
+        "maxlon": 107.5957408
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "name": "Nhà Thờ Dòng Chúa Cứu Thế Huế",
+        "name:en": "Redemptorist Church of Hue",
+        "religion": "christian",
+        "wikidata": "Q10800885",
+        "wikipedia": "vi:Nhà thờ Dòng Chúa Cứu Thế, Huế"
+      }
+    },
+    {
+      "type": "way",
+      "id": 39418535,
+      "bounds": {
+        "minlat": 16.4663088,
+        "minlon": 107.5882772,
+        "maxlat": 16.4676535,
+        "maxlon": 107.58975
+      },
+      "tags": {
+        "name": "Nguyễn Đình Chiểu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4171968896,
+      "lat": 16.2157265,
+      "lon": 107.8533926,
+      "tags": {
+        "name": "Bach Ma National Park",
+        "tourism": "attraction"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 21902122,
+      "bounds": {
+        "minlat": 16.4342638,
+        "minlon": 107.6516499,
+        "maxlat": 16.5607907,
+        "maxlon": 107.8217152
+      },
+      "tags": {
+        "natural": "beach"
+      }
     }
   ]
 }
