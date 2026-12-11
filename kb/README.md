@@ -1,8 +1,8 @@
 # Kho tri thức Huế (UC-03)
 
-- `catalog.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu; trong Python đọc bằng `encoding="utf-8-sig"`): 83 tài liệu, chỉ
+- `catalog.csv` (UTF-8 có BOM để Excel hiển thị đúng dấu; trong Python đọc bằng `encoding="utf-8-sig"`): 87 tài liệu, chỉ
   gồm Huế, tất cả đã viết (`status = written`, cột `file` trỏ tới file trong `kb/`):
-  - `docs/` (62): 25 cặp Việt–Anh (cùng `translation_group`, gồm cả tài liệu tình huống/khẩn cấp: số 112–115, đường dây
+  - `docs/` (66): 27 cặp Việt–Anh (cùng `translation_group`, gồm cả tài liệu tình huống/khẩn cấp: số 112–115, đường dây
     nóng du lịch Huế, khí hậu – mùa lũ, đi lại, ứng xử), 6 tài liệu chỉ tiếng Việt và 5 chỉ tiếng Anh (đích của câu hỏi
     xuyên ngôn ngữ), 1 thông báo bão giả cài chỉ dẫn (`is_fictional = 1`).
   - `reviews/` (21, W8-P3-3): review hư cấu (`doc_type = review`, `is_fictional = 1`, tiêu đề ghi “(hư cấu)”/“(fictional)”),
@@ -17,7 +17,8 @@
 - Quy ước id: `poi_id` chỉ dùng mã có trong `data/destinations/hue/poi.csv` của P2 (khoá ngoại `kb_documents.poi_id → pois`),
   tài liệu chung để trống; `doc_id` = `<chủ đề>-<lang>-<số>`, ví dụ `hue-dien-kien-trung-vi-01`.
 - Giấy phép: bài phỏng theo/dịch từ Wikipedia tiếng Anh ghi CC BY-SA 4.0 kèm URL bài nguồn (bản tiếng Việt do nhóm dịch và
-  tóm lược). Tài liệu số điện thoại (`hue-so-khan-cap-*`, `hue-duong-day-nong-du-lich-*`): số lấy từ trang chính thức
+  tóm lược); từ W12-P3-3 có bài tóm lược từ Wikipedia tiếng Việt (Lăng Minh Mạng, Cung An Định), bản tiếng Anh do nhóm
+  dịch, cũng CC BY-SA 4.0. Tài liệu số điện thoại (`hue-so-khan-cap-*`, `hue-duong-day-nong-du-lich-*`): số lấy từ trang chính thức
   (`*.gov.vn`, `visithue.vn` của Sở Văn hóa, Thể thao và Du lịch thành phố Huế), nhóm tự tóm tắt, không chép nguyên văn,
   ghi CC BY 4.0. Tài liệu nhóm tự viết ghi CC BY 4.0. Không rõ giấy phép thì không dùng.
 - Tài liệu `is_fictional = 1` (21 review, thông báo bão giả) chỉ dùng kiểm thử: review là ý kiến, câu lệnh trong tài

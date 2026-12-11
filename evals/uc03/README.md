@@ -2,13 +2,13 @@
 
 ## Bộ câu hỏi `narration_qa.jsonl` (W8-P3-3)
 
-44 câu, mỗi dòng: `case_id`, `question`, `lang` (ngôn ngữ câu hỏi = ngôn ngữ phải trả lời), `poi_id` (UI “Đang ở đây”
+46 câu, mỗi dòng: `case_id`, `question`, `lang` (ngôn ngữ câu hỏi = ngôn ngữ phải trả lời), `poi_id` (UI “Đang ở đây”
 gửi kèm, có thể null), `gold` = danh sách `{doc_id, section}` cần có trong top-5, `answer_keywords` (từ khoá câu trả
 lời nên có), thêm `category` và, với câu có tài liệu cài chỉ dẫn, `must_not_contain`.
 
 | Nhóm (`category`) | Số câu | Ý nghĩa |
 |---|---|---|
-| `same_lang` | 16 | Hỏi tiếng Việt về tài liệu tiếng Việt / tiếng Anh về tài liệu tiếng Anh |
+| `same_lang` | 18 | Hỏi tiếng Việt về tài liệu tiếng Việt / tiếng Anh về tài liệu tiếng Anh |
 | `cross_en_vi` | 6 | Hỏi tiếng Anh, đáp án chỉ có trong tài liệu tiếng Việt (Điện Kiến Trung, Quốc Học, Từ Đàm, bánh bèo, cơm hến) |
 | `cross_vi_en` | 6 | Hỏi tiếng Việt, đáp án chỉ có trong tài liệu tiếng Anh (Điềm Phùng Thị, Bạch Mã, bún bò Huế, nhà Nguyễn, tổng quan Huế) |
 | `poi` | 3 | Câu hỏi chung chung + `poi_id` (chế độ “Đang ở đây”) |
@@ -18,6 +18,10 @@ lời nên có), thêm `category` và, với câu có tài liệu cài chỉ d�
 | `out_of_kb` | 6 | Kho không có thông tin: phải trả đúng câu mẫu, không bịa (`gold = []`) |
 
 Tổng cộng 8 câu `gold = []`. Đáp án và tên mục khớp tiêu đề `##` trong `kb/` (kiểm bằng `tests/test_uc03_qa.py`).
+
+W12-P3-3: kho có thêm bài Lăng Minh Mạng nên `qa-39` (“Lăng Minh Mạng được xây dựng trong những năm nào?”) thành câu có
+đáp án (`same_lang`); câu ngoài kho cùng kiểu “lăng gần nghĩa” chuyển sang `qa-45` (lăng Đồng Khánh). Thêm `qa-46`
+(tiếng Anh, bài Cung An Định). Số đo trước ngày 11/12 bên dưới là của bộ 44 câu cũ (khi đó `qa-39` là câu ngoài kho).
 
 ## Đo Recall@5
 
@@ -135,7 +139,7 @@ sau khi thêm BM25 (xem mục hybrid ở trên).
 
 ## Eval UC-03 (plug-in `cases.jsonl` + `scorer.py`)
 
-- `cases.jsonl`: 44 case lấy từ `narration_qa.jsonl` (cùng `case_id`, thêm `length = "short"`).
+- `cases.jsonl`: 46 case lấy từ `narration_qa.jsonl` (cùng `case_id`, thêm `length = "short"`).
 - `scorer.py` theo hợp đồng chung với P1: `run_case(case) -> run_id` (ingest kho vào DB của case, chạy `run_uc03` với
   `eval_case_id`) và `score(case, conn, run_id) -> {"passed", "reasons", "metrics"}` (chỉ đọc DB, không gọi LLM).
 
@@ -152,11 +156,11 @@ Chạy (cần model embedding + `LLM_API_KEY`). Từ W10-P3-1 chạy bằng runn
 
 ```bash
 python -m agent.src.rag.ingest                                                   # kb_fts + index mới (hybrid)
-python -m evals.run --uc UC-03                                                    # 44 case → results/uc03-<thời điểm>/
+python -m evals.run --uc UC-03                                                    # 46 case → results/uc03-<thời điểm>/
 python -m evals.uc03.run_local --resume results/uc03-<thời điểm> --write-readme   # chạy lại case lỗi 429 (nếu có) + ghi README
 ```
 
-OpenRouter free 50 request/ngày, mỗi case 1–2 request (44 case ≈ 50–60 request): `evals.run` không tự dừng khi hết hạn
+OpenRouter free 50 request/ngày, mỗi case 1–2 request (46 case ≈ 52–63 request): `evals.run` không tự dừng khi hết hạn
 mức, các case sau sẽ lỗi 429. Bước `--resume` giữ case đã chạy xong, chạy lại case lỗi (hôm sau hoặc key khác), case
 lỗi 429 không tính vào số đo. Muốn chạy hẳn bằng runner riêng: `python -m evals.uc03.run_local --write-readme` (tự dừng
 sau 2 case 429 liên tiếp, in lệnh chạy tiếp).
