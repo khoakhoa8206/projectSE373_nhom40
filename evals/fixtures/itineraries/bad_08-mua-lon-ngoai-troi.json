@@ -57,7 +57,7 @@
     "end_time": "15:00",
     "poi_id": "hue-bao-tang-co-vat",
     "activity": "Bảo tàng Cổ vật",
-    "travel_minutes_from_prev": 11,
+    "travel_minutes_from_prev": 10,
     "cost_vnd": 100000,
     "cost_source": "tool",
     "hours_status": "verified",
