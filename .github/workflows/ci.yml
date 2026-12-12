@@ -29,10 +29,11 @@ jobs:
           docker run -d --name app -m 1g -p 8000:8000 -v codo-data:/data codo
           up
           curl -sf localhost:8000/ | grep -q 'id="root"'
-          test "$(curl -sf localhost:8000/api/ui/catalog | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["pois"]))')" = 92
+          test "$(curl -sf localhost:8000/api/ui/catalog | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" = 92
           user='{"display_name":"CI","email":"ci@example.com","password":"ci-12345678","preferred_lang":"vi"}'
           curl -sf -H 'content-type: application/json' -d "$user" localhost:8000/api/auth/register
-          docker stats --no-stream app
+          docker exec app python -c "from agent.src.rag.retriever import get_embedder; print(len(list(get_embedder().embed(['Ngọ Môn']))[0]))"
+          echo "RAM đỉnh: $(($(docker exec app cat /sys/fs/cgroup/memory.peak) / 1048576)) MB"
           time docker stop app
           docker start app && up
           curl -sf -H 'content-type: application/json' -d "$user" localhost:8000/api/auth/register && exit 1

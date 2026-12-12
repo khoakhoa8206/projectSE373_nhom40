@@ -15,6 +15,13 @@ kiểm tài khoản còn nguyên sau khi khởi động lại.
 | `SESSION_HTTPS_ONLY` | Mặc định 1 | Cookie chỉ đi qua HTTPS. Thử bằng `http://` trên máy khác thì đặt 0 |
 | `FORWARDED_ALLOW_IPS` | Không | IP của reverse proxy (biến của uvicorn), để giới hạn đăng ký tính theo IP thật của khách |
 
+## Railway
+
+1. New Project → Deploy from GitHub repo → chọn repo này. Railway tự nhận `Dockerfile`.
+2. Variables: ba biến `LLM_*` ở trên, thêm `RAILWAY_RUN_UID=0` vì ổ đĩa của Railway thuộc root còn image chạy bằng user thường.
+3. Chuột phải vào service → Attach volume → mount path `/data`.
+4. Settings → Networking → Generate Domain.
+
 ## Trước khi đưa link công khai
 
 1. Đặt hạn mức tiền ở trang quản lý khoá LLM.
