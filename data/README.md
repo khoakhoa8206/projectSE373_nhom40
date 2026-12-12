@@ -53,7 +53,7 @@ way["access"="no"](16.43,107.53,16.49,107.64);
   `prepare_hue_data.py` không giữ phần bổ sung thủ công này.
 - Giá: 39/42 điểm tham quan có giá hoặc miễn phí, mỗi giá trị có dòng nguồn riêng trong `sources_licenses.csv`
   (`<poi_id>#ticket_price_vnd`). Ba điểm còn lại, mọi quán ăn và chỗ ở để **NULL** vì chưa có nguồn trích dẫn được.
-  Đợt 27 điểm W12-P2-3: xem `docs/P2_W12_HANDOFF.md`. Chạy lại `prepare_hue_data.py` sẽ xoá các giá trị bổ sung tay: chạy tiếp `python -m scripts.apply_verified_data_2811`
+  Đợt 27 điểm W12-P2-3: xem `docs/internal/P2_W12_HANDOFF.md`. Chạy lại `prepare_hue_data.py` sẽ xoá các giá trị bổ sung tay: chạy tiếp `python -m scripts.apply_verified_data_2811`
   để nhập lại (đợt 28/11, 30/11 và 12/12/2026; bảng nguồn ở `report/ch_data.md`).
   Chỉ giữ opening_hours thật có trong nguồn; một số cú pháp chưa hỗ trợ sẽ trả unverified.
   Điện Thái Hoà là điểm con Đại Nội: không coi là vé độc lập hoặc đếm như một lần ghé riêng khi xếp lịch.

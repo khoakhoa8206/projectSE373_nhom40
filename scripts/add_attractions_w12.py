@@ -3,7 +3,7 @@
     python -m scripts.add_attractions_w12 --candidates <osm_candidates_w12.json> [<file khác> ...]
 
 - Toạ độ, tên gốc lấy từ OpenStreetMap (ODbL-1.0); element được chọn tay sau khi đối chiếu tên, loại và vị trí
-  (file ứng viên do scripts lấy qua Overpass, xem docs/P2_W12_HANDOFF.md). Element đã chọn được chép vào
+  (file ứng viên do scripts lấy qua Overpass, xem docs/internal/P2_W12_HANDOFF.md). Element đã chọn được chép vào
   osm_snapshot.json để lần sau không cần mạng.
 - KHÔNG đoán giờ mở cửa, is_outdoor, walking_level, thời lượng: để trống. Giá vé chỉ ghi khi có văn bản giá
   (Nghị quyết HĐND); mỗi giá có dòng nguồn `<poi_id>#ticket_price_vnd`.
@@ -87,7 +87,7 @@ NEW = [
      None),
 ]
 
-# Giờ/vé/đặc điểm do P2 tra 11/12/2026 (danh sách nguồn: docs/P2_W12_HANDOFF.md mục 4). Mỗi giá trị có dòng nguồn
+# Giờ/vé/đặc điểm do P2 tra 11/12/2026 (danh sách nguồn: docs/internal/P2_W12_HANDOFF.md mục 4). Mỗi giá trị có dòng nguồn
 # `<poi_id>#<trường>`. Giờ theo mùa của Trung tâm BTDT (hè 06:30-17:30, đông 07:00-17:00) ghi khung chung 07:00-17:00
 # như các lăng đã có (parser chưa hỗ trợ giờ theo mùa); giá trị mơ hồ ("ban ngày", "chưa xác minh") để trống.
 TTBTDT_HOURS = (

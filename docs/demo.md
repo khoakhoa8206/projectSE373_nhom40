@@ -1,6 +1,6 @@
 # Kịch bản chạy thử
 
-Cài đặt và lệnh chạy: [README.md](README.md). `python run.py --reset` tạo lại dữ liệu sạch trước buổi báo cáo.
+Cài đặt và lệnh chạy: [README.md](../README.md). `python run.py --reset` tạo lại dữ liệu sạch trước buổi báo cáo.
 
 **3 tài khoản hư cấu có sẵn dữ liệu** (tạo bằng planner giả, không tốn token): Nguyễn Thu Hà (chuyến 3 ngày đã duyệt, có nhật ký), Trần Quang
 Minh (lịch đang chờ duyệt), Emma Carter (chuyến tiếng Anh). App không có nút đăng nhập cho 3 tài khoản này (chỉ dùng trong test và

@@ -40,7 +40,7 @@
 | `is_outdoor` (8 điểm) | UNESCO WHC 678 (diện tích từng thành phần, hồ sơ ICOMOS 1992), Cổng TTĐT TP Huế (bảo tàng), Tuổi Trẻ (cầu ngói) | Trích dữ kiện | 1 = Đại Nội, 2 lăng, Thiên Mụ, cầu ngói; 0 = 3 bảo tàng | 28/11/2026 |
 | `walking_level = high` lăng Khải Định | Báo Kiến Thức (127 bậc cấp) | Trích dữ kiện | Validator chặn với trẻ < 7 tuổi / ghi chú đi lại | 28/11/2026 |
 | Tag `riverside` cầu ngói Thanh Toàn | Tuổi Trẻ 22/02/2024 (cầu bắc qua sông Như Ý) | Trích dữ kiện | Rule mùa lũ của validator | 28/11/2026 |
-| 27 điểm tham quan W12 (giờ, vé, thời lượng, ngoài trời, mức đi bộ) | NQ 55/2025/NQ-HĐND, NQ 22/2022, trang các đơn vị quản lý, trang du lịch; chi tiết ở `docs/P2_W12_HANDOFF.md` | Trích dữ kiện | 8 điểm thu phí, còn lại 0đ có nguồn; giờ ghi khung chung cả 2 mùa | 11/12/2026 |
+| 27 điểm tham quan W12 (giờ, vé, thời lượng, ngoài trời, mức đi bộ) | NQ 55/2025/NQ-HĐND, NQ 22/2022, trang các đơn vị quản lý, trang du lịch; chi tiết ở `docs/internal/P2_W12_HANDOFF.md` | Trích dữ kiện | 8 điểm thu phí, còn lại 0đ có nguồn; giờ ghi khung chung cả 2 mùa | 11/12/2026 |
 | Quốc Tử Giám đang trùng tu: `opening_hours = off` | Báo Văn hóa | Trích dữ kiện | Validator coi là đóng cửa mọi ngày nên planner không xếp | 12/12/2026 |
 | Cầu ngói Thanh Toàn miễn phí | Jungle Boss Tours | Trích dữ kiện | 0đ, độ tin cậy thấp hơn nguồn nhà nước | 12/12/2026 |
 | Giờ Lạc Thiện `10:00-21:30`, Quán Hạnh `09:00-21:00`, Chay Thanh Liễu `07:00-20:00` | Mia.vn (2 quán), VinWonders | Trích dữ kiện | Nguồn du lịch; giá món vẫn để trống | 12/12/2026 |

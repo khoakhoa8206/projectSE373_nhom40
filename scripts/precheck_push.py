@@ -71,7 +71,7 @@ def main(argv=None):
         print("   không có xung đột mới do nhánh này")
     else:
         print(
-            "   → không chặn push; báo người sở hữu nhánh đó, ai merge SAU thì giải (xem docs/P2_PHASE3_HANDOFF.md mục 6)"
+            "   → không chặn push; báo người sở hữu nhánh đó, ai merge SAU thì giải (xem docs/internal/P2_PHASE3_HANDOFF.md mục 6)"
         )
 
     if not a.no_tests:
