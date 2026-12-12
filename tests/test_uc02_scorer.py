@@ -246,7 +246,7 @@ def fill_dates(case_id, slots):
 @pytest.mark.parametrize("case_id", sorted(CASES))
 def test_reference_plan_passes_every_case(db, case_id):
     _, result = run_case(case_id)
-    assert result == {"passed": True, "reasons": []}
+    assert {k: result[k] for k in ("passed", "reasons")} == {"passed": True, "reasons": []}
 
 
 def mutate_overlap(slots):
@@ -327,7 +327,7 @@ def test_budget_case_accepts_only_budget_failure(db, monkeypatch):
 
     monkeypatch.setattr(app, "validate", always("budget"))
     res, result = run_case("C02")
-    assert res["status"] == "failed_validation" and result == {"passed": True, "reasons": []}
+    assert res["status"] == "failed_validation" and {k: result[k] for k in ("passed", "reasons")} == {"passed": True, "reasons": []}
 
     monkeypatch.setattr(app, "validate", always("overlap"))
     _, result = run_case("C02")
@@ -340,7 +340,10 @@ def test_scorer_is_read_only_and_checks_run_identity(db, tmp_path):
         before = conn.total_changes
         result = scorer.score(CASES["C09"], conn, res["run_id"])
         assert conn.total_changes == before and conn.execute("PRAGMA query_only").fetchone()[0] == 0
-        assert set(result) == {"passed", "reasons"} and result["passed"] is True
+        assert set(result) == {"passed", "reasons", "metrics"} and result["passed"] is True
+        m = result["metrics"]  # W10-P2-2: đọc từ runs/trace, không gọi lại LLM
+        assert {"rounds", "latency_ms", "prompt_tokens", "completion_tokens", "cost_usd", "llm_calls"} <= set(m)
+        assert m["rounds"] >= 1 and m["prompt_tokens"] >= 0 and m["llm_calls"] >= 1
         assert "không có run_id" in scorer.score(CASES["C09"], conn, "r-khong-co")["reasons"][0]
         assert any("thuộc case C09" in r for r in scorer.score(CASES["C01"], conn, res["run_id"])["reasons"])
     ro = sqlite3.connect(Path(os.environ["DB_PATH"]).resolve().as_uri() + "?mode=ro", uri=True)

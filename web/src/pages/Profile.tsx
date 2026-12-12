@@ -1,13 +1,25 @@
 import { useEffect, useRef, useState, type ComponentType, type FormEvent, type KeyboardEvent } from "react";
-import { api, ApiError, watchRun, type ApprovalAnswer, type ApprovalCardProps, type ApprovalRequest, type Itinerary, type User } from "../api";
+import { api, ApiError, watchRun, type ApprovalAnswer, type ApprovalCardProps, type ApprovalRequest, type Claim, type Itinerary, type User } from "../api";
 import ApprovalAdapter from "../components/ApprovalAdapter";
 import { Icon, Plane } from "../icons";
 import { t } from "../i18n";
-import { Ticker } from "../ui";
+import { Skeleton, Ticker } from "../ui";
 import ItineraryPage from "./Itinerary";
 
 type ChatMessage = { role: "user" | "assistant"; text: string };
 type Saved = { tripId: string | null; runId: string | null };
+/** Loại lỗi để hiện hướng xử lý đúng: API chết (mất kết nối/5xx), LLM quá thời gian, hay lỗi khác. */
+type Failure = { kind: "api_down" | "llm_timeout" | "other"; message: string };
+
+export function classify(cause: unknown): Failure {
+  const status = (cause as ApiError)?.status;
+  const message = (cause as Error)?.message ?? String(cause);
+  if (/timeout|timed out|quá thời gian|hết thời gian|ReadTimeout|504/i.test(message) || status === 504) {
+    return { kind: "llm_timeout", message };
+  }
+  if (status === 0 || (typeof status === "number" && status >= 500)) return { kind: "api_down", message };
+  return { kind: "other", message };
+}
 
 function restore(userId: string): Saved {
   try {
@@ -29,7 +41,9 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
+  const [failure, setFailure] = useState<Failure | null>(null);
+  const error = failure?.message ?? "";
+  const setError = (message: string) => setFailure(message ? classify(new Error(message)) : null);
   const [itinerary, setItinerary] = useState<Itinerary | null>(null);
   const [flying, setFlying] = useState(false); // icon gửi bay đi rồi quay về
   const logEnd = useRef<HTMLDivElement>(null);
@@ -43,6 +57,8 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
     const box = input.current;
     if (box) { box.style.height = "auto"; box.style.height = `${Math.min(box.scrollHeight, 200)}px`; }
   }, [text]);
+  const [claims, setClaims] = useState<Claim[]>([]);
+  const [loadingTrip, setLoadingTrip] = useState(!!saved.tripId);
 
   useEffect(() => {
     try { sessionStorage.setItem(`hue.chat.${user.user_id}`, JSON.stringify({ tripId, runId: activeRun?.id ?? null })); }
@@ -55,14 +71,20 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
     try {
       const rows = await api<{ role: ChatMessage["role"]; content: string }[]>(`/ui/trips/${encodeURIComponent(trip)}/messages`);
       setMessages(rows.map((r) => ({ role: r.role, text: r.content })));
-    } catch { /* giữ nội dung đang hiện nếu chưa tải được */ }
+    } catch (cause) {
+      if ((cause as ApiError).status === 0 || (cause as ApiError).status >= 500) setFailure(classify(cause));
+      /* lỗi khác: giữ nội dung đang hiện */
+    } finally { setLoadingTrip(false); }
   }
   useEffect(() => { void loadMessages(); }, []);
 
   async function loadItinerary() {
     if (!tripId) return;
     try { setItinerary(await api<Itinerary>(`/trips/${encodeURIComponent(tripId)}/itinerary`)); }
-    catch (cause) { if ((cause as ApiError).status !== 404) setError((cause as Error).message); }
+    catch (cause) { if ((cause as ApiError).status !== 404) setFailure(classify(cause)); return; }
+    // Nhãn kiểm chứng UC-11 (nếu đã chạy verify); thiếu thì lịch trình vẫn hiện với tag "chưa xác minh".
+    try { setClaims((await api<{ claims?: Claim[] }>(`/ui/trips/${encodeURIComponent(tripId)}`)).claims ?? []); }
+    catch { setClaims([]); }
   }
 
   useEffect(() => {
@@ -81,13 +103,14 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
         void loadMessages();
         void loadItinerary();
       },
-      onError: (message) => { setBusy(false); setError(message); },
+      onError: (message) => { setBusy(false); setFailure(classify(new Error(message))); },
     });
   }, [activeRun, tripId]);
 
   function showError(cause: unknown) {
     const failure = cause as ApiError;
     if (failure.status === 401) onExpired();
+    if (failure.status !== 404 && failure.status !== 405) { setFailure(classify(cause)); return; }
     setError(failure.status === 404 || failure.status === 405
       ? t("Backend hiện chưa có API messages/resume của P1. Bạn có thể dùng Nhập nhanh; không có kết quả hội thoại giả.", "The backend does not have the messages/resume API yet. Use quick entry instead; no fake chat results are shown.")
       : failure.message);
@@ -142,7 +165,8 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
           "Ask anything about Hue, or describe your trip and I'll plan it. Answers cite their sources.")}</p>
       </header>
       <div role="log" aria-label={t("Hội thoại chuyến đi", "Trip chat")} aria-live="polite" className="chat-log">
-        {messages.length === 0 && !busy && <div className="chat-empty">
+        {loadingTrip && <Skeleton rows={3} />}
+        {!loadingTrip && messages.length === 0 && !busy && <div className="chat-empty">
           <p>{t("Xin chào! Bạn muốn biết gì về Huế?", "Hi! What would you like to know about Hue?")}</p>
           <div className="chat-suggest">
             {suggestions.map((s) => <button key={s} type="button" disabled={!canSend} onClick={() => void send(undefined, s)}>{s}</button>)}
@@ -160,7 +184,18 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
         </div>}
         <div ref={logEnd} />
       </div>
-      {error && <p className="error" role="alert">{error}</p>}
+      {failure?.kind === "api_down" && <div className="error" role="alert">
+        <strong>{t("Không kết nối được máy chủ", "Cannot reach the server")}</strong>
+        <p>{t("Backend có thể đang tắt hoặc mất mạng. Lịch trình đã lưu không bị mất; bật lại backend rồi bấm Thử lại.", "The backend may be down or offline. Saved itineraries are kept; restart the backend and press Retry.")}</p>
+        <p className="muted small">{failure.message}</p>
+        <button onClick={() => { setFailure(null); setLoadingTrip(!!tripId); void loadMessages(); void loadItinerary(); }}>{t("Thử lại", "Retry")}</button>
+      </div>}
+      {failure?.kind === "llm_timeout" && <div className="error" role="alert">
+        <strong>{t("Mô hình AI phản hồi quá lâu", "The AI model timed out")}</strong>
+        <p>{t("Không có kết quả bịa: agent dừng khi LLM quá thời gian. Bản tốt nhất đã kiểm (nếu có) vẫn hiện bên dưới. Thử lại sau ít phút.", "No made-up results: the agent stops when the LLM times out. The best checked version (if any) stays below. Try again in a few minutes.")}</p>
+        <p className="muted small">{failure.message}</p>
+      </div>}
+      {failure?.kind === "other" && <p className="error" role="alert">{error}</p>}
       {error && activeRun && <button disabled={busy} onClick={() => { setError(""); setActiveRun({ id: activeRun.id }); }}>{t("Kết nối lại run", "Reconnect to run")}</button>}
       {pending && !asking && <ApprovalCard key={pending.approval_id} request={pending} busy={busy} onAnswer={resume} />}
       <form className="composer" onSubmit={send}>
@@ -174,6 +209,6 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       </form>
       <p className="muted tiny chat-hint">{t("Enter để gửi · Shift+Enter xuống dòng · Chỉ hỗ trợ Huế", "Enter to send · Shift+Enter for a new line · Hue only")}</p>
     </section>
-    {itinerary && <ItineraryPage itinerary={itinerary} />}
+    {itinerary && <ItineraryPage itinerary={itinerary} claims={claims} />}
   </main>;
 }

@@ -3,7 +3,7 @@ import { api, type ApiError, type PoiDetail } from "../api";
 import type { Shell } from "../App";
 import MapView from "../MapView";
 import { getLang, poiName, t } from "../i18n";
-import { category, Empty, hoursText, Photo, PhotoCredit, priceText, Skeleton } from "../ui";
+import { category, Empty, hoursOf, Photo, PhotoCredit, priceText, Skeleton } from "../ui";
 
 const NO_SLOTS: never[] = [];
 
@@ -59,7 +59,7 @@ export default function PoiPage({ id, shell }: { id: string; shell: Shell }) {
         </div>
         <aside className="facts">
           <p className="facts-price">{priceText(poi)}</p>
-          <p>{hoursText(poi.opening_hours)}</p>
+          <p>{hoursOf(poi)}</p>
           <p className="muted tiny">
             {t("Nguồn", "Source")} <a href={poi.source_url} target="_blank" rel="noreferrer">{poi.license}</a>, {t("xác minh", "verified")} {poi.verified_at}
           </p>

@@ -154,8 +154,8 @@ def test_api_three_days_with_real_tools(bundle, monkeypatch, condition):
     expected_status = "failed_validation" if condition == "heavy_rain" else "validated"
     assert result["status"] == expected_status and result["error"] is None
     itinerary = client.get(f"/api/trips/{trip_id}/itinerary").json()
-    assert len(itinerary["slots"]) == 3 and itinerary["has_unpriced_item"] == 1
-    # code điền giá từ dữ liệu (Đại Nội 200k + lăng Tự Đức 150k), Thiên Mụ chưa có giá -> has_unpriced_item
+    assert len(itinerary["slots"]) == 3 and itinerary["has_unpriced_item"] == 0
+    # code điền giá từ dữ liệu (Đại Nội 200k + lăng Tự Đức 150k), Thiên Mụ miễn phí có nguồn (0đ) -> không còn mục chưa có giá
     assert itinerary["total_cost_vnd"] == 350000
     if condition == "heavy_rain":
         # Fake luôn nộp lại Thiên Mụ ven sông; chính vụ + mưa lớn phải giữ lỗi, không báo thành công.

@@ -7,6 +7,7 @@ Chạy có checkpointer SQLite (thread_id = trip_id): backend chết giữa ch�
 graph đang chờ người dùng thì resume chạy tiếp sau khi người dùng trả lời, kể cả khi backend đã restart."""
 
 import json
+import os
 import time
 from typing import TypedDict
 
@@ -73,6 +74,10 @@ def default_tools():
     )
     from agent.src.tools.weather import get_weather_forecast
 
+    if os.getenv("TOOLS_VIA_MCP") == "1":  # UC-10 (W10-P2-5): 5 tool đọc đi qua MCP server stdio, cùng tên/chữ ký
+        from agent.src.mcp.client import mcp_tools
+
+        return [*mcp_tools(), get_weather_forecast]
     return [
         search_poi,
         get_poi,

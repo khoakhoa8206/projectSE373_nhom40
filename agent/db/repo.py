@@ -215,8 +215,8 @@ def itinerary_for_trip(trip_id):
         return None
     it = its[0]
     it["slots"] = query(
-        """SELECT s.*, p.name_vi, p.name_en, p.lat, p.lon FROM itinerary_slots s LEFT JOIN pois p USING (poi_id)
-           WHERE s.itinerary_id = ? ORDER BY s.day_index, s.start_time""",
+        """SELECT s.*, p.name_vi, p.name_en, p.lat, p.lon, p.tags AS poi_tags FROM itinerary_slots s
+           LEFT JOIN pois p USING (poi_id) WHERE s.itinerary_id = ? ORDER BY s.day_index, s.start_time""",
         (it["itinerary_id"],),
     )
     it["violations"] = query(

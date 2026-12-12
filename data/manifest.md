@@ -32,12 +32,12 @@ không coi ngày tải là ngày bản đồ được cập nhật.
 
 | File | SHA256 |
 |---|---|
-| osm_snapshot.json | 5ad47b4f6021c9b9652e5c51cd2e5b01d0e7ce95b264d54f23437c3f6829ebdf |
-| poi_images.csv | d5a4625917b71fea4dc15c1696fe25c23d070a58ed36e8958317753f5bd939f5 |
-| poi.csv | 3c8c55376336eb4c27592aa2cb7c2828c06e3dcd57e1e673e6885d3292145cd0 |
+| osm_snapshot.json | 53a6d8710fa77b6ebd63b8a22a0da724df200669ed4609146748b309cca6875e |
+| poi_images.csv | a2f19e908608dcbda488b09b98844024a8f12846bc42839d9ed5df865d37d0e8 |
+| poi.csv | 6ad8ff21ffd59e5716b4de0789848fd4f644de1619b33495a579d83e710d3ba6 |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
-| routing_provenance.json | 70999352001fa0aa27640f64cfdcf9f0baebc8256e8b125343012ada951828ce |
-| travel_matrix.csv | 545cf098ea91312ce1e81713359602bf2a431c8dd9f140e7974e37dc87d242f5 |
+| routing_provenance.json | 71c4190bfd52768bc124a2bcfda2afe8d467f28c6c7ae03b73bf852560af827d |
+| travel_matrix.csv | b0dfcd442e23a61457f6ab0133474e3918f4a43c65d0acdcf5610022658f6733 |
 
 ## Nguồn và attribution
 

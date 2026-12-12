@@ -92,14 +92,19 @@ def prefetch_facts(candidates, dates, by_name, run_id):
     """Tra cứu tất định do code làm trước (Buổi 08: workflow giảm số bước model phải đoán): giờ mở cửa và vùng hạn
     chế của mọi ứng viên × ngày. LLM chỉ còn gọi get_travel_time, vì chặng phụ thuộc thứ tự điểm nó chọn."""
     hours, restricted, errors = {}, [], []
+
+    def call(name, *args):  # tool đi qua MCP (UC-10) nhận run_id để mỗi lượt tra có dòng mcp.client trong trace
+        tool = by_name[name]
+        return tool(*args, run_id=run_id) if getattr(tool, "via_mcp", False) else tool(*args)
+
     for poi in candidates:
         pid = poi["poi_id"]
         for day in dates:
             try:
                 if poi.get("category") != "lodging" and "get_opening_hours" in by_name:
-                    hours.setdefault(pid, {})[day] = by_name["get_opening_hours"](pid, day)["open_intervals"]
+                    hours.setdefault(pid, {})[day] = call("get_opening_hours", pid, day)["open_intervals"]
                 if "check_restricted_area" in by_name:
-                    found = by_name["check_restricted_area"](pid, day)
+                    found = call("check_restricted_area", pid, day)
                     if found["inside"] is not False:  # chỉ đưa điểm bị chặn / chưa kiểm được, cho gọn context
                         restricted.append({k: found[k] for k in ("poi_id", "date", "status", "inside", "zones")})
             except (ValueError, TypeError) as error:

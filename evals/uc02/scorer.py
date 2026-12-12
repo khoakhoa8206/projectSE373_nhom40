@@ -154,9 +154,45 @@ def rows(conn, sql, params=()):
 
 # ----------------------------------------------------------------------------------------------- API
 def score(case, conn, run_id):
-    """Chấm 1 run của 1 case. Trả đúng {"passed": bool, "reasons": [str]}; reasons rỗng ⇔ passed."""
+    """Chấm 1 run của 1 case: {"passed": bool, "reasons": [str], "metrics": {...}}; reasons rỗng ⇔ passed.
+
+    metrics (W10-P2-2) đọc từ bảng runs/itineraries/trace_events, KHÔNG gọi lại LLM:
+    rounds, latency_ms, prompt_tokens, completion_tokens, cost_usd, llm_calls, models, n_days.
+    """
     detail = score_detailed(case, conn, run_id)
-    return {"passed": detail["passed"], "reasons": detail["reasons"]}
+    with read_only(conn):
+        metrics = run_metrics(conn, run_id)
+    return {"passed": detail["passed"], "reasons": detail["reasons"], "metrics": metrics}
+
+
+def run_metrics(conn, run_id):
+    """Số đo vận hành của 1 run UC-02 (None nếu run không có)."""
+    run = rows(conn, "SELECT tokens_in, tokens_out, cost_usd, latency_ms FROM runs WHERE run_id = ?", (run_id,))
+    if not run:
+        return {}
+    it = rows(
+        conn,
+        "SELECT itinerary_id, planner_rounds FROM itineraries WHERE run_id = ? ORDER BY version DESC LIMIT 1",
+        (run_id,),
+    )
+    n_days = None
+    if it:
+        n_days = rows(
+            conn, "SELECT COUNT(DISTINCT day_index) AS n FROM itinerary_slots WHERE itinerary_id = ?",
+            (it[0]["itinerary_id"],),
+        )[0]["n"]
+    calls = rows(conn, "SELECT name FROM trace_events WHERE run_id = ? AND kind = 'llm_call'", (run_id,))
+    r = run[0]
+    return {
+        "rounds": it[0]["planner_rounds"] if it else None,
+        "latency_ms": r["latency_ms"],
+        "prompt_tokens": r["tokens_in"],
+        "completion_tokens": r["tokens_out"],
+        "cost_usd": r["cost_usd"],
+        "llm_calls": len(calls),
+        "models": sorted({c["name"] for c in calls if c["name"]}),
+        "n_days": n_days,
+    }
 
 
 def score_detailed(case, conn, run_id):
