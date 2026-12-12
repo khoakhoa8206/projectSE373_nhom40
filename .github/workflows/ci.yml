@@ -32,7 +32,7 @@ jobs:
           test "$(curl -sf localhost:8000/api/ui/catalog | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" = 92
           user='{"display_name":"CI","email":"ci@example.com","password":"ci-12345678","preferred_lang":"vi"}'
           curl -sf -H 'content-type: application/json' -d "$user" localhost:8000/api/auth/register
-          docker exec app python -c "from agent.src.rag.retriever import get_embedder; print(len(list(get_embedder().embed(['Ngọ Môn']))[0]))"
+          docker exec app python -c "from agent.src.rag.retriever import get_embedder; print(len(get_embedder()(['Ngọ Môn'])[0]))"
           echo "RAM đỉnh: $(($(docker exec app cat /sys/fs/cgroup/memory.peak) / 1048576)) MB"
           time docker stop app
           docker start app && up
