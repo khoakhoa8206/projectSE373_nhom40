@@ -42,7 +42,8 @@ def test_chat_asks_then_plans_then_waits_for_approval(db, monkeypatch):
     done = app.resume(trip_id, res["interrupt"]["approval_id"], "approved", {"start_date": "2026-11-27"},
                       client=FakeLLM(), tools=TOOLS)  # fmt: skip
     assert done["interrupt"]["kind"] == "itinerary_approval" and done["status"] == "validated"
-    assert seen[1] == ["Nhà mình đi Huế 1 ngày", "Bạn khởi hành ngày nào?", "start_date: 2026-11-27"]
+    assert seen[1] == ["Nhà mình đi Huế 1 ngày", "Để lên lịch trình, mình cần thêm:\n• Bạn khởi hành ngày nào?",
+                       "start_date: 2026-11-27"]  # fmt: skip
     assert done["run_id"] == res["run_id"]
     assert repo.query("SELECT uc FROM runs WHERE run_id = ?", (res["run_id"],)) == [{"uc": "UC-01"}]
 
@@ -55,6 +56,21 @@ def test_outside_hue_stops_with_message(db, monkeypatch):
     assert res["status"] == "succeeded" and res["interrupt"] is None and res["itinerary_id"] is None
     last = repo.query("SELECT role, content FROM messages WHERE trip_id = ? ORDER BY rowid DESC LIMIT 1", (trip_id,))
     assert last == [{"role": "assistant", "content": "Hiện chỉ hỗ trợ Huế"}]
+
+
+def test_info_question_is_answered_not_interrogated(db, monkeypatch):
+    """'Mùa nào đẹp?' chưa có dữ kiện chuyến: trả lời bằng kho (UC-03) + lời mời, không interrupt hỏi dồn 3 câu."""
+    asked = []
+    monkeypatch.setattr(app.uc01, "intake", lambda state, client, usage: {
+        "route": "ask_user", "questions": QUESTIONS, "conflicts": [], "message": "",
+        "profile": TripProfile(), "question": "Đi Huế mùa nào đẹp?"})
+    monkeypatch.setattr(app, "answer_question", lambda run_id, q, lang, client, usage: asked.append(q) or "Mùa mưa T9–T12 [d §m]")
+    trip_id = repo.create_trip("u-ha")
+    repo.add_message(trip_id, "u-ha", "user", "tôi muốn đi Huế vào mùa nào thì đẹp")
+    res = app.run_uc01(trip_id, "u-ha", client=FakeLLM(), tools=TOOLS)
+    assert asked == ["Đi Huế mùa nào đẹp?"] and res["interrupt"] is None and res["status"] == "succeeded"
+    last = repo.query("SELECT content FROM messages WHERE trip_id = ? ORDER BY rowid DESC LIMIT 1", (trip_id,))[0]
+    assert last["content"] == "Mùa mưa T9–T12 [d §m]\n\n" + app.INVITE["vi"]
 
 
 def test_messages_api_runs_in_background_and_answers_question(db, monkeypatch):

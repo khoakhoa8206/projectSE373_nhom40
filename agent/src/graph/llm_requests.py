@@ -137,6 +137,11 @@ def retry_delay(error, attempt):
 def request_completion(client, run_id, node, **kwargs):
     """Một lần gọi logic; tối đa 3 HTTP attempts khi 429/5xx. Không đổi model/key hoặc tăng quota."""
     interval = _interval(client)
+    if extra := os.environ.get("LLM_EXTRA_BODY"):  # vd DeepSeek tắt suy nghĩ ngầm: {"thinking": {"type": "disabled"}}
+        try:
+            kwargs["extra_body"] = json.loads(extra) | kwargs.get("extra_body", {})
+        except (ValueError, TypeError) as error:
+            raise ValueError("LLM_EXTRA_BODY phải là JSON object.") from error
     key = (str(getattr(client, "base_url", "")), kwargs.get("model"))
     with _PACERS_LOCK:
         pacer = _PACERS.setdefault(key, RequestPacer())
