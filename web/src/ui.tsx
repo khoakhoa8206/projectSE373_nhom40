@@ -1,5 +1,6 @@
-import { useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Claim, Poi } from "./api";
+import { Icon } from "./icons";
 import { getLang, locale, poiName, t } from "./i18n";
 
 export const vnd = (n: number) => (getLang() === "en" ? `${n.toLocaleString(locale())} VND` : `${n.toLocaleString(locale())} đ`);
@@ -73,8 +74,8 @@ export function Carousel({ title, sub, pois }: { title: string; sub?: string; po
           {sub && <p className="muted">{sub}</p>}
         </div>
         <div className="rail-arrows">
-          <button aria-label={t(`Xem trước trong ${title}`, `Previous in ${title}`)} onClick={() => move(-1)}>‹</button>
-          <button aria-label={t(`Xem tiếp trong ${title}`, `Next in ${title}`)} onClick={() => move(1)}>›</button>
+          <button aria-label={t(`Xem trước trong ${title}`, `Previous in ${title}`)} onClick={() => move(-1)}><Icon name="left" size={20} /></button>
+          <button aria-label={t(`Xem tiếp trong ${title}`, `Next in ${title}`)} onClick={() => move(1)}><Icon name="right" size={20} /></button>
         </div>
       </div>
       <div className="rail-track" ref={track}>{pois.map((p) => <PoiCard key={p.poi_id} poi={p} />)}</div>
@@ -98,6 +99,16 @@ export function ClaimBadge({ c }: { c: Claim }) {
   );
 }
 
+/** Dòng trạng thái đổi lần lượt khi agent đang nghĩ. aria-hidden: trình đọc màn hình chỉ nghe 1 câu cố định ở chỗ gọi. */
+export function Ticker({ lines, every = 2200 }: { lines: string[]; every?: number }) {
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setIndex((n) => (n + 1) % lines.length), every);
+    return () => clearInterval(timer);
+  }, [lines.length, every]);
+  return <span key={index} className="ticker" aria-hidden="true">{lines[index % lines.length]}</span>;
+}
+
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="empty">
@@ -107,6 +118,28 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
   );
 }
 
-export function Skeleton({ rows = 3 }: { rows?: number }) {
+/** Hiện dần khi cuộn tới (IntersectionObserver, chỉ chạy 1 lần); trình duyệt thiếu API thì hiện luôn. */
+export function Reveal({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el || !("IntersectionObserver" in window)) return setShown(true);
+    const watcher = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setShown(true); watcher.disconnect(); }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    watcher.observe(el);
+    return () => watcher.disconnect();
+  }, []);
+  return <div ref={box} className={shown ? "reveal in" : "reveal"}>{children}</div>;
+}
+
+/** Khung chờ tải: dạng dòng (mặc định) hoặc dạng thẻ địa điểm khi truyền `cards`. */
+export function Skeleton({ rows = 3, cards = 0 }: { rows?: number; cards?: number }) {
+  if (cards) return (
+    <div className="skeleton-cards" role="status" aria-label={t("Đang tải", "Loading")}>
+      {Array.from({ length: cards }, (_, i) => <div key={i} className="skeleton-card"><span className="sk-photo" /><span /><span className="sk-short" /></div>)}
+    </div>
+  );
   return <div className="skeleton" role="status" aria-label={t("Đang tải", "Loading")}>{Array.from({ length: rows }, (_, i) => <span key={i} />)}</div>;
 }

@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { api, type ApiError, type Poi, type User } from "./api";
 import AuthPanel from "./components/AuthPanel";
+import IntroFlight from "./components/IntroFlight";
+import { Icon, type IconName } from "./icons";
 import { getLang, setLang, t, type Lang } from "./i18n";
 import DashboardPage from "./pages/Dashboard";
 import Home from "./pages/Home";
@@ -11,8 +13,9 @@ import TripPage from "./pages/Trip";
 import { CreditsPage, MemoryPage, NarratePage, VerifyPage } from "./pages/Tools";
 import { Empty } from "./ui";
 
-const NAV = () => [["/", t("Khám phá", "Explore")], ["/chat", t("Hội thoại", "Chat")], ["/plan", t("Lập lịch", "Plan")], ["/trips", t("Chuyến đi", "Trips")],
-  ["/narrate", t("Thuyết minh", "Narration")], ["/memory", t("Bộ nhớ", "Memory")], ["/verify", t("Kiểm chứng", "Fact check")], ["/dashboard", "Dashboard"]];
+const NAV = (): [string, string, IconName][] => [["/", t("Khám phá", "Explore"), "compass"], ["/chat", t("Hội thoại", "Chat"), "chat"],
+  ["/plan", t("Lập lịch", "Plan"), "calendar"], ["/trips", t("Chuyến đi", "Trips"), "suitcase"], ["/narrate", t("Thuyết minh", "Narration"), "headphones"],
+  ["/memory", t("Bộ nhớ", "Memory"), "bookmark"], ["/verify", t("Kiểm chứng", "Fact check"), "shield"], ["/dashboard", "Dashboard", "chart"]];
 
 export type Shell = { user: User | null; pois: Poi[]; llm: boolean; askLogin: () => void };
 
@@ -82,6 +85,7 @@ export default function App() {
   const active = (to: string) => (to === "/" ? parts.length === 0 || parts[0] === "poi" : parts[0] === to.slice(1));
   return (
     <div className="app">
+      <IntroFlight />
       <header className="top">
         <div className="wrap top-row">
           <a className="logo" href="#/">Cố Đô <span>Guide</span></a>
@@ -89,6 +93,7 @@ export default function App() {
             {NAV().map(([to, label]) => <a key={to} href={`#${to}`} aria-current={active(to) ? "page" : undefined}>{label}</a>)}
           </nav>
           <div className="lang-switch" role="group" aria-label={t("Ngôn ngữ giao diện", "Interface language")}>
+            <Icon name="globe" size={16} />
             <button aria-pressed={lang === "vi"} title="Tiếng Việt" onClick={() => switchLang("vi")}>VN</button>
             <button aria-pressed={lang === "en"} title="English" onClick={() => switchLang("en")}>US</button>
           </div>
@@ -120,7 +125,7 @@ export default function App() {
         </div>
       </footer>
       <nav className="nav-bottom" aria-label={t("Điều hướng trên điện thoại", "Mobile navigation")}>
-        {NAV().map(([to, label]) => <a key={to} href={`#${to}`} aria-current={active(to) ? "page" : undefined}>{label}</a>)}
+        {NAV().map(([to, label, icon]) => <a key={to} href={`#${to}`} aria-current={active(to) ? "page" : undefined}><Icon name={icon} size={20} /><span>{label}</span></a>)}
       </nav>
       {login && (
         <div className="modal" onClick={() => setLogin(false)}>

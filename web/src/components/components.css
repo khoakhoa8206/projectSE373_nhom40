@@ -1,5 +1,43 @@
 /* AgentStream + ApprovalCard (W8-P4-1); biến màu lấy từ styles.css */
-.approval { background: var(--card); border: 2px solid var(--brand); border-radius: 12px; padding: 14px; }
+.trace { position: relative; overflow: hidden; }
+/* Thanh tiến độ trên đầu khung: bận thì có vệt sáng chạy qua; chờ duyệt vàng; xong xanh sông Hương; lỗi đỏ + rung 1 lần */
+.trace-bar { position: absolute; top: 0; left: 0; right: 0; height: 3px; background: rgb(var(--brand-rgb) / .12); overflow: hidden; }
+.trace-bar i { position: absolute; inset: 0; background: var(--brand); transform-origin: left; transition: transform .6s var(--ease), background .3s ease; }
+.trace-busy .trace-bar::after { content: ""; position: absolute; inset: 0; width: 30%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent); animation: trace-slide 1.3s var(--ease) infinite; }
+@keyframes trace-slide { from { transform: translateX(-110%); } to { transform: translateX(340%); } }
+.trace-done .trace-bar i { background: var(--river); }
+.trace-waiting .trace-bar i { background: var(--gold); }
+.trace-failed .trace-bar i { background: var(--err); }
+.trace-waiting { box-shadow: inset 0 0 0 1.5px var(--gold); }
+.trace-waiting::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 4px rgb(232 178 58 / .35); pointer-events: none; animation: wait-pulse 1.6s ease-in-out infinite; }
+@keyframes wait-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.trace-failed { box-shadow: inset 0 0 0 1.5px var(--err); animation: shake .45s ease both; }
+@keyframes shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+.thinking-dots { display: inline-flex; align-items: center; gap: 4px; margin-right: 8px; vertical-align: 1px; }
+.thinking-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--brand); animation: dot-breathe 1.1s ease-in-out infinite; }
+.thinking-dots i:nth-child(2) { animation-delay: .18s; }
+.thinking-dots i:nth-child(3) { animation-delay: .36s; }
+@keyframes dot-breathe {
+  0%, 100% { transform: scale(.8); opacity: .45; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+/* Dấu mỗi bước: ô tròn nhỏ, bước xong bật ✓ kiểu nảy */
+.trace .timeline { list-style: none; padding-left: 0; }
+.trace .timeline li { padding: 2px 0; }
+.step-mark { display: inline-grid; place-items: center; vertical-align: -4px; margin-right: 6px; width: 18px; height: 18px; border-radius: 50%; background: var(--soft); color: #fff; }
+.step-mark:empty::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); opacity: .5; }
+.step-node_end .step-mark, .step-done .step-mark { background: var(--river); animation: tick-pop .45s var(--spring) both; }
+.step-error .step-mark { background: var(--err); animation: tick-pop .45s var(--spring) both; }
+.step-interrupt .step-mark { background: var(--gold); color: var(--ink); animation: tick-pop .45s var(--spring) both; }
+@keyframes tick-pop { from { transform: scale(0); } }
+.timeline li { animation: step-in .24s var(--ease) both; }
+@keyframes step-in { from { opacity: 0; transform: translateY(4px); } }
+.approval { background: var(--card); border: 2px solid var(--brand); border-radius: 12px; padding: 14px; animation: approval-arrive .65s var(--ease) both; }
+@keyframes approval-arrive {
+  0% { opacity: 0; transform: translateY(8px); box-shadow: 0 0 0 0 rgb(var(--brand-rgb) / .32); }
+  50% { opacity: 1; transform: translateY(0); box-shadow: 0 0 0 6px rgb(var(--brand-rgb) / .12); }
+  100% { opacity: 1; transform: translateY(0); box-shadow: 0 0 0 0 rgb(var(--brand-rgb) / 0); }
+}
 .approval-body { margin: 8px 0 12px; }
 .approval-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .approval-actions button { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; }

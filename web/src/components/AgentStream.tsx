@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { InterruptPayload, StreamEvent } from "../api";
+import { Icon } from "../icons";
 import { t } from "../i18n";
 import "./components.css";
 
@@ -23,6 +24,9 @@ const KIND_TEXT: Record<StreamEvent["kind"], [string, string]> = {
   done: ["hoàn tất", "finished"],
   error: ["lỗi", "error"],
 };
+
+// Dấu ở đầu mỗi bước: xong thì ✓, lỗi ✕, chờ người dùng ⏸; bước đang chạy chỉ là chấm nhỏ.
+const STEP_ICON: Partial<Record<StreamEvent["kind"], "check" | "x" | "pause">> = { node_end: "check", done: "check", error: "x", interrupt: "pause" };
 
 /** Tiến trình 1 lượt chạy, hiện dần từng bước qua SSE GET /api/runs/{run_id}/stream (đi qua proxy Vite nên cookie session
  * cùng origin). interrupt → onInterrupt(payload), done → onDone(), error → onError(). Ba sự kiện này đều đóng stream:
@@ -76,15 +80,21 @@ export default function AgentStream({ runId, onInterrupt, onDone, onError }: {
   }, [runId]);
 
   const busy = status === "running" || status === "connecting" || status === "reconnecting";
+  const tone = busy ? "busy" : status === "waiting" ? "waiting" : status === "done" ? "done" : "failed";
+  // Không biết trước tổng số bước: thanh tiến tới gần 90% theo số bước đã xong, chỉ đầy khi agent báo done.
+  const finished = events.filter((e) => e.kind === "node_end").length;
+  const progress = status === "done" ? 1 : Math.min(0.9, 1 - 0.8 ** (finished + 1));
   return (
-    <section className="trace" aria-live="polite">
+    <section className={`trace trace-${tone}`} aria-live="polite">
+      <span className="trace-bar" aria-hidden><i style={{ transform: `scaleX(${progress})` }} /></span>
       <p className={status === "failed" || status === "lost" ? "error" : status === "reconnecting" ? "warn" : undefined}>
-        {busy && <span className="spinner small-spinner" aria-hidden />}
+        {busy && <span className="thinking-dots" aria-hidden><i /><i /><i /></span>}
         <b>{t(...STATUS_TEXT[status])}</b> · {events.length} {t("bước", "steps")} · <code>{runId}</code>
       </p>
       <ol className="timeline">
         {events.map((e, i) => (
-          <li key={i} className={e.kind === "error" ? "err" : undefined}>
+          <li key={i} className={`step-${e.kind}${e.kind === "error" ? " err" : ""}`}>
+            <span className="step-mark" aria-hidden>{STEP_ICON[e.kind] && <Icon name={STEP_ICON[e.kind]!} size={12} />}</span>
             <time>{e.ts.slice(11, 19)}</time> <b>{e.node}</b> · {t(...KIND_TEXT[e.kind])}
             {(e.tool ?? e.name) && ` · ${e.tool ?? e.name}`}
             {e.duration_ms != null && ` · ${e.duration_ms} ms`}
