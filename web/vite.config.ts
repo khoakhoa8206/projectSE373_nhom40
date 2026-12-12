@@ -5,7 +5,13 @@ import { defineConfig } from "vite";
 const proxy = { "/api": "http://localhost:8000" };
 // Chống nhúng trang vào iframe lạ (clickjacking), đoán sai kiểu file, lộ URL qua Referer. CSP đặt ở API (chỉ JSON);
 // trang web chưa đặt CSP vì Vite dev chèn script inline cho HMR.
-const headers = { "X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin" };
+// Referrer-Policy không dùng same-origin: tile.openstreetmap.org chặn request không có Referer ("Access blocked");
+// strict-origin-when-cross-origin chỉ gửi origin sang site khác, không lộ đường dẫn/hash.
+const headers = {
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+};
 
 export default defineConfig({
   plugins: [react()],

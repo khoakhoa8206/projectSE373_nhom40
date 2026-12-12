@@ -18,6 +18,8 @@ class IntakeResult(BaseModel):
     profile: TripProfile
     destination_text: str | None
     conflicts: list[str]
+    # Câu hỏi thông tin trong tin nhắn cuối ("mùa nào đẹp", "món gì ngon"): node trả lời bằng kho có trích nguồn
+    question: str | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -105,7 +107,7 @@ def route_intake(result: IntakeResult) -> dict:
     language = int(profile.language == "en")
     questions = [{"field": field, "text": QUESTIONS[field][language]} for field in missing[:3]]
     return {"profile": profile, "route": profile.route, "questions": questions,
-            "conflicts": result.conflicts, "message": ""}
+            "conflicts": result.conflicts, "message": "", "question": (result.question or "").strip() or None}
 
 
 def extract_intake(messages, client, run_id, usage) -> dict:

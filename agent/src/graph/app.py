@@ -209,7 +209,7 @@ def review_node(state, client, tools, usage):
 def after_finalize(state):
     if state.get("review") and state["itinerary"].status == "validated":
         return "review"
-    return "approve" if state.get("approval") else END
+    return "verify"  # mọi lịch trình đều qua UC-11 trước khi tới người dùng, kể cả bản failed_validation
 
 
 def approve(state):
@@ -250,11 +250,42 @@ def remember(state):
     return {}
 
 
+TRIP_FIELDS = ("start_date", "end_date", "adults", "budget_total_vnd")
+INVITE = {
+    "vi": "Nếu bạn muốn mình lên lịch trình, cho mình biết ngày đi, ngày về, số người và ngân sách nhé.",
+    "en": "If you'd like an itinerary, tell me your dates, group size and budget.",
+}
+LEAD = {"vi": "Để lên lịch trình, mình cần thêm:", "en": "To plan your trip I still need:"}
+
+
+def answer_question(run_id, question, lang, client, usage) -> str:
+    """Trả lời câu hỏi thông tin trong UC-01 bằng chính bước retrieve → generate → check_citations của UC-03
+    (có trích [doc_id §mục], ngoài kho thì nói chưa có), không để LLM intake tự trả lời."""
+    from agent.src.nodes import narrate  # import muộn: narrate import traced từ module này
+
+    s = {"run_id": run_id, "question": question, "poi_id": None, "lang": lang, "length": "short"}
+    s |= narrate.retrieve(s)
+    if not s["out_of_kb"]:
+        s |= narrate.generate(s, lambda: client, usage)
+        s |= narrate.check_citations(s, lambda: client, usage)
+    return narrate.OUT_OF_KB[lang] if s["out_of_kb"] else narrate.compose(s["points"], lang)[0]
+
+
 def intake_node(state, client, usage):
-    """UC-01 (node intake của P2): hội thoại → TripProfile; thiếu/mâu thuẫn thì hỏi lại, ngoài Huế thì dừng."""
+    """UC-01 (node intake của P2): hội thoại → TripProfile; thiếu/mâu thuẫn thì hỏi lại, ngoài Huế thì dừng.
+    Tin nhắn cuối là câu hỏi thông tin → trả lời có nguồn trước; chưa có dữ kiện chuyến nào thì chỉ mời, không hỏi dồn."""
     result = uc01.intake(state, client, usage)
     out = {k: result[k] for k in ("route", "questions", "conflicts", "message")}
-    text = "\n".join(q["text"] for q in result["questions"]) if result["route"] == "ask_user" else result["message"]
+    profile = result.get("profile")
+    lang = "en" if getattr(profile, "language", None) == "en" else "vi"
+    answer = result.get("question") and answer_question(state["run_id"], result["question"], lang, client, usage)
+    if answer and out["route"] == "ask_user" and all(getattr(profile, f, None) is None for f in TRIP_FIELDS):
+        out.update(route="answered", questions=[], message=f"{answer}\n\n{INVITE[lang]}")  # → END, chờ tin nhắn sau
+    if out["route"] == "ask_user":
+        asks = "\n".join(f"• {q['text']}" for q in out["questions"])
+        text = (f"{answer}\n\n" if answer else "") + f"{LEAD[lang]}\n{asks}"
+    else:
+        text = out["message"]
     if text:  # lưu câu agent nói để lượt intake sau có đủ ngữ cảnh hội thoại
         repo.add_message(state["trip_id"], state["user_id"], "assistant", text, run_id=state["run_id"])
     return {"intake": out}
@@ -285,8 +316,7 @@ def add_planning(g, client, tools, usage):
     g.add_conditional_edges("plan", lambda s: "finalize" if s.get("planning_stopped") else "validate")
     g.add_conditional_edges("validate", lambda s: "plan" if s["violations"] and s["round"] < MAX_ROUNDS else "finalize")
     g.add_conditional_edges("finalize", after_finalize)
-    g.add_conditional_edges("review", lambda s: "plan" if s["review_again"] else "approve" if s.get("approval") else END)
-    g.add_edge("finalize", "verify")
+    g.add_conditional_edges("review", lambda s: "plan" if s["review_again"] else "verify")
     g.add_conditional_edges("verify", lambda s: "approve" if s.get("approval") else END)
     g.add_conditional_edges("approve", lambda s: {"edited": "plan", "approved": "remember"}.get(s["decision"], END))
     g.add_edge("remember", END)

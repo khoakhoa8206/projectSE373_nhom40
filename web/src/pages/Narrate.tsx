@@ -4,7 +4,7 @@ import type { Shell } from "../App";
 import { getLang, poiName, t } from "../i18n";
 import { distanceM, nearestPoi, useSessionLocation } from "../location";
 import { guardrailNote, opinionLine, splitCitations } from "../narration";
-import { ClaimBadge, Empty, hoursText, priceText, Skeleton, vnd } from "../ui";
+import { ClaimBadge, Empty, hoursText, Photo, PhotoCredit, priceText, Skeleton, vnd } from "../ui";
 import "./narrate-journal.css";
 
 // UC-03 (P3): màn hình Thuyết minh, route #/narrate. Chỉ gửi poi_id và/hoặc câu hỏi lên POST /api/narrate, không gửi
@@ -136,6 +136,7 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
     setQuestion("");
     ask("", nearest.poi_id);
   }
+  const selected = attractions.find((p) => p.poi_id === poiId); // ảnh của điểm đang chọn để thuyết minh
   const askedPoi = attractions.find((p) => p.poi_id === asked?.poi);
 
   return (
@@ -149,6 +150,12 @@ export default function NarratePage({ shell, preset }: { shell: Shell; preset: s
           <option value="">{t("Tìm trong toàn bộ kho", "Search the whole knowledge base")}</option>
           {attractions.map((p) => <option key={p.poi_id} value={p.poi_id}>{poiName(p)}</option>)}
         </select>
+        {selected && (
+          <figure className="narrate-photo">
+            <Photo poi={selected} />
+            <figcaption><PhotoCredit poi={selected} /></figcaption>
+          </figure>
+        )}
         <label htmlFor="n-q">{t("Câu hỏi", "Question")}</label>
         <input id="n-q" required={!poiId} maxLength={500} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("Ngọ Môn được xây năm nào?", "When was the Noon Gate built?")} />
         <label className="check"><input type="checkbox" checked={detail} onChange={(e) => setDetail(e.target.checked)} /> {t("Bản chi tiết", "Detailed version")}</label>

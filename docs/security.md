@@ -112,7 +112,7 @@ Lớp này nằm ở API, ngoài model: không cần LLM "hiểu" là đang bị
 | Prompt rất dài để tốn token | Mọi ô nhập có `max_length` (tin nhắn, ghi chú sửa 2000; câu hỏi 500; mục bộ nhớ 500) → 422 | các model `*In` trong server.py |
 | CSRF | Cookie phiên `SameSite=lax` (trình duyệt không gửi cookie trong POST từ trang khác); API chỉ nhận JSON | `SessionMiddleware` |
 | Đánh cắp cookie | Cookie ký HMAC, `HttpOnly` (mặc định Starlette); đưa lên HTTPS thì đặt `SESSION_HTTPS_ONLY=1`; phiên hết hạn sau 7 ngày | như trên |
-| Clickjacking, MIME sniffing, lộ URL | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin` trên API và trang web; API thêm `Content-Security-Policy: default-src 'none'`, `Cache-Control: no-store` | middleware `guard`, [web/vite.config.ts](../web/vite.config.ts) |
+| Clickjacking, MIME sniffing, lộ URL | `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` trên API và trang web (chỉ gửi origin sang site khác; `same-origin` làm tile OSM bị chặn vì thiếu Referer); API thêm `Content-Security-Policy: default-src 'none'`, `Cache-Control: no-store` | middleware `guard`, [web/vite.config.ts](../web/vite.config.ts) |
 | IDOR (xem chuyến của người khác) | Người dùng lấy từ session, không từ body; mọi route chuyến đi qua `own_trip` | `current_user`, `own_trip` |
 | SQL injection | Mọi truy vấn qua `repo.query(sql, params)` có tham số | [repo.py](../agent/db/repo.py) |
 

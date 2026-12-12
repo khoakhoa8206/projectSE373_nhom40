@@ -72,7 +72,7 @@ LLM_PER_HOUR = 30
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
-    "Referrer-Policy": "same-origin",
+    "Referrer-Policy": "strict-origin-when-cross-origin",  # same-origin làm OSM chặn tile (thiếu Referer)
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",  # API chỉ trả JSON/SSE
     "Cache-Control": "no-store",
 }

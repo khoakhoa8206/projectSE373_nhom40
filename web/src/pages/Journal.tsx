@@ -172,29 +172,62 @@ export function JournalTab({ d, tripId, reload, llm }: { d: TripDetail; tripId: 
           </Empty>
         )}
         {trip && <TripSummary j={trip} />}
-        {dayJournals.map((j) => (
-          <section key={j.day_index} className="journal-day">
-            <p><b>{t("Ngày", "Day")} {j.day_index}: {vnd(j.total_spent_vnd)}</b> <span className="muted tiny">{t("tổng chi do tool sum_expenses cộng", "total computed by the sum_expenses tool")}</span></p>
-            <p className="small">{j.content.summary}</p>
-            {j.content.highlights.map((h) => <p key={h.text} className="small">• {h.text}</p>)}
-            <p className="muted tiny">
-              {t(`${j.event_ids.length} sự kiện`, `${j.event_ids.length} events`)}
-              {j.tokens_before != null && t(` · token prompt (sự kiện thô của ngày): ${j.tokens_before}`, ` · prompt tokens (raw events of the day): ${j.tokens_before}`)}
-            </p>
-          </section>
-        ))}
+        {dayJournals.map((j) => <DayJournal key={j.day_index} j={j} />)}
       </div>
     </div>
   );
 }
 
-function TripSummary({ j }: { j: Journal }) {
+const SUMMED = () => t("tổng chi do tool sum_expenses cộng", "total computed by the sum_expenses tool");
+
+/** Mẫu nhật ký chung cho mọi ngày: dữ kiện do hệ thống ghi (đã đi, bỏ qua, chi tiêu bằng tool, ghi chú của bạn) +
+ * phần AI viết (tóm tắt, tối đa 3 điểm nổi bật). Lời AI có thể khác nhau, bố cục và dữ kiện thì luôn như nhau. */
+function DayJournal({ j }: { j: Journal }) {
+  const c = j.content;
+  const list = (xs?: string[]) => (xs?.length ? xs.join(" · ") : "—");
   return (
-    <section className="trip-summary">
-      <p className="muted tiny">{t("Tóm tắt cả chuyến · tổng chi do tool sum_expenses cộng", "Whole-trip summary · total computed by the sum_expenses tool")}</p>
-      <p className="big">{vnd(j.total_spent_vnd)}</p>
-      <p>{j.content.summary}</p>
-      {j.content.highlights.map((h) => <p key={h.text} className="small">• {h.text}</p>)}
+    <section className="journal-day">
+      <h4>{t("Ngày", "Day")} {j.day_index}</h4>
+      <dl className="journal-form-grid">
+        <dt>{t("Đã đi", "Visited")}</dt><dd>{list(c.visited)}</dd>
+        <dt>{t("Bỏ qua", "Skipped")}</dt><dd>{list(c.skipped)}</dd>
+        <dt>{t("Chi tiêu", "Spending")}</dt><dd><b>{vnd(j.total_spent_vnd)}</b> <span className="muted tiny">{SUMMED()}</span></dd>
+        <dt>{t("Ghi chú của bạn", "Your notes")}</dt>
+        <dd>{c.notes?.length ? <ul>{c.notes.map((n, i) => <li key={i}>{n.place && <b>{n.place}: </b>}{n.text}</li>)}</ul> : "—"}</dd>
+        <dt>{t("Tóm tắt", "Summary")} <span className="ai-tag">AI</span></dt><dd>{c.summary}</dd>
+        <dt>{t("Điểm nổi bật", "Highlights")} <span className="ai-tag">AI</span></dt>
+        <dd>{c.highlights.length ? <ul>{c.highlights.map((h) => <li key={h.text}>{h.text}</li>)}</ul> : "—"}</dd>
+      </dl>
+      <p className="muted tiny">
+        {t(`${j.event_ids.length} sự kiện`, `${j.event_ids.length} events`)}
+        {j.tokens_before != null && t(` · token prompt (sự kiện thô của ngày): ${j.tokens_before}`, ` · prompt tokens (raw events of the day): ${j.tokens_before}`)}
+      </p>
+    </section>
+  );
+}
+
+function TripSummary({ j }: { j: Journal }) {
+  const c = j.content;
+  return (
+    <section className="trip-summary journal-day">
+      <h4>{t("Cả chuyến", "Whole trip")}</h4>
+      <dl className="journal-form-grid">
+        <dt>{t("Tổng chi", "Total spent")}</dt><dd><b className="big">{vnd(j.total_spent_vnd)}</b> <span className="muted tiny">{SUMMED()}</span></dd>
+        {!!c.days?.length && (
+          <>
+            <dt>{t("Từng ngày", "By day")}</dt>
+            <dd>
+              <table className="dash-table">
+                <thead><tr><th scope="col">{t("Ngày", "Day")}</th><th scope="col" className="num">{t("Đã đi", "Visited")}</th><th scope="col" className="num">{t("Bỏ qua", "Skipped")}</th><th scope="col" className="num">{t("Chi", "Spent")}</th></tr></thead>
+                <tbody>{c.days.map((x) => <tr key={x.day_index}><th scope="row">{x.day_index}</th><td className="num">{x.visited ?? "—"}</td><td className="num">{x.skipped ?? "—"}</td><td className="num">{vnd(x.total_spent_vnd)}</td></tr>)}</tbody>
+              </table>
+            </dd>
+          </>
+        )}
+        <dt>{t("Tóm tắt", "Summary")} <span className="ai-tag">AI</span></dt><dd>{c.summary}</dd>
+        <dt>{t("Điểm nổi bật", "Highlights")} <span className="ai-tag">AI</span></dt>
+        <dd>{c.highlights.length ? <ul>{c.highlights.map((h) => <li key={h.text}>{h.text}</li>)}</ul> : "—"}</dd>
+      </dl>
       {j.tokens_before != null && j.tokens_after != null
         ? <TokenBars before={j.tokens_before} after={j.tokens_after} />
         : <p className="muted tiny">{t("Chưa có số token trước → sau cho bản tóm tắt này.", "No before → after token numbers for this summary yet.")}</p>}

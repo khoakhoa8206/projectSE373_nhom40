@@ -34,3 +34,8 @@ Nộp `profile`, `destination_text` (tên điểm đến, ví dụ Huế/Hue/Đ�
   không giữ mâu thuẫn đã được xác nhận rõ và không tự coi phát biểu mâu thuẫn là sửa ý.
 - Schema sai → sửa theo lỗi Pydantic, không sửa dữ kiện người dùng để vượt validation.
 - Profile.route/missing_info chỉ mang tính đề xuất; code sẽ kiểm lại, hỏi tối đa 3 câu mỗi lượt.
+- `question`: chỉ xét **tin nhắn user cuối cùng**. Nếu đó là câu hỏi thông tin về Huế (mùa nào đẹp, thời tiết,
+  món ăn, đi lại, điểm tham quan...) thì ghi câu hỏi đó thành câu truy vấn kho: đúng ngôn ngữ người dùng, nêu rõ chủ
+  đề bằng từ khoá mà tài liệu hay dùng (vd "mùa nào đẹp" → "Khí hậu, thời tiết các mùa và mùa mưa lũ ở Huế: nên đi
+  mùa nào?"; "ăn gì" → "Ẩm thực Huế: món nên thử"). Code sẽ trả lời bằng kho tri thức có trích nguồn. Tin nhắn chỉ cung cấp dữ kiện chuyến đi, hoặc câu hỏi đã được trả lời ở lượt trước → null.
+  Không tự trả lời câu hỏi, không suy ra ngày đi từ câu hỏi ("mùa thu" không phải start_date).
