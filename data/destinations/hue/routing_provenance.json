@@ -3,8 +3,8 @@
   "profile": "driving",
   "license": "ODbL-1.0 (OSM-derived)",
   "attribution": "OpenStreetMap contributors; OSRM",
-  "poi_count": 92,
-  "row_count": 8464,
+  "poi_count": 88,
+  "row_count": 7744,
   "missing_pairs": [],
   "rounding": "ceil(seconds / 60), ceil(distance_m)",
   "computed_at": "2026-12-12T07:35:42+00:00",
@@ -197,15 +197,6 @@
       ],
       "name": "",
       "distance": 5.326067021
-    },
-    {
-      "hint": "remXi____38GAAAAEgAAAAAAAAAaAAAA63crQSXXqEEAAAAAHqA4QgYAAAASAAAAAAAAABoAAACVKgEAVutpBjoE-wAn62kG9gP7AAAAvwcAAAAA",
-      "location": [
-        107.604822,
-        16.450618
-      ],
-      "name": "An Dương Vương",
-      "distance": 9.045080414
     },
     {
       "hint": "Si08kv___38gAAAAQAAAAA0AAAAAAAAAk20RQlkfDULj019BAAAAACAAAABAAAAADQAAAAAAAACVKgEAZM1pBu48-wDEzWkGlDz7AAIAzwIAAAAA",
@@ -514,15 +505,6 @@
       "distance": 168.3217783
     },
     {
-      "hint": "okOEgVRHhIFDAAAAHAAAAAAAAAAAAAAAdfI6Qg-3l0EAAAAAAAAAAEMAAAAcAAAAAAAAAAAAAACVKgEA2cZpBsNO-wDuxmkG0077AAAAzwgAAAAA",
-      "location": [
-        107.595481,
-        16.469699
-      ],
-      "name": "Chu Văn An",
-      "distance": 2.857123591
-    },
-    {
       "hint": "BUSEgRFEhIEAAAAAGgEAAAAAAAAAAAAAAAAAAOPHakIAAAAAAAAAAAAAAACNAAAAAAAAAAAAAACVKgEAzr5pBvlO-wA2vmkGnE_7AAAAnwgAAAAABkSEgf5N7owAAAAAEgAAAAAAAAAAAAAAAAAAAKhK2EEAAAAAAAAAAAAAAAASAAAAAAAAAAAAAACVKgEAzr5pBvlO-wA2vmkGnE_7AAAALwMAAAAA",
       "location": [
         107.593422,
@@ -631,15 +613,6 @@
       "distance": 9.861433753
     },
     {
-      "hint": "MkSEgRBHhIEJAAAAJgAAAAAAAABIAAAAtMvaQPmM0EEAAAAAkiZLQgkAAAAmAAAAAAAAAEgAAACVKgEAkMZpBudi-wCSxmkGvGL7AAAAjwUAAAAA",
-      "location": [
-        107.595408,
-        16.474855
-      ],
-      "name": "Hàn Mặc Tử",
-      "distance": 4.763326026
-    },
-    {
       "hint": "U0SEgRJHhIELAAAAHQAAAD8AAAALAAAA-oYBQbHWm0HaqyxCvqT4QAsAAAAdAAAAPwAAAAsAAACVKgEA5cdpBq5g-wD7x2kG02D7AAYAfwcAAAAA",
       "location": [
         107.595749,
@@ -692,15 +665,6 @@
       ],
       "name": "Kiệt 42 Nguyễn Công Trứ",
       "distance": 3.566848278
-    },
-    {
-      "hint": "NU7FlP___38LAAAAEQAAAAAAAAAAAAAA0lFRQbzax0AAAAAAAAAAAAsAAAARAAAAAAAAAAAAAACVKgEAlJRpBvIC-wCylGkG-wL7AAAAbxUAAAAA",
-      "location": [
-        107.582612,
-        16.45029
-      ],
-      "name": "Phan Bội Châu",
-      "distance": 3.354597102
     },
     {
       "hint": "2jyEgVBMcJRJAAAAoAAAAAAAAAAAAAAAWtRMQuOH3UIAAAAAAAAAAEkAAACgAAAAAAAAAAAAAACVKgEAh7RpBtk--wDUtGkGfD77AAAAPwMAAAAA",
@@ -1029,15 +993,6 @@
       "distance": 5.326067021
     },
     {
-      "hint": "remXi____38GAAAAEgAAAAAAAAAaAAAA63crQSXXqEEAAAAAHqA4QgYAAAASAAAAAAAAABoAAACVKgEAVutpBjoE-wAn62kG9gP7AAAAvwcAAAAA",
-      "location": [
-        107.604822,
-        16.450618
-      ],
-      "name": "An Dương Vương",
-      "distance": 9.045080414
-    },
-    {
       "hint": "Si08kv___38gAAAAQAAAAA0AAAAAAAAAk20RQlkfDULj019BAAAAACAAAABAAAAADQAAAAAAAACVKgEAZM1pBu48-wDEzWkGlDz7AAIAzwIAAAAA",
       "location": [
         107.597156,
@@ -1344,15 +1299,6 @@
       "distance": 168.3217783
     },
     {
-      "hint": "okOEgVRHhIFDAAAAHAAAAAAAAAAAAAAAdfI6Qg-3l0EAAAAAAAAAAEMAAAAcAAAAAAAAAAAAAACVKgEA2cZpBsNO-wDuxmkG0077AAAAzwgAAAAA",
-      "location": [
-        107.595481,
-        16.469699
-      ],
-      "name": "Chu Văn An",
-      "distance": 2.857123591
-    },
-    {
       "hint": "BUSEgRFEhIEAAAAAGgEAAAAAAAAAAAAAAAAAAOPHakIAAAAAAAAAAAAAAACNAAAAAAAAAAAAAACVKgEAzr5pBvlO-wA2vmkGnE_7AAAAnwgAAAAABkSEgf5N7owAAAAAEgAAAAAAAAAAAAAAAAAAAKhK2EEAAAAAAAAAAAAAAAASAAAAAAAAAAAAAACVKgEAzr5pBvlO-wA2vmkGnE_7AAAALwMAAAAA",
       "location": [
         107.593422,
@@ -1461,15 +1407,6 @@
       "distance": 9.861433753
     },
     {
-      "hint": "MkSEgRBHhIEJAAAAJgAAAAAAAABIAAAAtMvaQPmM0EEAAAAAkiZLQgkAAAAmAAAAAAAAAEgAAACVKgEAkMZpBudi-wCSxmkGvGL7AAAAjwUAAAAA",
-      "location": [
-        107.595408,
-        16.474855
-      ],
-      "name": "Hàn Mặc Tử",
-      "distance": 4.763326026
-    },
-    {
       "hint": "U0SEgRJHhIELAAAAHQAAAD8AAAALAAAA-oYBQbHWm0HaqyxCvqT4QAsAAAAdAAAAPwAAAAsAAACVKgEA5cdpBq5g-wD7x2kG02D7AAYAfwcAAAAA",
       "location": [
         107.595749,
@@ -1522,15 +1459,6 @@
       ],
       "name": "Kiệt 42 Nguyễn Công Trứ",
       "distance": 3.566848278
-    },
-    {
-      "hint": "NU7FlP___38LAAAAEQAAAAAAAAAAAAAA0lFRQbzax0AAAAAAAAAAAAsAAAARAAAAAAAAAAAAAACVKgEAlJRpBvIC-wCylGkG-wL7AAAAbxUAAAAA",
-      "location": [
-        107.582612,
-        16.45029
-      ],
-      "name": "Phan Bội Châu",
-      "distance": 3.354597102
     },
     {
       "hint": "2jyEgVBMcJRJAAAAoAAAAAAAAAAAAAAAWtRMQuOH3UIAAAAAAAAAAEkAAACgAAAAAAAAAAAAAACVKgEAh7RpBtk--wDUtGkGfD77AAAAPwMAAAAA",

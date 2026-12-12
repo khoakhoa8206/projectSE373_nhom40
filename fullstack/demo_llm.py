@@ -21,7 +21,7 @@ DAYS = [
     [("hue-bao-tang-ho-chi-minh", 90, 0), ("hue-vien-co-mat", 75, 0), ("hue-lac-thien", 60, 1), ("hue-lang-huong-thuy-xuan", 90, 0)],
     [("hue-chua-dieu-de", 75, 0), ("hue-bia-quoc-hoc", 60, 0), ("hue-lac-thanh", 60, 1)],
 ]  # fmt: skip
-VEGETARIAN = ["hue-san-may", "hue-loving-hut"]
+VEGETARIAN = ["hue-san-may", "hue-quan-chay-tinh"]
 LUNCH = 11 * 60 + 30
 
 

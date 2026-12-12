@@ -63,7 +63,7 @@ Measured with a real model (`deepseek-flash`) on 12 December 2026, same model fo
 | Attack cases | 7/8 | 8/8 |
 | **All suites** | **134/146** | **140/148** |
 
-Both rounds used a 94-place dataset. The current one has 92 places and the full suite has not been rerun on it.
+Both rounds used a 94-place dataset. The current one has 88 places and the full suite has not been rerun on it.
 Raw results: [results/](results). Failure analysis, in Vietnamese: [results/regression.md](results/regression.md).
 The repository also has 1,079 Python tests and 26 web tests, which need no API key.
 

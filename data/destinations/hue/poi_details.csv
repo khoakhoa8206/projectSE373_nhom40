@@ -26,7 +26,6 @@ hue-com-hen-hoa-dong,intro,"Quán cơm hến trên Cồn Hến. Khách chọn h�
 hue-san-may,address,8 Thanh Tịnh,8 Thanh Tịnh,OpenStreetMap,https://www.openstreetmap.org/node/6157857785,2026-12-12
 hue-san-may,intro,"Quán chay có phòng trong nhà và sân ngoài trời, có lựa chọn thuần chay và không gluten.","A vegetarian restaurant with indoor and patio seating, plus vegan and gluten-free options.",OpenStreetMap,https://www.openstreetmap.org/node/6157857785,2026-12-12
 hue-san-may,price_note,50.000–200.000 đ/món,"50,000–200,000 VND a dish",Sovaba Travel,https://sovaba.travel/blog/bai-viet-top-5-nha-hang-chay-hue-ngon-nuc-tieng-thanh-tinh-giua-long-co-do,2026-12-12
-hue-loving-hut,intro,Nhà hàng thuần chay thuộc chuỗi Loving Hut. Mỗi quán do chủ riêng vận hành và tự soạn thực đơn.,A vegan restaurant in the Loving Hut chain. Each branch is run independently and sets its own menu.,Wikipedia (CC BY-SA 4.0),https://en.wikipedia.org/wiki/Loving_Hut,2026-12-12
 hue-lien-hoa,address,3 Lê Quý Đôn,3 Lê Quý Đôn,OpenStreetMap,https://www.openstreetmap.org/node/11914764769,2026-12-12
 hue-lien-hoa,intro,"Quán chay có hơn 150 món, gồm cơm chiên, gỏi, bánh bèo, bánh lọc và các loại chè.","A vegetarian restaurant with over 150 dishes, including fried rice, salads, steamed rice cakes and sweet soups.",VinWonders,https://vinwonders.com/vi/wonderpedia/news/luu-ngay-21-quan-an-ngon-o-hue/,2026-12-12
 hue-lien-hoa,price_note,15.000–55.000 đ,"15,000–55,000 VND",Cẩm nang AEON Mall Huế,https://hue.aeonmall-vietnam.com/cam-nang-aeon-mall-hue/an-toi-hue.html,2026-12-12
@@ -99,6 +98,7 @@ hue-nem-lui-ba-ty,address,81 Đào Duy Từ,81 Đào Duy Từ,Kênh Homestay,htt
 hue-nem-lui-ba-ty,intro,"Quán nem lụi. Thịt heo xay nướng trên cây sả, cuốn bánh tráng với rau và chấm nước sốt đậu phộng.","Serves nem lụi: minced pork grilled on lemongrass, rolled in rice paper with herbs and dipped in peanut sauce.","Vietnam Coracle, 05/2022",https://vietnamcoracle.com/hue-food-guide,2026-12-12
 hue-nem-lui-ba-ty,price_note,6.000–20.000 đ/suất,"6,000–20,000 VND a serving",Kênh Homestay,https://kenhhomestay.com/nem-lui-hue/,2026-12-12
 hue-com-hen-han-mac-tu,address,5 Hàn Mặc Tử,5 Hàn Mặc Tử,OpenStreetMap,https://www.openstreetmap.org/node/13412747802,2026-12-12
+hue-com-hen-han-mac-tu,price_note,15.000–50.000 đ,"15,000–50,000 VND",Huế Không Buồn (trang cá nhân),https://www.huekhongbuon.id.vn/qu%C3%A1n-%C4%83n,2026-12-13
 hue-cafe-muoi,address,10 Nguyễn Lương Bằng,10 Nguyễn Lương Bằng,OpenStreetMap,https://www.openstreetmap.org/node/6305298885,2026-12-12
 hue-cafe-muoi,intro,Cơ sở đầu tiên của Cà Phê Muối. Cà phê nhỏ giọt từ phin xuống lớp sữa đặc và sữa lên men với muối.,The original Cà Phê Muối shop. Coffee drips from a metal filter onto condensed milk and a salted fermented-milk layer.,"Vietnam Coracle, 09/2023",https://vietnamcoracle.com/salt-coffee-ca-phe-muoi,2026-12-12
 hue-cafe-muoi,price_note,20.000–30.000 đ,"20,000–30,000 VND",Cẩm nang AEON Mall Huế,https://hue.aeonmall-vietnam.com/cam-nang-aeon-mall-hue/quan-ca-phe-o-hue.html,2026-12-12
@@ -111,7 +111,7 @@ hue-ancient-hue-royal-cuisine,price_note,100.000–200.000 đ,"100,000–200,000
 hue-bep-thi,address,31B Võ Thị Sáu,31B Võ Thị Sáu,OpenStreetMap,https://www.openstreetmap.org/node/11260371137,2026-12-12
 hue-bep-thi,intro,"Nhà hàng món Việt và món địa phương trên phố Võ Thị Sáu, có wifi.","Vietnamese and local dishes on Võ Thị Sáu street, with wifi.",OpenStreetMap,https://www.openstreetmap.org/node/11260371137,2026-12-12
 hue-quan-chay-tinh,intro,Quán chỉ phục vụ món chay.,Serves vegetarian food only.,OpenStreetMap,https://www.openstreetmap.org/node/6168926335,2026-12-12
-hue-my-chay,intro,"Quầy bánh mì chay, có lựa chọn thuần chay.",A vegetarian bánh mì stall with vegan options.,OpenStreetMap,https://www.openstreetmap.org/node/7114211887,2026-12-12
+hue-quan-chay-tinh,address,Kiệt 42 Nguyễn Công Trứ,"Alley 42, Nguyễn Công Trứ",OpenStreetMap,https://www.openstreetmap.org/node/6168926335,2026-12-13
 hue-thai-binh-2,address,2 Lương Thế Vinh,2 Lương Thế Vinh,OpenStreetMap,https://www.openstreetmap.org/node/4196392989,2026-12-12
 hue-thai-binh-2,stars,2 sao,2 stars,OpenStreetMap,https://www.openstreetmap.org/node/4196392989,2026-12-12
 hue-thai-binh-2,intro,Khách sạn 2 sao trên đường Lương Thế Vinh.,A 2-star hotel on Lương Thế Vinh street.,OpenStreetMap,https://www.openstreetmap.org/node/4196392989,2026-12-12

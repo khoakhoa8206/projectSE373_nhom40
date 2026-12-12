@@ -5,12 +5,12 @@
 ## Nội dung và nguồn
 | File | Nội dung | Quyền sử dụng / nguồn |
 |---|---|---|
-| `destinations/hue/poi.csv` | 92 POI: 42 attraction, 30 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 88 OSM; license theo từng dòng |
+| `destinations/hue/poi.csv` | 88 POI: 42 attraction, 26 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 84 OSM; license theo từng dòng |
 | `destinations/hue/restricted_zones.geojson` | 5 polygon gốc OSM `landuse=military` | © OpenStreetMap contributors, ODbL-1.0 |
 | `destinations/hue/osm_snapshot.json` | Trích xuất yếu tố nguồn dùng để tái tạo | © OpenStreetMap contributors, ODbL-1.0 |
-| `destinations/hue/travel_matrix.csv` | 8464 cặp có hướng, **drive**; gồm 92 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
+| `destinations/hue/travel_matrix.csv` | 7744 cặp có hướng, **drive**; gồm 88 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
 | `destinations/hue/routing_provenance.json` | Endpoint, thời điểm, profile, snap points, số cặp thiếu | Cùng nguồn ma trận |
-| `sources_licenses.csv` | 271 dòng: nguồn của từng POI/vùng và từng trường nhập tay (`<poi_id>#<trường>`) | Không thay thế điều khoản giấy phép gốc |
+| `sources_licenses.csv` | 279 dòng: nguồn của từng POI/vùng và từng trường nhập tay (`<poi_id>#<trường>`) | Không thay thế điều khoản giấy phép gốc |
 
 ### Attribution và license
 - **© OpenStreetMap contributors**, https://www.openstreetmap.org/copyright ; dữ liệu OSM/trích xuất/vùng
@@ -44,7 +44,7 @@ way["access"="no"](16.43,107.53,16.49,107.64);
   Lần cache hiện tại có 3 snap point lệch >100m, lớn nhất khoảng 334m: không dùng để dẫn đường tới đúng cổng.
 - `name_vi` ưu tiên name:vi rồi name. OSM chỉ có tên Latin không dấu, thiếu name:en, hoặc name:vi bất nhất (Làng
   hương Thủy Xuân) thì dùng tên hiển thị trong `NAMES` của `prepare_hue_data.py`: nhóm chỉ thêm dấu/dịch tên, không
-  thêm dữ kiện; tên gốc giữ trong `osm_snapshot.json`; tên thương hiệu (Madam Thu, Loving Hut, Spice Viet) giữ nguyên.
+  thêm dữ kiện; tên gốc giữ trong `osm_snapshot.json`; tên thương hiệu (Madam Thu, Spice Viet) giữ nguyên.
   Mọi POI có `name_en` để giao diện chế độ US hiện tên tiếng Anh. Tags history/food/lodging là nhãn tuyển chọn;
   vegetarian chỉ gắn khi OSM có diet:vegetarian=only hoặc diet:vegan=only.
 - Không suy ra is_outdoor/min_age/walking_level/avg_visit_minutes từ tên.
@@ -88,6 +88,7 @@ nwr["place"~"islet|island"]["name"](16.45,107.57,16.49,107.61);
 ### Đợt gộp 12/12/2026
 - Gộp 27 điểm tham quan của W12-P2-3 với 37 quán ăn, chỗ ở của W12-P4-3: 94 POI, ma trận OSRM dựng lại (8836 cặp, 0 cặp thiếu).
 - 12/12/2026 gỡ Di Nhiên Trà Thất (đã chuyển đi) và Quán Chay Thanh Liễu (OSM gỡ 22/11/2026): còn 92 POI, 8464 cặp (bỏ dòng của 2 quán, không gọi lại OSRM).
+- 13/12/2026 gỡ Dì Gái Bún Bò Huế, Hương Cơm Hến, My Chay, Loving Hut (nhóm báo đã nghỉ, không xác minh được địa chỉ): còn 88 POI, 7744 cặp (bỏ dòng của 4 quán, không gọi lại OSRM).
 - **Bỏ mọi giá trị xem từ Google Maps và Foody** (giờ, giá, tag `price_est:*`): điều khoản của hai nguồn không cho trích dữ liệu,
   và giá chỉ là ước lượng. `tests/test_data_sources.py` chặn hai nguồn này quay lại.
 - Thêm 5 giá trị có nguồn đã mở lại ngày 12/12: Quốc Tử Giám `off` (đang trùng tu, Báo Văn hóa) nên agent không xếp vào lịch;

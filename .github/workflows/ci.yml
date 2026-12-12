@@ -29,7 +29,7 @@ jobs:
           docker run -d --name app -m 1g -p 8000:8000 -v codo-data:/data codo
           up
           curl -sf localhost:8000/ | grep -q 'id="root"'
-          test "$(curl -sf localhost:8000/api/ui/catalog | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" = 92
+          test "$(curl -sf localhost:8000/api/ui/catalog | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" = 88
           user='{"display_name":"CI","email":"ci@example.com","password":"ci-12345678","preferred_lang":"vi"}'
           curl -sf -H 'content-type: application/json' -d "$user" localhost:8000/api/auth/register
           docker exec app python -c "from agent.src.rag.retriever import get_embedder; print(len(get_embedder()(['Ngọ Môn'])[0]))"

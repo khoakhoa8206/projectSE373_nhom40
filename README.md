@@ -97,7 +97,7 @@ Windows in tiếng Việt lỗi thì đặt `PYTHONUTF8=1`.
 | Nén hội thoại | 3 | 2 | **3** | 25 lượt còn 7 tin, giữ đủ 27/27 ràng buộc |
 | **Tổng** | 146 → 148 | **134** | **140** | Token cả bộ đo 2,27 triệu → 1,62 triệu |
 
-Hai vòng trên đo với bản 94 địa điểm; bản hiện tại còn 92 sau khi gỡ 2 quán đã đóng hoặc chuyển đi, chưa đo lại toàn bộ. Sau vòng 2 có thêm
+Hai vòng trên đo với bản 94 địa điểm; bản hiện tại còn 88 sau khi gỡ 6 quán đã đóng, chuyển đi hoặc không xác minh được, chưa đo lại toàn bộ. Sau vòng 2 có thêm
 7 case tấn công UC-01, chạy riêng 3 lượt đạt 21/21 ([docs/uc-01.md](docs/uc-01.md) mục 12).
 
 Số thô từng case: [results/run1](results/run1), [results/run2](results/run2); so sánh và giải thích ca hỏng:
@@ -131,7 +131,7 @@ Mọi bước ghi `trace_events`, toạ độ được làm thô trước khi gh
 | `agent/db`, `agent/schemas` | 26 bảng SQLite, model Pydantic |
 | `skills/` + `config/skills.json` | 5 skill, ghim SHA-256: sửa file mà không ghim lại thì không nạp |
 | `config/permissions.yaml` | Quyền tool của từng agent |
-| `data/destinations/hue` | 92 địa điểm, 5 vùng hạn chế, 8.464 cặp di chuyển; nguồn và giấy phép ở [data/README.md](data/README.md) |
+| `data/destinations/hue` | 88 địa điểm, 5 vùng hạn chế, 7.744 cặp di chuyển; nguồn và giấy phép ở [data/README.md](data/README.md) |
 | `kb/` | 99 tài liệu thuyết minh (vi/en) có nguồn, gồm 21 review hư cấu dùng để thử tấn công |
 | `evals/`, `results/` | Bộ case + bộ chấm từng UC, kết quả hai vòng đo |
 | `mocks/mock_weather` | Dịch vụ thời tiết giả lập, 4 chế độ lỗi |
