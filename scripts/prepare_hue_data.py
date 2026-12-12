@@ -46,6 +46,50 @@ OSM_POIS = [
     ("way", 251616147, "hue-silk-path", "lodging"),
     ("way", 1280445132, "hue-senna", "lodging"),
 ]
+# W12-P4-3: Overpass 10/12/2026 (timestamp_osm_base 2026-12-10T16:02:33Z), verified_at riêng
+VERIFIED_W12 = "2026-12-10"
+OSM_POIS_W12 = [
+    # bún bò Huế, chè
+    ("node", 9850587987, "hue-bun-bo-di-gai", "food"),
+    ("node", 11127299205, "hue-bun-bo-quan-cam", "food"),
+    ("node", 4874131222, "hue-bun-bo-ba-nga", "food"),
+    ("node", 4326317004, "hue-bun-bo-kim-dong", "food"),
+    ("node", 12624712339, "hue-che-cam", "food"),
+    ("node", 12633494663, "hue-che-thanh", "food"),
+    ("node", 12620728401, "hue-che-nong-5kmh", "food"),
+    # bánh bèo, bánh canh, nem lụi, cơm hến, cà phê, món Huế, chay (tag culture Ancient Hue nhập tay, nguồn #tags)
+    ("node", 2628520035, "hue-banh-beo-ba-do", "food"),
+    ("node", 12622681012, "hue-banh-beo-o-thao", "food"),
+    ("node", 10304457911, "hue-banh-canh-nam-pho-thuy", "food"),
+    ("node", 14026565802, "hue-banh-canh-a-tai", "food"),
+    ("node", 12622692062, "hue-nem-lui-ku-hue", "food"),
+    ("node", 6766081687, "hue-nem-lui-ba-ty", "food"),
+    ("node", 12632050596, "hue-huong-com-hen", "food"),
+    ("node", 13412747802, "hue-com-hen-han-mac-tu", "food"),
+    ("node", 6305298885, "hue-cafe-muoi", "food"),
+    ("node", 6403425082, "hue-ca-phe-muoi-dang-thai-than", "food"),
+    ("node", 9185956823, "hue-di-nhien-tra-that", "food"),
+    ("node", 4388564794, "hue-ancient-hue-royal-cuisine", "food"),
+    ("node", 11260371137, "hue-bep-thi", "food"),
+    ("node", 6168926335, "hue-quan-chay-tinh", "food"),
+    ("node", 7114211887, "hue-my-chay", "food"),
+    # chỗ ở tầm trung, hostel/guesthouse, homestay, resort, gần ga Huế
+    ("node", 4196392989, "hue-thai-binh-2", "lodging"),
+    ("node", 6315935944, "hue-hong-thien-ruby", "lodging"),
+    ("node", 4510879990, "hue-tre-xanh", "lodging"),
+    ("node", 668713430, "hue-tran-ly", "lodging"),
+    ("node", 668605353, "hue-backpackers", "lodging"),
+    ("node", 4345407089, "hue-amy-hostel", "lodging"),
+    ("node", 5327180521, "hue-ibiza-guest-house", "lodging"),
+    ("node", 6260139487, "hue-maily-hostel", "lodging"),
+    ("node", 14369985833, "hue-ansora-homestay", "lodging"),
+    ("node", 11409097934, "hue-sahi-homestay", "lodging"),
+    ("node", 12386160201, "hue-hajime-homestay", "lodging"),
+    ("node", 697249882, "hue-pilgrimage-village", "lodging"),
+    ("node", 4401172306, "hue-huong-giang", "lodging"),
+    ("node", 13296620876, "hue-nha-nghi-hoang", "lodging"),
+    ("node", 6348001309, "hue-hoa-cuc-xanh", "lodging"),
+]
 ZONE_IDS = [1033694882, 1172668060, 1332926251, 1346325479, 1493416350]
 # Tên hiển thị (vi, en) khi OSM chỉ có tên Latin không dấu, thiếu name:en hoặc name:vi bất nhất. Chỉ thêm dấu/dịch tên,
 # không phải dữ kiện mới; tên gốc vẫn giữ trong osm_snapshot.json. Tên thương hiệu (Madam Thu, Loving Hut...) giữ nguyên.
@@ -67,6 +111,43 @@ NAMES = {
     "hue-la-residence": ("La Résidence Huế", "La Residence Hue"),
     "hue-silk-path": ("Khách sạn Silk Path Grand Huế", "Silk Path Grand Hue Hotel"),
     "hue-senna": ("Khách sạn Senna Huế", "Senna Hue Hotel"),
+    "hue-bun-bo-di-gai": ("Dì Gái Bún Bò Huế", "Di Gai Hue Beef Noodle Soup"),
+    "hue-bun-bo-quan-cam": ("Quán Cẩm - Bún Bò Huế", "Cam Hue Beef Noodle Soup"),
+    "hue-bun-bo-ba-nga": ("Bún bò bà Nga", "Bun Bo Mrs Nga"),
+    "hue-bun-bo-kim-dong": ("Bún bò Huế Kim Đồng", "Kim Dong Hue Beef Noodle Soup"),
+    "hue-che-cam": ("Chè Cầm", "Che Cam Sweet Soup"),
+    "hue-che-thanh": ("Chè Thanh", "Che Thanh Sweet Soup"),
+    "hue-che-nong-5kmh": ("Cà phê Chè nóng 5km/h", "5km/h Hot Sweet Soup & Coffee"),
+    "hue-banh-beo-ba-do": ("Bánh Bèo Nậm Lọc Bà Đỏ", "Ba Do Banh Beo Nam Loc"),
+    "hue-banh-beo-o-thao": ("Bánh Bèo O Thảo", "O Thao Banh Beo"),
+    "hue-banh-canh-nam-pho-thuy": ("Bánh canh Nam Phổ Thúy", "Thuy Nam Pho Noodle Soup"),
+    "hue-banh-canh-a-tai": ("Bánh canh cá lóc A Tài", "A Tai Snakehead Fish Noodle Soup"),
+    "hue-nem-lui-ku-hue": ("Nem lụi Ku Huế", "Ku Hue Lemongrass Pork Skewers"),
+    "hue-nem-lui-ba-ty": ("Nem lụi Ba Ty", "Ba Ty Lemongrass Pork Skewers"),
+    "hue-huong-com-hen": ("Hương Cơm Hến", "Huong Clam Rice"),
+    "hue-com-hen-han-mac-tu": ("Cơm hến 05 Hàn Mặc Tử", "Clam Rice 05 Han Mac Tu"),
+    "hue-cafe-muoi": ("Cafe Muối", "Salted coffee"),
+    "hue-ca-phe-muoi-dang-thai-than": ("Cà phê muối", "Salt coffee cafe"),
+    "hue-di-nhien-tra-that": ("Di Nhiên Trà Thất", "Di Nhien Tea House"),
+    "hue-ancient-hue-royal-cuisine": ("Ancient Hue Royal Gellery Cuisine", "Ancient Hue Royal Gellery Cuisine"),
+    "hue-bep-thi": ("Bếp Thị", "Thi's Kitchen"),
+    "hue-quan-chay-tinh": ("Quán Chay Tinh", "Tinh Vegetarian Restaurant"),
+    "hue-my-chay": ("My Chay", "My Chay vegan sandwich"),
+    "hue-thai-binh-2": ("Khách sạn Thai Binh 2", "Thai Binh 2 Hotel"),
+    "hue-hong-thien-ruby": ("Khách sạn Hong Thien Ruby", "Hong Thien Ruby Hotel"),
+    "hue-tre-xanh": ("Khách sạn Tre Xanh", "Bamboo Green Hotel"),
+    "hue-tran-ly": ("Khách sạn Tran Ly", "Tran Ly Hotel"),
+    "hue-backpackers": ("Hue Backpackers", "Hue Backpackers"),
+    "hue-amy-hostel": ("Amy Hostel Hue", "Amy Hostel Hue"),
+    "hue-ibiza-guest-house": ("Ibiza Guest House", "Ibiza Guest House"),
+    "hue-maily-hostel": ("MaiLy Hostel", "MaiLy Hostel"),
+    "hue-ansora-homestay": ("Ansora Homestay", "Ansora Homestay"),
+    "hue-sahi-homestay": ("Sahi Homestay Retreat", "Sahi Homestay Retreat"),
+    "hue-hajime-homestay": ("Hajime Homestay Huế", "Hajime Homestay Hue"),
+    "hue-pilgrimage-village": ("Pilgrimage Village", "Pilgrimage Village"),
+    "hue-huong-giang": ("Huong Giang Hotel Resort & Spa", "Huong Giang Hotel Resort & Spa"),
+    "hue-nha-nghi-hoang": ("Nhà Nghỉ Hoàng", "Hoang Guesthouse"),
+    "hue-hoa-cuc-xanh": ("Khách sạn mini Hoa Cuc Xanh", "Hoa Cuc Xanh Mini Hotel"),
 }
 ZONE_NAMES = {1493416350: "Bộ đội Biên phòng"}  # OSM name = "Vietnamese Border Guard"
 
@@ -86,7 +167,8 @@ def prepare(snapshot: Path):
         row = POI(poi_id=pid, destination_id="hue", name_vi=vi, name_en=en, category="attraction",
                   lat=lat, lon=lon, source_url=f"{WIKI}#{anchor}", license="CC-BY-SA-4.0", verified_at=VERIFIED)
         rows.append(row.model_dump())
-    for kind, eid, pid, category in OSM_POIS:
+    for kind, eid, pid, category, verified in ([(*p, VERIFIED) for p in OSM_POIS]
+                                                + [(*p, VERIFIED_W12) for p in OSM_POIS_W12]):
         e = elements[kind, eid]
         tags = e["tags"]
         if kind == "node":
@@ -103,7 +185,7 @@ def prepare(snapshot: Path):
         row = POI(poi_id=pid, destination_id="hue", name_vi=name_vi,
                   name_en=name_en, category=category, lat=location["lat"], lon=location["lon"],
                   opening_hours=tags.get("opening_hours"), tags=labels,
-                  source_url=f"https://www.openstreetmap.org/{kind}/{eid}", license="ODbL-1.0", verified_at=VERIFIED)
+                  source_url=f"https://www.openstreetmap.org/{kind}/{eid}", license="ODbL-1.0", verified_at=verified)
         rows.append(row.model_dump())
         keep = {k: v for k, v in e.items() if k in ("type", "id", "lat", "lon", "center", "bounds", "geometry")}
         keep["tags"] = {k: v for k, v in tags.items() if k in (
@@ -129,7 +211,7 @@ def prepare(snapshot: Path):
     OUT.mkdir(parents=True, exist_ok=True)
     for row in rows:
         provenance.append({"record_id": row["poi_id"], "source_url": row["source_url"], "license": row["license"],
-                           "verified_at": VERIFIED, "attribution": "Wikivoyage contributors" if row["license"] ==
+                           "verified_at": row["verified_at"], "attribution": "Wikivoyage contributors" if row["license"] ==
                            "CC-BY-SA-4.0" else "OpenStreetMap contributors"})
         row["tags"] = json.dumps(row["tags"], ensure_ascii=False)
     provenance.extend({k: p[k] for k in ("source_url", "license", "verified_at")} |

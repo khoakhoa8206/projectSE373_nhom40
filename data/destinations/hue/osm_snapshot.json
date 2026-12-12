@@ -1550,6 +1550,402 @@
         "landuse": "military",
         "name": "Vietnamese Border Guard"
       }
+    },
+    {
+      "type": "node",
+      "id": 9850587987,
+      "lat": 16.469715,
+      "lon": 107.595502,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Dì Gái Bún Bò Huế"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11127299205,
+      "lat": 16.4699163,
+      "lon": 107.5932697,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Quán Cẩm - Bún Bò Huế"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4874131222,
+      "lat": 16.4779185,
+      "lon": 107.5832122,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bún bò bà Nga",
+        "name:en": "Bun Bo Mrs Nga"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4326317004,
+      "lat": 16.4608966,
+      "lon": 107.596775,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Bún bò Huế Kim Đồng"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12624712339,
+      "lat": 16.4746333,
+      "lon": 107.5953934,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Chè Cầm"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12633494663,
+      "lat": 16.476711,
+      "lon": 107.582452,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Chè Thanh",
+        "opening_hours": "Mo-Su 16:00+"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12620728401,
+      "lat": 16.4559186,
+      "lon": 107.5809333,
+      "tags": {
+        "amenity": "cafe",
+        "diet:vegan": "yes",
+        "name": "Ca Phe Che Nong “5km/h” (sesame desserts and coffee)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2628520035,
+      "lat": 16.4823051,
+      "lon": 107.5892512,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh Bèo Nậm Lọc Bà Đỏ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12622681012,
+      "lat": 16.4764913,
+      "lon": 107.581178,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh Bèo O Thảo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10304457911,
+      "lat": 16.4649762,
+      "lon": 107.5891501,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh canh Nam Phổ Thúy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14026565802,
+      "lat": 16.4662838,
+      "lon": 107.5954754,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bánh canh cá lóc A Tài",
+        "opening_hours": "Mo-Su 15:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12622692062,
+      "lat": 16.4756153,
+      "lon": 107.5822085,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nem lụi Ku Huế"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6766081687,
+      "lat": 16.4802402,
+      "lon": 107.5831313,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Nem Lui Ba Ty"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12632050596,
+      "lat": 16.4748117,
+      "lon": 107.5954102,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Hương Cơm Hến"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13412747802,
+      "lat": 16.4743228,
+      "lon": 107.5957707,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Com Hen 05 Han Mac Tu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6305298885,
+      "lat": 16.462752,
+      "lon": 107.5988923,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Cafe Muối",
+        "name:en": "Salted coffee",
+        "opening_hours": "Mo-Su 06:30-11:15, 14:00-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6403425082,
+      "lat": 16.471122,
+      "lon": 107.5729027,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Cà phê muối",
+        "name:en": "Salt coffee cafe",
+        "opening_hours": "Mo-Su 06:30-22:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9185956823,
+      "lat": 16.4660617,
+      "lon": 107.5720949,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Di Nhiên Trà Thất",
+        "opening_hours": "Mo-Su 09:00-21:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4388564794,
+      "lat": 16.4627169,
+      "lon": 107.5627879,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Ancient Hue Royal Gellery Cuisine",
+        "name:en": "Ancient Hue Royal Gellery Cuisine",
+        "name:vi": "Ancient Hue Royal Gellery Cuisine",
+        "opening_hours": "Mo-Su 08:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11260371137,
+      "lat": 16.4692812,
+      "lon": 107.5956716,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Bếp Thị",
+        "name:en": "Thi's Kitchen",
+        "opening_hours": "Su-Sa 10:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6168926335,
+      "lat": 16.4686656,
+      "lon": 107.5969034,
+      "tags": {
+        "amenity": "restaurant",
+        "diet:vegetarian": "only",
+        "name": "Quán Chay Tinh"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7114211887,
+      "lat": 16.450299,
+      "lon": 107.5826418,
+      "tags": {
+        "amenity": "fast_food",
+        "diet:vegan": "yes",
+        "diet:vegetarian": "only",
+        "name": "My Chay",
+        "name:en": "My Chay vegan sandwich",
+        "name:vi": "Banh Mi Chay Vegetarian Bread"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4196392989,
+      "lat": 16.4655319,
+      "lon": 107.5908676,
+      "tags": {
+        "name": "Thai Binh 2",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6315935944,
+      "lat": 16.469426,
+      "lon": 107.596362,
+      "tags": {
+        "name": "Hong Thien Ruby Hotel",
+        "name:en": "Hong Thien Ruby Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4510879990,
+      "lat": 16.4638576,
+      "lon": 107.5943077,
+      "tags": {
+        "name": "Tre Xanh **",
+        "name:en": "Bamboo Green Hotel **",
+        "opening_hours": "24/7",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 668713430,
+      "lat": 16.4704922,
+      "lon": 107.5945042,
+      "tags": {
+        "name": "Tran Ly",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 668605353,
+      "lat": 16.469621,
+      "lon": 107.5941586,
+      "tags": {
+        "name": "Hue Backpackers",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4345407089,
+      "lat": 16.4715829,
+      "lon": 107.595608,
+      "tags": {
+        "name": "Amy Hostel Hue",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5327180521,
+      "lat": 16.4687891,
+      "lon": 107.5967069,
+      "tags": {
+        "name": "Ibiza Guest House",
+        "name:en": "ibiza guest house",
+        "opening_hours": "24/7",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6260139487,
+      "lat": 16.4696845,
+      "lon": 107.5961721,
+      "tags": {
+        "name": "MaiLy Hostel",
+        "opening_hours": "24/7",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14369985833,
+      "lat": 16.4669049,
+      "lon": 107.5599395,
+      "tags": {
+        "name": "Ansora Homestay",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11409097934,
+      "lat": 16.4523125,
+      "lon": 107.5648117,
+      "tags": {
+        "name": "Sahi Homestay Retreat",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12386160201,
+      "lat": 16.4388401,
+      "lon": 107.5782853,
+      "tags": {
+        "name": "Hajime Homestay Hue",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 697249882,
+      "lat": 16.4250786,
+      "lon": 107.5794609,
+      "tags": {
+        "name": "Pilgrimage Village",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4401172306,
+      "lat": 16.471645,
+      "lon": 107.5942339,
+      "tags": {
+        "name": "Huong Giang Hotel Resort & Spa",
+        "name:vi": "Huong Giang Hotel Resort & Spa",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13296620876,
+      "lat": 16.4568879,
+      "lon": 107.5777129,
+      "tags": {
+        "name": "Nhà Nghỉ Hoàng",
+        "tourism": "guest_house"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6348001309,
+      "lat": 16.4607128,
+      "lon": 107.5877886,
+      "tags": {
+        "name": "Hoa Cuc Xanh Mini Hotel",
+        "tourism": "hotel"
+      }
     }
   ]
 }
