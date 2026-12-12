@@ -13,6 +13,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import Depends, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agent.db import repo
@@ -31,6 +32,7 @@ if not HAS_LLM:
     server.REVIEW = False  # 3 reviewer UC-06 cần LLM thật, planner giả không review được
 
 IMAGES = Path(__file__).resolve().parents[1] / "data/destinations/hue/poi_images.csv"
+WEB_DIST = Path(__file__).resolve().parents[1] / "web/dist"
 DETAILS = IMAGES.with_name("poi_details.csv")  # địa chỉ, giá tham khảo, giới thiệu ngắn: chỉ để hiển thị, mỗi dòng 1 nguồn
 # Quán ăn không có bài KB riêng: giới thiệu món chính theo tên quán (bài món ăn trong KB có poi_id rỗng)
 DISH_DOCS = (("bún bò", "hue-bun-bo-hue"), ("hến", "hue-com-hen"), ("bánh bèo", "hue-banh-beo"))
@@ -356,3 +358,7 @@ def by_line(text: str, claims: list[dict]) -> list[dict]:
         rest[i] = rest[i].replace(needle, "\0", 1)
         lines[i]["claims"].append(claim)
     return lines
+
+
+if WEB_DIST.is_dir():  # bản build: 1 cổng cho cả web và API. Đặt cuối file để mọi route /api khớp trước
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
