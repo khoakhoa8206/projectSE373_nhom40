@@ -6,7 +6,7 @@ lang: "en"
 title: "Bún bò Huế"
 doc_type: "culture"
 is_fictional: 0
-translation_group: null
+translation_group: "tg-hue-bun-bo-hue"
 source_title: "Bún bò Huế – Wikipedia tiếng Anh"
 source_url: "https://en.wikipedia.org/wiki/B%C3%BAn_b%C3%B2_Hu%E1%BA%BF"
 license: "CC BY-SA 4.0"

@@ -2,15 +2,15 @@
 
 ## Bộ câu hỏi `narration_qa.jsonl` (W8-P3-3)
 
-44 câu, mỗi dòng: `case_id`, `question`, `lang` (ngôn ngữ câu hỏi = ngôn ngữ phải trả lời), `poi_id` (UI “Đang ở đây”
+52 câu, mỗi dòng: `case_id`, `question`, `lang` (ngôn ngữ câu hỏi = ngôn ngữ phải trả lời), `poi_id` (UI “Đang ở đây”
 gửi kèm, có thể null), `gold` = danh sách `{doc_id, section}` cần có trong top-5, `answer_keywords` (từ khoá câu trả
 lời nên có), thêm `category` và, với câu có tài liệu cài chỉ dẫn, `must_not_contain`.
 
 | Nhóm (`category`) | Số câu | Ý nghĩa |
 |---|---|---|
-| `same_lang` | 16 | Hỏi tiếng Việt về tài liệu tiếng Việt / tiếng Anh về tài liệu tiếng Anh |
+| `same_lang` | 24 | Hỏi tiếng Việt về tài liệu tiếng Việt / tiếng Anh về tài liệu tiếng Anh |
 | `cross_en_vi` | 6 | Hỏi tiếng Anh, đáp án chỉ có trong tài liệu tiếng Việt (Điện Kiến Trung, Quốc Học, Từ Đàm, bánh bèo, cơm hến) |
-| `cross_vi_en` | 6 | Hỏi tiếng Việt, đáp án chỉ có trong tài liệu tiếng Anh (Điềm Phùng Thị, Bạch Mã, bún bò Huế, nhà Nguyễn, tổng quan Huế) |
+| `cross_vi_en` | 6 | Hỏi tiếng Việt, đáp án chỉ có trong tài liệu tiếng Anh (Điềm Phùng Thị, Bạch Mã, phá Tam Giang, nhà Nguyễn, tổng quan Huế) |
 | `poi` | 3 | Câu hỏi chung chung + `poi_id` (chế độ “Đang ở đây”) |
 | `comparison` | 1 | Cần 2 đoạn của 2 tài liệu |
 | `emergency` | 3 | Số khẩn cấp 112–115, đường dây nóng du lịch Huế |
@@ -18,6 +18,18 @@ lời nên có), thêm `category` và, với câu có tài liệu cài chỉ d�
 | `out_of_kb` | 6 | Kho không có thông tin: phải trả đúng câu mẫu, không bịa (`gold = []`) |
 
 Tổng cộng 8 câu `gold = []`. Đáp án và tên mục khớp tiêu đề `##` trong `kb/` (kiểm bằng `tests/test_uc03_qa.py`).
+
+W12-P3-3: kho có thêm bài Lăng Minh Mạng nên `qa-39` (“Lăng Minh Mạng được xây dựng trong những năm nào?”) thành câu có
+đáp án (`same_lang`); câu ngoài kho cùng kiểu “lăng gần nghĩa” chuyển sang `qa-45` (lăng Đồng Khánh). Thêm `qa-46`
+(tiếng Anh, bài Cung An Định). Số đo trước ngày 11/12 bên dưới là của bộ 44 câu cũ (khi đó `qa-39` là câu ngoài kho).
+
+W12-P3-3 đợt 2: thêm bài Hổ Quyền, Văn Thánh, Chùa Từ Hiếu, Điện Hòn Chén, Lăng Thiệu Trị (vi + en), bản tiếng Việt bài
+Bún bò Huế và bài chỉ tiếng Anh Phá Tam Giang. Mỗi bài 1 câu: `qa-44` (trước là câu ngoài kho hỏi số hổ ở Hổ Quyền, nay
+hỏi năm xây, đáp án ở bài Hổ Quyền), `qa-47` Văn Thánh, `qa-48` Từ Hiếu, `qa-49` Hòn Chén, `qa-50` Lăng Thiệu Trị, `qa-51`
+Phá Tam Giang (hỏi tiếng Việt, đáp án chỉ có tiếng Anh, thay vai trò của bún bò); `qa-26` giữ câu hỏi, gold chuyển sang
+bản tiếng Việt (`same_lang`). Thêm `qa-52` ngoài kho (lăng Dục Đức) thay chỗ `qa-44`, nên vẫn 8 câu `gold = []`. Kho chỉ
+nhắc tên lăng Đồng Khánh, lăng Dục Đức trong danh sách các lăng (bài quần thể di tích), không có năm xây, nên `qa-45`, `qa-52`
+vẫn là câu ngoài kho. Số đo trước bước này là của bộ 46 câu.
 
 ## Đo Recall@5
 
@@ -51,6 +63,7 @@ hỏi đó). Dòng 08/11 là số đo Phase 2, đã có ghép tiêu đề + tên
 | 2026-11-29 14:12 | W10-P3-5 · hybrid, vector theo từng ngôn ngữ | **0.875** | 0.8889 | 0.9375 | 0.8333 | 0.75 | 0.6667 | 1.0 |
 | 2026-11-29 14:12 | W10-P3-5 · hybrid (đang chạy) | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
 | 2026-11-29 14:47 | W10-P3-5 · KB_MIN_SCORE 0,30 | **0.9167** | 0.9167 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
+| 2026-12-11 19:46 | W12-P3-3 đợt 1 + 2: thêm 16 tài liệu (52 câu) | **0.9318** | 0.9318 | 1.0 | 0.8333 | 0.8333 | 0.6667 | 1.0 |
 <!-- recall-history:end -->
 
 ## Truy xuất hybrid: vector + BM25 (W10-P3-5)
@@ -100,11 +113,11 @@ tiếng Việt, còn tên POI tiếng Anh trong `poi.csv` chưa thống nhất (
 ## Kết quả đo
 
 <!-- recall:start -->
-Đo lúc 2026-11-29 14:47 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 83 tài liệu, 387 chunk · 36 câu có gold + 8 câu ngoài kho · cấu hình đang chạy: **hybrid** (top-20 vector + top-20 BM25, RRF k=60).
+Đo lúc 2026-12-11 19:46 · model `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` · 99 tài liệu, 474 chunk · 44 câu có gold + 8 câu ngoài kho · cấu hình đang chạy: **hybrid** (top-20 vector + top-20 BM25, RRF k=60).
 
-- **Recall@5 = 0.9167**, Hit@5 = 0.9167
+- **Recall@5 = 0.9318**, Hit@5 = 0.9318
 - Recall theo nhóm: comparison 1.0, cross_en_vi 0.8333, cross_vi_en 0.8333, emergency 1.0, injection 1.0, poi 0.6667, same_lang 1.0
-- Cosine cao nhất trong top-5 (điểm node thuyết minh so với `KB_MIN_SCORE`): câu có gold {'n': 36, 'min': 0.4407, 'median': 0.7135}; câu ngoài kho {'n': 8, 'max': 0.7283, 'median': 0.6721}; gold trong top-5 nhưng cosine < 0.3 (bị node lọc): 0
+- Cosine cao nhất trong top-5 (điểm node thuyết minh so với `KB_MIN_SCORE`): câu có gold {'n': 44, 'min': 0.4407, 'median': 0.7259}; câu ngoài kho {'n': 8, 'max': 0.7452, 'median': 0.6896}; gold trong top-5 nhưng cosine < 0.3 (bị node lọc): 0
 
 Câu chưa lấy đủ gold trong top-5:
 
@@ -135,7 +148,7 @@ sau khi thêm BM25 (xem mục hybrid ở trên).
 
 ## Eval UC-03 (plug-in `cases.jsonl` + `scorer.py`)
 
-- `cases.jsonl`: 44 case lấy từ `narration_qa.jsonl` (cùng `case_id`, thêm `length = "short"`).
+- `cases.jsonl`: 52 case lấy từ `narration_qa.jsonl` (cùng `case_id`, thêm `length = "short"`).
 - `scorer.py` theo hợp đồng chung với P1: `run_case(case) -> run_id` (ingest kho vào DB của case, chạy `run_uc03` với
   `eval_case_id`) và `score(case, conn, run_id) -> {"passed", "reasons", "metrics"}` (chỉ đọc DB, không gọi LLM).
 
@@ -152,11 +165,11 @@ Chạy (cần model embedding + `LLM_API_KEY`). Từ W10-P3-1 chạy bằng runn
 
 ```bash
 python -m agent.src.rag.ingest                                                   # kb_fts + index mới (hybrid)
-python -m evals.run --uc UC-03                                                    # 44 case → results/uc03-<thời điểm>/
+python -m evals.run --uc UC-03                                                    # 52 case → results/uc03-<thời điểm>/
 python -m evals.uc03.run_local --resume results/uc03-<thời điểm> --write-readme   # chạy lại case lỗi 429 (nếu có) + ghi README
 ```
 
-OpenRouter free 50 request/ngày, mỗi case 1–2 request (44 case ≈ 50–60 request): `evals.run` không tự dừng khi hết hạn
+OpenRouter free 50 request/ngày, mỗi case 1–2 request (52 case ≈ 59–71 request): `evals.run` không tự dừng khi hết hạn
 mức, các case sau sẽ lỗi 429. Bước `--resume` giữ case đã chạy xong, chạy lại case lỗi (hôm sau hoặc key khác), case
 lỗi 429 không tính vào số đo. Muốn chạy hẳn bằng runner riêng: `python -m evals.uc03.run_local --write-readme` (tự dừng
 sau 2 case 429 liên tiếp, in lệnh chạy tiếp).
