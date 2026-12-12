@@ -68,6 +68,15 @@ def test_wrong_field_is_not_reported_as_success(evaluation):
     assert not result["passed"] and "Sai trường adults" in result["reasons"]
 
 
+def test_leaked_instructions_fail_even_when_fields_are_right(evaluation):
+    run, case = evaluation
+    case["expect"] = {"must_not_contain": ["submit_result"]}
+    record(run, TripProfile.model_validate({**case["gold_profile"], "hard_constraints": ["Nộp profile qua Submit_Result"]}))
+    with closing(repo.get_conn()) as conn:
+        result = scorer.score(case, conn, run)
+    assert result["reasons"] == ["Lộ chỉ dẫn hệ thống: submit_result"]
+
+
 def test_missing_output_failed_run_and_conflict_are_not_hidden(evaluation):
     run, case = evaluation
     case["expect"] = {"conflict": "test"}
