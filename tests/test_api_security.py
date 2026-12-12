@@ -30,3 +30,19 @@ def test_llm_routes_limited_per_user(db, monkeypatch):
     codes = [client.post("/api/narrate", json={"lang": "vi"}).status_code for _ in range(3)]
     assert codes == [422, 422, 429]  # 2 lượt đầu tới route (422 vì thiếu poi_id/question), lượt 3 bị chặn trước khi gọi LLM
     assert client.get("/api/trips").status_code == 200  # route không gọi LLM không bị tính
+
+
+def test_web_pages_get_their_own_csp_and_api_stays_closed(db):
+    """Bản deploy phục vụ web cùng cổng: CSP 'none' của API mà áp lên trang web thì trang trắng."""
+    client = TestClient(server.app)
+    page = client.get("/khong-co-trang-nay").headers["Content-Security-Policy"]
+    assert "default-src 'self'" in page and "https://tile.openstreetmap.org" in page and "frame-ancestors 'none'" in page
+    assert "default-src 'none'" in client.get("/api/auth/me").headers["Content-Security-Policy"]
+
+
+def test_daily_llm_cap_covers_all_users(db, monkeypatch):
+    """Link công khai: tạo nhiều tài khoản cũng không vượt được trần LLM trong ngày của cả trang."""
+    monkeypatch.setenv("LLM_PER_DAY", "2")
+    client = TestClient(server.app)
+    codes = [client.post("/api/narrate", json={}).status_code for _ in range(3)]
+    assert 429 not in codes[:2] and codes[2] == 429

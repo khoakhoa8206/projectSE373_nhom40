@@ -76,6 +76,12 @@ SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",  # API chỉ trả JSON/SSE
     "Cache-Control": "no-store",
 }
+# Bản deploy: API phục vụ luôn web/dist (fullstack/api.py) nên trang web cần CSP riêng; ngoài cùng origin chỉ có tile bản đồ
+WEB_HEADERS = SECURITY_HEADERS | {
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data: https://tile.openstreetmap.org; font-src 'self' data:; "
+                               "style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "Cache-Control": "no-cache",
+}
 
 
 def rate_limit(key: str, limit: int, window_s: int):
@@ -98,13 +104,15 @@ async def guard(request: Request, call_next):
         who = request.session.get("user_id") or (request.client.host if request.client else "?")
         try:
             rate_limit(f"llm:{who}", LLM_PER_HOUR, 3600)
+            if per_day := int(os.environ.get("LLM_PER_DAY", "0")):  # trần cho cả trang khi link công khai; 0 = không đặt
+                rate_limit("llm:all", per_day, 86400)
         except HTTPException as error:
             response = JSONResponse({"detail": error.detail}, 429, headers=error.headers)
         else:
             response = await call_next(request)
     else:
         response = await call_next(request)
-    response.headers.update(SECURITY_HEADERS)
+    response.headers.update(SECURITY_HEADERS if request.url.path.startswith("/api/") else WEB_HEADERS)
     return response
 
 

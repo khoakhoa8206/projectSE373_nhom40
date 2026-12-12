@@ -6,7 +6,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[Tiếng Việt](README.md) · Course project, SE373 (Agentic AI), team of four
+**[Live demo](https://hue-tourguide-agent-production.up.railway.app)** · [Tiếng Việt](README.md) · Course project, SE373 (Agentic AI), team of four
 
 Describe a trip to Huế, Vietnam in plain language. The agent asks for what is missing, plans each day on a map, has three reviewer
 agents check the plan, then **stops for the user's approval**. Opening hours, ticket prices, weather and travel times come from
@@ -65,7 +65,7 @@ Measured with a real model (`deepseek-flash`) on 12 December 2026, same model fo
 
 Both rounds used a 94-place dataset. The current one has 92 places and the full suite has not been rerun on it.
 Raw results: [results/](results). Failure analysis, in Vietnamese: [results/regression.md](results/regression.md).
-The repository also has 1,077 Python tests and 26 web tests, which need no API key.
+The repository also has 1,079 Python tests and 26 web tests, which need no API key.
 
 ## Run it
 
@@ -82,6 +82,8 @@ python run.py                        # http://localhost:5173
 ```
 
 The interface switches between Vietnamese and English. Without a key the app still opens, with a stub planner.
+
+To deploy, build the `Dockerfile`: one container, one port, data in `/data`, at least 1 GB of RAM.
 
 ## Team
 

@@ -6,7 +6,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
+**[Dùng thử](https://hue-tourguide-agent-production.up.railway.app)** · [English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
 
 Kể chuyến đi bằng lời, hệ thống hỏi phần còn thiếu, lập lịch theo ngày trên bản đồ, cho 3 agent soát lại rồi **dừng để bạn
 duyệt**. Mọi giờ mở cửa, giá vé, thời tiết, quãng đường đều lấy từ tool có nguồn; phần chưa có nguồn được ghi "chưa xác minh",
@@ -57,11 +57,22 @@ lịch trình do planner giả tạo, thuyết minh và nhật ký báo cần ke
 ngày và ngân sách → xem lịch, tab *Review*, *Kiểm chứng*, *Trace* → *Duyệt*. Thời tiết giả lập có dữ liệu 01/11–31/12/2026.
 Tắt `run.py` lúc lịch đang chờ duyệt rồi bật lại: vẫn duyệt tiếp được từ đúng chỗ dừng.
 
+## Deploy
+
+Một container, một cổng; cần máy từ 1 GB RAM (đo 685 MB lúc lập lịch) và một ổ đĩa gắn vào `/data`.
+
+```bash
+docker build -t codo-guide .
+docker run -d --restart unless-stopped -p 8000:8000 -v codo-data:/data --env-file .env codo-guide
+```
+
+Chi tiết và biến môi trường: [docs/deploy.md](docs/deploy.md).
+
 ## Kiểm thử và đo
 
 | Lệnh | Việc |
 |---|---|
-| `ruff check . && pytest -q` | Lint + 1077 test Python (không cần key, không cần mạng) |
+| `ruff check . && pytest -q` | Lint + 1079 test Python (không cần key, không cần mạng) |
 | `cd web && npm run build && npm test` | Kiểm kiểu, build PWA, 26 test |
 | `python -m evals.run --all --name thu1` | Đo mọi UC bằng model thật (cần key) → `results/thu1/`; một UC: `--uc UC-02` |
 | `python scripts/scan_coords.py` | Tìm toạ độ chính xác lọt vào trace, log, kết quả (phải là 0) |

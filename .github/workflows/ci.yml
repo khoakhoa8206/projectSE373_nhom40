@@ -18,6 +18,27 @@ jobs:
       - run: pytest -q
       - run: python scripts/scan_coords.py  # 0 toạ độ chính xác trong trace/log/kết quả eval đã commit
 
+  docker:  # image deploy build được, chạy được và giữ dữ liệu qua lần khởi động lại
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t codo .
+      - name: Chạy thử với 1 GB RAM
+        run: |
+          up() { for _ in $(seq 60); do curl -sf -o /dev/null localhost:8000/ && return; sleep 2; done; docker logs app; exit 1; }
+          docker run -d --name app -m 1g -p 8000:8000 -v codo-data:/data codo
+          up
+          curl -sf localhost:8000/ | grep -q 'id="root"'
+          test "$(curl -sf localhost:8000/api/ui/catalog | python3 -c 'import json,sys; print(len(json.load(sys.stdin)))')" = 92
+          user='{"display_name":"CI","email":"ci@example.com","password":"ci-12345678","preferred_lang":"vi"}'
+          curl -sf -H 'content-type: application/json' -d "$user" localhost:8000/api/auth/register
+          docker exec app python -c "from agent.src.rag.retriever import get_embedder; print(len(get_embedder()(['Ngọ Môn'])[0]))"
+          echo "RAM đỉnh: $(($(docker exec app cat /sys/fs/cgroup/memory.peak) / 1048576)) MB"
+          time docker stop app
+          docker start app && up
+          curl -sf -H 'content-type: application/json' -d "$user" localhost:8000/api/auth/register && exit 1
+          curl -sf -H 'content-type: application/json' -d '{"email":"ci@example.com","password":"ci-12345678"}' localhost:8000/api/auth/login
+
   gitleaks:  # chặn lộ key: quét toàn bộ lịch sử Git
     runs-on: ubuntu-latest
     steps:
