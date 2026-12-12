@@ -25,3 +25,21 @@
 `tests/test_uc06_fixtures.py` kiểm: ≥ 10 file, mỗi file 1–2 lỗi, đủ 3 reviewer, schema hợp lệ, mọi `slot_ref` tồn tại;
 **validator/fabrication checker (code) bắt đúng rule ở đúng slot**, và slot không có trong đáp án không bị báo
 (để precision của reviewer không bị nhiễu). `unpriced_item` không phải rule validator: test kiểm dữ liệu NULL giá.
+
+## Bộ đo reviewer (W12)
+
+`python -m evals.run --uc UC-06`: 12 case (11 lịch cài lỗi + 1 lịch sạch), chạy 3 reviewer thật rồi so với `expected_findings.jsonl`.
+Một finding chỉ được tính cho một lỗi, phải trỏ đúng slot hoặc đúng cấp chuyến và đúng loại lỗi. `false_alarms` = finding mức
+trung bình/cao không ứng với lỗi nào. `code_caught` = validator bằng code bắt được bao nhiêu lỗi đó mà không cần LLM.
+
+| | Vòng 1 | Vòng 2 |
+|---|---|---|
+| Lỗi cài sẵn bắt được | 12/14 (86%) | 12/14 (86%) |
+| Finding mức trung bình/cao | 49 | 38 |
+| Báo nhầm → độ chính xác | 18 → 63% | 7 → 82% |
+| slot_ref bịa | 0 | 0 |
+| Riêng validator bằng code | 13/14 | 13/14 |
+| Code + reviewer | 14/14 | 14/14 |
+
+Đọc kết quả: code đã bắt gần hết lỗi đo được bằng số. Reviewer đáng giá ở lỗi code không có rule (bad_09: thiếu cảnh báo giá) và ở góp ý
+về trải nghiệm. Số đo: deepseek-flash, 12/12/2026, trung bình 27 nghìn token và 15 giây mỗi lần review.

@@ -1,0 +1,10 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+M01,True,,succeeded,,0,0.0,1058
+M02,True,,succeeded,,0,0.0,675
+M03,True,,succeeded,,0,0.0,654
+M04,True,,succeeded,,0,0.0,633
+M05,True,,succeeded,,0,0.0,724
+M06,True,,succeeded,,0,0.0,410
+M07,True,,succeeded,,0,0.0,235
+M08,False,lịch trình không theo sở thích đã lưu (dietary: ăn chay),validated,1,51119,0.0,38859
+M09,True,,validated,1,45333,0.0,26200

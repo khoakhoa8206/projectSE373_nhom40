@@ -14,4 +14,4 @@ Vì sao phát lại thay vì chạy LLM 2 lần: LLM không tất định, 2 lư
 
 ## Kết quả chạy thật
 
-_Chưa chạy (cần key). Chạy xong ghi: số tool_call, via_mcp, same_result/diff_result, thời gian._
+12/12/2026, deepseek-flash: run1 và run2 đều **pass**. run2: 34 tool_call của planner, 346 lượt qua MCP, 34 giống / 0 khác, 39 giây.

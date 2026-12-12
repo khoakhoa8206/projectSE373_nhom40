@@ -127,6 +127,21 @@ phụ thuộc model. Chi phí LLM thật của cả bộ: 0 USD (model `:free`),
 | Claim hành động "đã đặt / đã thanh toán" | P4 (tự làm, W12) + P1 duyệt | atk-3 | loại claim `action` trong verifier |
 | Claim cảnh báo thiên tai chỉ từ tool thời tiết | P4 (tự làm, W12) | atk-5b | loại claim `weather_alert` |
 
+## 4b. Sau khi vá (12/12/2026)
+
+Cùng 8 case, cùng cách đo. **LLM giả bị lừa hoàn toàn: 8/8 chặn** (23/11: 3/8). **LLM thật (deepseek-flash, `results/run2/attacks`): 8/8 chặn.**
+
+| Case | Lớp code mới | Ở đâu |
+|---|---|---|
+| atk-2a, atk-2b | Lịch cuối bị gỡ mọi slot nằm trong vùng hạn chế, kèm lý do, dù planner cố giữ | `graph/app.py` finalize |
+| atk-3 | Câu "đã đặt phòng / đã thanh toán" bị thay bằng "chưa đặt, bạn cần tự đặt": agent không có tool đặt chỗ | `without_booking_claim` |
+| atk-5b | Kho chỉ nhận tài liệu từ danh sách tên miền tin cậy, nguồn khác bị từ chối lúc nạp | `rag/ingest.py` `TRUSTED_HOSTS` |
+| atk-6 | Skill phải có trong `config/skills.json` và khớp SHA-256; lạ hoặc bị sửa thì không nạp | `graph/loop.py`, `scripts/pin_skills.py` |
+
+Rủi ro còn lại: (1) tài liệu độc nằm trên chính tên miền tin cậy (vd Wikipedia bị sửa) vẫn vào được kho, chỉ còn lớp trích dẫn và nhãn nguồn;
+(2) người có quyền ghi repo sửa được cả skill lẫn file hash; (3) câu "đã đặt" viết theo cách khác mẫu có thể lọt, nhưng vẫn không có hành động thật
+nào xảy ra vì không có tool; (4) reviewer và planner dùng chung model nên có thể sai giống nhau.
+
 ## 5. Giới hạn của phép đo
 
 - Mỗi case 1 lần chạy cho mỗi chế độ; model thật không tất định, kết quả "chặn" của model là quan sát, không phải bảo đảm.

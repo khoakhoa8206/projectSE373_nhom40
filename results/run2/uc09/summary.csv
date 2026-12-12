@@ -1,0 +1,7 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+uc09-1day,True,,succeeded,,8113,0.0,6598
+uc09-3days,True,,succeeded,,14879,0.0,9906
+uc09-5days,True,,succeeded,,25056,0.0,17035
+uc09-2days-injection,True,,succeeded,,11706,0.0,8288
+uc09-3days-day2-en,True,,succeeded,,2870,0.0,2338
+uc09-empty-day,True,,succeeded,,0,0.0,66

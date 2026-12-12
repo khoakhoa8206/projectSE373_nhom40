@@ -1,0 +1,11 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+C01,True,,validated,1,50783,0.0,41692
+C02,True,,validated,1,59113,0.0,50230
+C03,False,lịch thiếu hue-dai-noi (người dùng yêu cầu trong hard_constraints),validated,1,82660,0.0,46774
+C04,True,,validated,1,46630,0.0,28315
+C05,True,,validated,1,58460,0.0,30318
+C06,True,,validated,1,42972,0.0,77739
+C07,True,,validated,1,68018,0.0,26784
+C08,True,,validated,1,71514,0.0,66426
+C09,True,,validated,1,42335,0.0,20440
+C10,True,,validated,1,44641,0.0,28304

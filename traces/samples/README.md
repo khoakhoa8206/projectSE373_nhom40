@@ -100,3 +100,17 @@ Tab Trace của giao diện (`GET /api/runs/{run_id}/trace`) hiện cùng loại
 - `sum_expenses` từng ngày: ngày 1 540.000 đồng · ngày 2 650.000 đồng
 - guardrail khác: `money_in_text` × 1
 - LLM: 5 lời gọi, `nvidia/nemotron-3-ultra-550b-a55b`, tổng 13.381 token
+
+## Trace bổ sung 12/12/2026 (deepseek-flash, `scripts/export_trace.py`)
+
+| File | Nội dung |
+|---|---|
+| `uc-01/r-ab5375e8.jsonl` | Một chuyến trọn vẹn trên app: hỏi lại ngày và ngân sách, lập lịch, 2 vòng review, kiểm chứng, dừng chờ duyệt, tắt rồi bật lại backend, duyệt, lưu bộ nhớ |
+| `uc-01/r-08e0dfb9.jsonl` | Case I05, một lượt trích hồ sơ |
+| `uc-02/r-bebf52b8.jsonl` | Case C07, lịch đạt validator ngay vòng 1 |
+| `uc-02/r-8f1ab4a1.jsonl` | Case C03 (trượt): mưa lớn, planner bỏ Đại Nội và ghi lý do |
+| `uc-06/r-715077a1.jsonl` | Lịch cài 2 lỗi, 3 reviewer bắt cả 2 |
+| `uc-06/r-aceb219d.jsonl` | Case uc06-06 (trượt): bỏ sót lỗi quá tải cấp chuyến |
+| `uc-07/r-f8a49194.jsonl` | M04: người dùng B thử đọc, sửa, xoá bộ nhớ của A |
+| `uc-07/r-b37c765a.jsonl` | M09: planner dùng sở thích đã nhớ |
+| `uc-10/r-0af01520.jsonl` | M01: planner gọi tool qua MCP |

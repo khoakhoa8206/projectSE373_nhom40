@@ -10,8 +10,10 @@ import sys
 from contextlib import closing
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from agent.src.obs.trace import COORD_PAIR, is_precise
+
 KEY = re.compile(r'"(lat|lon|lng|latitude|longitude)"\s*:\s*(-?\d+\.\d{3,})')
-PAIR = re.compile(r"(-?\d{1,3}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})")  # "16.4698, 107.5786", GeoJSON [107.5786, 16.4698]
 FILES = ("traces/**/*.jsonl", "results/**/*.jsonl", "results/**/*.csv", "docs/evidence/**/*.json", "**/*.log")
 SKIP_DIRS = {".venv", "node_modules", ".git", "data"}
 ALLOWED_TABLES = {"pois", "restricted_zones"}
@@ -20,8 +22,7 @@ COORD_COLUMNS = {"lat", "lon", "lng", "latitude", "longitude"}
 
 def scan_text(text):
     found = [m.group(0) for m in KEY.finditer(text)]
-    # cặp số < 1 (điểm số, xác suất) không phải toạ độ
-    return found + [m.group(0) for m in PAIR.finditer(text) if min(abs(float(m[1])), abs(float(m[2]))) >= 1]
+    return found + [m.group(0) for m in COORD_PAIR.finditer(text) if is_precise(m)]
 
 
 def scan_files(root="."):

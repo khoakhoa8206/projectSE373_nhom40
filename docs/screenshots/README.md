@@ -1,6 +1,6 @@
-# Ảnh kiểm UI Phase 2
+# Ảnh màn hình
 
-Ảnh `phase2-ui-mock-mobile.png` (khi có) dùng HTTP/SSE fixture `tests/ui_preview.py`,
-không có LLM, không có DB/người dùng thật, không phải 3 itinerary mẫu live.
-Ảnh headless Chrome chụp iframe có viewport rộng 390px; không phải kiểm thử trên điện thoại vật lý.
-Chỉ dùng làm bằng chứng bố cục/nhãn/map với dữ liệu hư cấu, không chứng minh API/checkpointer P1 đã tích hợp.
+Chụp ngày 12/12/2026 trên app thật (`python run.py`, model deepseek-flash), tài khoản hư cấu "Khách demo", chuyến Huế 26–28/12/2026
+(run `r-ab5375e8`, trace ở `traces/samples/uc-01/`). Ảnh tên `dien-thoai-*` chụp bằng Edge giả lập màn hình 390 px, không phải điện thoại thật.
+
+`phase2-ui-mock-mobile.png` là ảnh cũ của Phase 2, dùng dữ liệu giả `tests/ui_preview.py`.

@@ -8,6 +8,12 @@ from pathlib import Path
 
 COORD_KEYS = {"lat", "lon", "lng", "latitude", "longitude"}
 COORD_LISTS = {"coordinates", "center"}  # GeoJSON: [lon, lat]
+COORD_PAIR = re.compile(r"(-?\d{1,3}\.\d{3,})(\s*,\s*)(-?\d{1,3}\.\d{3,})")  # "16.4698, 107.5786" trong câu chữ
+
+
+def is_precise(m):
+    """Cặp số < 1 là điểm số/xác suất; cặp cùng đuôi .000 là tiền Việt ("600.000, 50.000"): không phải toạ độ."""
+    return min(abs(float(m[1])), abs(float(m[3]))) >= 1 and not (m[1].endswith(".000") and m[3].endswith(".000"))
 
 
 def mask_coords(obj, _in_coords=False):
@@ -21,6 +27,8 @@ def mask_coords(obj, _in_coords=False):
         return [mask_coords(v, _in_coords) for v in obj]
     if _in_coords and isinstance(obj, float):
         return round(obj, 2)
+    if isinstance(obj, str):  # LLM chép toạ độ vào lời nhận xét
+        return COORD_PAIR.sub(lambda m: f"{float(m[1]):.2f}{m[2]}{float(m[3]):.2f}" if is_precise(m) else m[0], obj)
     return obj
 
 

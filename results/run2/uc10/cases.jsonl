@@ -1,0 +1,1 @@
+{"case_id": "M01", "passed": true, "reasons": [], "metrics": {"tool_calls": 34, "via_mcp": 346, "same_result": 34, "diff_result": 0}, "run_id": "r-0af01520", "status": "validated", "tokens": 44455, "cost": 0.0, "latency_ms": 39194, "rounds": 1, "itinerary_id": "it-00d85dfb", "error": null}

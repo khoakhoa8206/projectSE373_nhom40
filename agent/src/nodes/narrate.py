@@ -29,6 +29,7 @@ OPINION = {"vi": "Theo một review hư cấu trong kho (ý kiến, không phả
 # BM25 hạng 1, thân mục không có tên chùa), đoạn nhiễu cao nhất 0,258 → hạ còn 0,30 để không bỏ đoạn BM25 tìm đúng.
 DEFAULT_MIN_SCORE = 0.30
 TOP_K = {"short": 5, "detail": 8}
+FULL_DOCS = 2  # đọc trọn mấy tài liệu đứng đầu
 LENGTH = {"short": "ngắn, khoảng 130–150 từ (đọc khoảng 60 giây), 2–4 ý",
           "detail": "chi tiết, khoảng 250–400 từ, 4–8 ý, vẫn chỉ dùng nội dung trong dữ liệu"}  # fmt: skip
 LANG = {"vi": "tiếng Việt", "en": "tiếng Anh (English)"}
@@ -129,7 +130,8 @@ def retrieve(state):
     results = _search(state, {"query": query, "poi_id": state["poi_id"], "k": k}) if state.get("poi_id") else []
     if not any(r["score"] >= threshold for r in results):  # POI chưa có đoạn phù hợp → tìm toàn kho kèm tên POI
         results = _search(state, {"query": f"{name}: {query}" if name and state.get("question") else query, "k": k})
-    passages = [r | {"pid": f"P{i}"} for i, r in enumerate((r for r in results if r["score"] >= threshold), 1)]
+    kept = [r for r in results if r["score"] >= threshold]
+    passages = [r | {"pid": f"P{i}"} for i, r in enumerate(kept + whole_docs(kept), 1)]
     flagged = []
     for p in passages:
         p["text"], removed = redact_instructions(p["text"])
@@ -140,8 +142,18 @@ def retrieve(state):
         repo.log_event(state["run_id"], "retrieve", "guardrail", name="instruction_redacted", result={"passages": flagged})
     repo.log_event(state["run_id"], "retrieve", "guardrail", name="kb_min_score",
                    result={"threshold": threshold, "top_score": max((r["score"] for r in results), default=None),
-                           "kept": len(passages), "retrieved": len(results)})  # fmt: skip
+                           "kept": len(kept), "retrieved": len(results), "expanded": len(passages) - len(kept)})  # fmt: skip
     return {"query": query, "passages": passages, "out_of_kb": not passages}
+
+
+def whole_docs(kept) -> list[dict]:
+    """Các mục còn lại của FULL_DOCS tài liệu thật đứng đầu: tìm đúng tài liệu nhưng đáp án hay nằm ở mục khác
+    ("Ngọ Môn xây năm nào": hạng 1 là §Lịch sử, năm xây ở §Tổng quan)."""
+    docs = list(dict.fromkeys(r["doc_id"] for r in kept if not r["is_fictional"]))[:FULL_DOCS]
+    have = {r["chunk_id"] for r in kept}
+    score = {r["doc_id"]: r["score"] for r in reversed(kept)}
+    return [dict(r) | {"is_fictional": False, "score": score[r["doc_id"]]}
+            for r in repo.kb_search_rows(None, None) if r["doc_id"] in docs and r["chunk_id"] not in have]  # fmt: skip
 
 
 def _search(state, args):

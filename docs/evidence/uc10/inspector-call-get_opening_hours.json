@@ -1,0 +1,25 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"poi_id\": \"hue-dai-noi\",\n  \"date\": \"2026-12-26\",\n  \"opening_hours\": \"Mo-Su 07:00-17:00\",\n  \"open_intervals\": [\n    [\n      420,\n      1020\n    ]\n  ],\n  \"hours_status\": \"verified\",\n  \"closed\": false,\n  \"source_url\": \"https://en.wikivoyage.org/w/index.php?title=Hue&oldid=5384053#Imperial_Citadel\",\n  \"license\": \"CC-BY-SA-4.0\",\n  \"verified_at\": \"2026-10-25\"\n}"
+    }
+  ],
+  "structuredContent": {
+    "poi_id": "hue-dai-noi",
+    "date": "2026-12-26",
+    "opening_hours": "Mo-Su 07:00-17:00",
+    "open_intervals": [
+      [
+        420,
+        1020
+      ]
+    ],
+    "hours_status": "verified",
+    "closed": false,
+    "source_url": "https://en.wikivoyage.org/w/index.php?title=Hue&oldid=5384053#Imperial_Citadel",
+    "license": "CC-BY-SA-4.0",
+    "verified_at": "2026-10-25"
+  },
+  "isError": false
+}

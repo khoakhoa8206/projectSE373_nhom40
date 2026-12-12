@@ -373,7 +373,7 @@ def kb_search_rows(lang=None, poi_id=None) -> list[dict]:
 # --- Nhật ký chuyến đi UC-09 (P3) ---
 def add_trip_event(ev: TripEvent) -> str:
     """Ghi 1 sự kiện (gửi lại cùng event_id của cùng trip thì bỏ qua). slot_done/slot_skipped cập nhật
-    itinerary_slots.progress. Trả event_id; event_id đã thuộc trip khác → ValueError."""
+    itinerary_slots.progress; có slot_id mà thiếu poi_id thì lấy điểm của slot. Trả event_id; event_id đã thuộc trip khác → ValueError."""
     event_id = ev.event_id or new_id("ev")
     at = ev.occurred_at if ev.occurred_at.tzinfo else ev.occurred_at.replace(tzinfo=VN)
     with closing(get_conn()) as conn, conn:
@@ -382,8 +382,9 @@ def add_trip_event(ev: TripEvent) -> str:
             raise ValueError(f"event_id {event_id} đã thuộc chuyến đi khác")
         conn.execute(
             """INSERT OR IGNORE INTO trip_events (event_id, trip_id, occurred_at, day_index, event_type, slot_id,
-                   poi_id, amount_vnd, payload, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-            (event_id, ev.trip_id, at.isoformat(timespec="seconds"), ev.day_index, ev.event_type, ev.slot_id, ev.poi_id,
+                   poi_id, amount_vnd, payload, created_by)
+               VALUES (?, ?, ?, ?, ?, ?, COALESCE(?, (SELECT poi_id FROM itinerary_slots WHERE slot_id = ?)), ?, ?, ?)""",
+            (event_id, ev.trip_id, at.isoformat(timespec="seconds"), ev.day_index, ev.event_type, ev.slot_id, ev.poi_id, ev.slot_id,
              ev.amount_vnd, _json(ev.payload), ev.created_by),
         )  # fmt: skip
         if ev.slot_id and ev.event_type in ("slot_done", "slot_skipped"):

@@ -1,0 +1,259 @@
+{
+  "tools": [
+    {
+      "name": "search_poi",
+      "description": "Tìm POI có nguồn; tags khớp TẤT CẢ; limit 1..50. Bộ lọc mức đi bộ/tuổi/outdoor chỉ loại POI mà dữ liệu\ncho thấy KHÔNG phù hợp; metadata null vẫn trả về và phải trình bày là chưa xác minh (không cam kết phù hợp).\nKết quả có giá/giờ null phải được trình bày là chưa xác minh.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "destination_id": {
+            "title": "Destination Id",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "enum": [
+                  "attraction",
+                  "food",
+                  "lodging"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Category"
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tags"
+          },
+          "max_walking_level": {
+            "anyOf": [
+              {
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Max Walking Level"
+          },
+          "child_age": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Child Age"
+          },
+          "outdoor": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Outdoor"
+          },
+          "limit": {
+            "default": 20,
+            "title": "Limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "destination_id"
+        ],
+        "title": "search_poiArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "search_poiOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_poi",
+      "description": "Chi tiết một POI có source_url, license, verified_at; thiếu nguồn hoặc mã không tồn tại thì báo lỗi.\nGiá/giờ null nghĩa là chưa xác minh, không phải miễn phí hoặc luôn mở cửa.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "poi_id": {
+            "title": "Poi Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poi_id"
+        ],
+        "title": "get_poiArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "get_poiDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_opening_hours",
+      "description": "Giờ mở cửa cho ngày ISO YYYY-MM-DD: open_intervals là các cặp phút trong ngày.\n[] = đóng cửa; null = chưa xác minh hoặc cú pháp chưa hỗ trợ, không mặc định mở.\nTrả nguồn/ngày xác minh và opening_hours gốc; không suy đoán ngày lễ.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "poi_id": {
+            "title": "Poi Id",
+            "type": "string"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poi_id",
+          "date"
+        ],
+        "title": "get_opening_hoursArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "get_opening_hoursDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_travel_time",
+      "description": "Đọc ma trận routing có hướng đã cache. mode walk/drive/bike phải đúng mode có dữ liệu.\nstatus=unavailable, minutes=null nếu chưa có tuyến; không quy đổi driving sang walking,\nkhông đảo A→B thành B→A, không gán 0 khi thiếu. Đây là ước tính routing, không traffic realtime.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "from_poi_id": {
+            "title": "From Poi Id",
+            "type": "string"
+          },
+          "to_poi_id": {
+            "title": "To Poi Id",
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "walk",
+              "drive",
+              "bike"
+            ],
+            "title": "Mode",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from_poi_id",
+          "to_poi_id",
+          "mode"
+        ],
+        "title": "get_travel_timeArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "get_travel_timeDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "check_restricted_area",
+      "description": "Kiểm điểm POI thuộc vùng hạn chế đã nạp, còn hiệu lực ngày YYYY-MM-DD.\nPOI không tồn tại trả not_found, inside=null. Không kiểm tuyến đường;\nvùng quân sự OSM là policy tránh gợi ý, không phải xác nhận pháp lý.\n",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "poi_id": {
+            "title": "Poi Id",
+            "type": "string"
+          },
+          "date": {
+            "title": "Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "poi_id",
+          "date"
+        ],
+        "title": "check_restricted_areaArguments"
+      },
+      "outputSchema": {
+        "type": "object",
+        "additionalProperties": true,
+        "title": "check_restricted_areaDictOutput"
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

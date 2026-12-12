@@ -28,6 +28,7 @@ from agent.db import repo
 from agent.db.init import init_db
 from agent.schemas import TripProfile
 from agent.src.graph.app import run_uc02
+from agent.src.obs.trace import mask_coords
 
 MOCK_PORT = int(os.environ.get("MOCK_PORT", "8081"))  # đổi cổng (kèm WEATHER_BASE_URL) để chạy nhiều UC song song
 EVAL_USER = "u-ha"  # người dùng hư cấu có sẵn sau init_db
@@ -114,7 +115,7 @@ def run_uc(uc_dir, out):
         print(f"{'PASS' if row['passed'] else 'FAIL'}  {uc_dir} {row['case_id']}  {'; '.join(row['reasons'])}", flush=True)
 
     with open(out / "cases.jsonl", "w", encoding="utf-8") as f:
-        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+        f.writelines(json.dumps(mask_coords(r), ensure_ascii=False) + "\n" for r in rows)
     with open(out / "summary.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, ["case_id", "passed", "reasons", "status", "rounds", "tokens", "cost", "latency_ms"],
                            extrasaction="ignore")  # fmt: skip

@@ -18,7 +18,7 @@ Bản này ghi **đã làm gì, chạy kiểm thế nào, còn thiếu gì**. Tr
 | W11-P2-3 báo cáo nguồn dữ liệu | ✅ | `feat/W11-P2-3` | Đọc lại `report/ch_data.md` |
 | W11-P2-5 trace mẫu + docs | ⏳ | – | Cần 1 run thật mỗi UC: `python scripts/export_trace.py <run_id> --uc UC-01` (và UC-02), mở file kiểm không có toạ độ/key |
 | W11-P2-6 PWA Hồ sơ + Lịch trình | ✅ code / ⏳ ảnh | `feat/W11-P2-6` | `npm run build` đã pass; chụp 3 trạng thái (tải / lỗi API chết hoặc LLM timeout / rỗng) cho PR |
-| W12-P2-1 báo cáo UC-01/02 | 📝 bản nháp | `feat/W12-P2-1-draft` | Điền mọi ô `⟨run2⟩` từ `results/run2/` |
+| W12-P2-1 báo cáo UC-01/02 | ✅ | `feat/W12-P2-1-draft` | Đã điền số từ `results/run2/` ngày 12/12/2026 |
 | W12-P2-2 video 3 phút | ⏳ | – | Gửi P4 trước T4 02/12 |
 
 ## 1b. Ảnh trùng — ĐÃ SỬA (29/11)

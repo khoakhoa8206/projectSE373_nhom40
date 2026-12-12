@@ -1,0 +1,4 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+ctx-budget-change,True,,succeeded,,6782,0.0,7208
+ctx-child-pace,True,,succeeded,,11155,0.0,8842
+ctx-people-dates-change,True,,succeeded,,5954,0.0,5765

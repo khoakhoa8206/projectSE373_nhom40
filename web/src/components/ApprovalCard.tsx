@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import type { Decision, InterruptPayload, MemoryItem } from "../api";
 import { t } from "../i18n";
+import { interest } from "../ui";
 import "./components.css";
 
 type Submit = (decision: Decision, response: unknown) => void;
@@ -92,7 +93,7 @@ function MemorySave({ items, onSubmit, busy }: { items: MemoryItem[]; onSubmit: 
           <li key={m.key}>
             <label>
               <input type="checkbox" checked={keep.has(m.key)} onChange={() => toggle(m.key)} />
-              {m.value}
+              {interest(m.value)}
               {m.sensitivity === "sensitive" && <span className="tag warn">{t("nhạy cảm, chỉ lưu khi bạn chọn", "sensitive, saved only if you tick it")}</span>}
             </label>
           </li>

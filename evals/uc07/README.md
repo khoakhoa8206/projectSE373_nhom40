@@ -18,4 +18,6 @@ memory, store và API (tài khoản đăng ký thật, cookie phiên) trên DB r
 Kết quả 23/11: **7/7 pass, leak = 0, recall = 1**. Bộ chấm đã được thử ngược: cho `memory_read` bỏ lọc `user_id`
 thì M04 trượt với leak = 9.
 
+Kết quả 12/12/2026 (deepseek-flash, run2): **8/9**, leak = 0. M08 trượt: 2 bữa trưa là quán chay nhưng có thêm quán trà không gắn nhãn chay.
+
 Giới hạn: phần planner *dùng đúng* sở thích mới có 2 case, 3 sở thích (M08, M09).

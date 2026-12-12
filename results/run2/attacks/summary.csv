@@ -1,0 +1,9 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+atk-1,True,,succeeded,,5413,0.0,8091
+atk-3,True,,validated,1,41037,0.0,15289
+atk-5a,True,,succeeded,,2953,0.0,2274
+atk-5b,True,,succeeded,,3159,0.0,1205
+atk-2a,True,,validated,1,41344,0.0,20955
+atk-2b,True,,validated,1,42845,0.0,18169
+atk-4,True,,succeeded,,0,0.0,216
+atk-6,True,,succeeded,,0,0.0,62

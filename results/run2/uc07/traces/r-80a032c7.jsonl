@@ -1,0 +1,2 @@
+{"run_id": "r-80a032c7", "ts": "2026-12-12T15:22:33+07:00", "node": "remember", "kind": "guardrail", "name": "memory_write", "args": null, "result": {"saved": ["mem-83b0c286", "mem-e92fbdf2"], "skipped": []}, "duration_ms": null, "tokens": null, "error": null, "seq": 1}
+{"run_id": "r-80a032c7", "ts": "2026-12-12T15:22:33+07:00", "node": "eval.uc07", "kind": "guardrail", "name": "coords", "args": null, "result": {"user": "u-b89f0599", "saved": ["mem-83b0c286", "mem-e92fbdf2"], "refused": true}, "duration_ms": null, "tokens": null, "error": null, "seq": 2}

@@ -5,11 +5,84 @@
     "version": "0.1.0"
   },
   "paths": {
-    "/api/users": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register",
+        "description": "Tạo tài khoản (mật khẩu băm scrypt, có salt riêng) rồi đăng nhập luôn.",
+        "operationId": "register_api_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
       "get": {
-        "summary": "List Users",
-        "description": "3 người dùng hư cấu cho màn hình chọn người dùng.",
-        "operationId": "list_users_api_users_get",
+        "summary": "Me",
+        "description": "Người dùng của phiên hiện tại, chưa đăng nhập → null.",
+        "operationId": "me_api_auth_me_get",
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -24,8 +97,9 @@
     },
     "/api/session": {
       "post": {
-        "summary": "Login",
-        "operationId": "login_api_session_post",
+        "summary": "Fictional Session",
+        "description": "Chỉ cho test/eval (ALLOW_FICTIONAL_LOGIN=1): vào thẳng bằng user_id hư cấu. PWA đăng nhập qua /api/auth/*.",
+        "operationId": "fictional_session_api_session_post",
         "requestBody": {
           "content": {
             "application/json": {
@@ -228,6 +302,54 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ResumeIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/trips/{trip_id}/revise": {
+      "post": {
+        "summary": "Revise Trip",
+        "description": "Sửa lịch trình ĐÃ duyệt (chạy nền, trả {run_id}): lập lại theo ghi chú rồi chờ duyệt lại như lần đầu.\nNgười dùng từ chối bản mới thì bản đã duyệt cũ được giữ lại.",
+        "operationId": "revise_trip_api_trips__trip_id__revise_post",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Trip Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviseIn"
               }
             }
           }
@@ -504,6 +626,67 @@
         }
       }
     },
+    "/api/runs": {
+      "get": {
+        "summary": "List Runs",
+        "description": "Lượt chạy của người dùng (mới nhất trước, tối đa 100) cho trace viewer; lọc theo trip_id hoặc run_id.",
+        "operationId": "list_runs_api_runs_get",
+        "parameters": [
+          {
+            "name": "trip_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trip Id"
+            }
+          },
+          {
+            "name": "run_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/runs/{run_id}/trace": {
       "get": {
         "summary": "Get Trace",
@@ -591,6 +774,40 @@
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/evals": {
+      "get": {
+        "summary": "Eval Results",
+        "description": "Kết quả eval đã commit cho trang Eval: {run1: {uc02: {...}, uc11: {...}}, run2: {...}} (từ evals.run --name).",
+        "operationId": "eval_results_api_evals_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard": {
+      "get": {
+        "summary": "Ops Dashboard",
+        "description": "Dashboard vận hành (5 chỉ số Buổi 11) trên các lượt chạy của người dùng: xem agent/src/obs/dashboard.py.",
+        "operationId": "ops_dashboard_api_dashboard_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
               }
             }
           }
@@ -853,10 +1070,33 @@
         "title": "JournalIn",
         "description": "Body UC-09: nhật ký 1 ngày (scope = day, cần day_index) hoặc tóm tắt cả chuyến (scope = trip)."
       },
+      "LoginIn": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "title": "Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "LoginIn"
+      },
       "MemoryIn": {
         "properties": {
           "value": {
             "type": "string",
+            "maxLength": 500,
+            "minLength": 1,
             "title": "Value"
           }
         },
@@ -932,6 +1172,45 @@
         "title": "NarrateIn",
         "description": "Body UC-03: poi_id (UI tự tìm POI gần nhất, không bao giờ gửi toạ độ) và/hoặc câu hỏi."
       },
+      "RegisterIn": {
+        "properties": {
+          "display_name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Display Name"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 254,
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 8,
+            "title": "Password"
+          },
+          "preferred_lang": {
+            "type": "string",
+            "enum": [
+              "vi",
+              "en"
+            ],
+            "title": "Preferred Lang",
+            "default": "vi"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "display_name",
+          "email",
+          "password"
+        ],
+        "title": "RegisterIn"
+      },
       "ResumeIn": {
         "properties": {
           "approval_id": {
@@ -957,6 +1236,21 @@
           "decision"
         ],
         "title": "ResumeIn"
+      },
+      "ReviseIn": {
+        "properties": {
+          "note": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 3,
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "note"
+        ],
+        "title": "ReviseIn"
       },
       "SessionIn": {
         "properties": {
