@@ -65,19 +65,20 @@ button.link { padding: 0; border: 0; background: none; color: var(--brand-dark);
 summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 6px; }
 
 .top { position: sticky; top: 0; z-index: 900; background: rgb(255 255 255 / .86); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.6) blur(14px); -webkit-backdrop-filter: saturate(1.6) blur(14px); }
-.top-row { display: flex; align-items: center; gap: 24px; height: 68px; }
+.top-row { display: flex; align-items: center; gap: 14px; height: 68px; }
 .logo { font-weight: 800; font-size: 1.25rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .logo span { color: var(--brand); }
-.nav-main { display: flex; gap: 18px; flex: 1; white-space: nowrap; }
-.nav-main a { position: relative; color: var(--ink); text-decoration: none; padding: 22px 0; font-size: .95rem; }
+.nav-main { display: flex; gap: 11px; flex: 1; white-space: nowrap; }
+.nav-main a { position: relative; color: var(--ink); text-decoration: none; padding: 22px 0; font-size: .86rem; }
 .nav-main a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--brand); transform: scaleX(0); transition: transform .25s var(--ease); }
 .nav-main a:hover::after { transform: scaleX(.5); }
-@media (max-width: 1440px) { .top-row { gap: 14px; } .nav-main { gap: 13px; } .nav-main a { font-size: .86rem; } }
 .nav-main a[aria-current="page"]::after { transform: scaleX(1); }
 .nav-main a:hover { color: var(--brand-dark); }
 .nav-main a[aria-current="page"] { font-weight: 600; }
-.account { margin-left: auto; display: flex; align-items: center; gap: 12px; white-space: nowrap; font-size: .92rem; }
+.account { margin-left: auto; display: flex; align-items: center; gap: 10px; min-width: 0; white-space: nowrap; font-size: .86rem; }
+.account span { overflow: hidden; text-overflow: ellipsis; }
 .top-row > button.primary { margin-left: auto; white-space: nowrap; }
+.top-row button { flex: none; }
 .lang-switch { margin-left: auto; display: flex; align-items: center; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
 .lang-switch > .ico { margin: 0 2px 0 9px; color: var(--muted); }
 .lang-switch button { border-radius: var(--r-pill) !important; padding: 6px 10px; border: 0; border-radius: 0; background: transparent; color: var(--muted); font-size: .82rem; font-weight: 700; box-shadow: none !important; }
@@ -278,6 +279,9 @@ main > * { animation: page-in .35s var(--ease) both; }
 .about { margin-bottom: 14px; }
 .facts { position: sticky; top: 88px; display: grid; gap: 8px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
 .facts-price { font-size: 1.2rem; font-weight: 700; margin: 0; }
+.poi-facts { margin: 0; display: grid; gap: 8px; }
+.poi-facts dt { font-size: .85rem; color: var(--muted); }
+.poi-facts dd { margin: 0; }
 .nearby { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 24px; }
 .nearby li { display: flex; justify-content: space-between; gap: 8px; }
 
@@ -395,7 +399,7 @@ blockquote { margin: 6px 0 0; padding-left: 10px; border-left: 3px solid var(--l
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } .hero-plane { display: none; } .reveal { opacity: 1; transform: none; } }
 
-@media (max-width: 1120px) {
+@media (max-width: 1140px) {
   .nav-main { display: none; }
   .nav-bottom { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(62px, 1fr); overflow-x: auto; scrollbar-width: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; background: rgb(255 255 255 / .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   .nav-bottom a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 6px; text-align: center; font-size: .68rem; line-height: 1.25; color: var(--muted); text-decoration: none; }

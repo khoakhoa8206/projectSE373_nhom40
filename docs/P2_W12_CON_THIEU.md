@@ -1,6 +1,8 @@
 # W12-P2-3: những gì còn thiếu, cần bổ sung
 
-Cập nhật 12/12/2026 sau khi gộp. Hiện có 94 POI (42 điểm tham quan, 32 quán ăn, 20 chỗ ở). Ticket yêu cầu 15 → 45 điểm tham quan: đã thêm 27, còn 3 điểm chưa thêm (mục 4).
+> Mục 1–3 đã được thay bằng [CHECKLIST_DU_LIEU_WEB.md](CHECKLIST_DU_LIEU_WEB.md) (cập nhật 12/12/2026). Mục 4–5 vẫn còn hiệu lực.
+
+Cập nhật 12/12/2026 sau khi gộp. Hiện có 92 POI (42 điểm tham quan, 30 quán ăn, 20 chỗ ở). Ticket yêu cầu 15 → 45 điểm tham quan: đã thêm 27, còn 3 điểm chưa thêm (mục 4).
 
 Nguyên tắc chung: không có nguồn thì để trống, không điền số ước đoán và không lấy ảnh không rõ giấy phép.
 

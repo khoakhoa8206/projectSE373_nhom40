@@ -38,24 +38,29 @@ def wait_port(port):
 procs = [subprocess.Popen([sys.executable, "-m", "uvicorn", "mocks.mock_weather.app:app", "--port", "8081", "--log-level", "warning"])]
 try:
     wait_port(8081)
-    if not Path(os.environ["DB_PATH"]).exists():
+    first_run = not Path(os.environ["DB_PATH"]).exists()
+    if first_run:
         print("[run] Tạo dữ liệu demo lần đầu...")
         from agent.db.init import init_db
-        from scripts import load_destination
 
         init_db()
-        sys.argv = ["load_destination.py", "hue", "--complete"]
-        load_destination.main()
-        subprocess.run([sys.executable, "-m", "agent.src.rag.ingest"], check=True)
-        from fullstack import seed
-
-        seed.run()
     else:  # ponytail: DB tạo trước 18/11 chưa có bảng credentials; bỏ khi cả nhóm đã chạy run.py --reset
         from agent.db import repo
 
         repo.query("""CREATE TABLE IF NOT EXISTS credentials (
             user_id TEXT PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
             email TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL, created_at TEXT NOT NULL)""")
+    # Nạp lại mỗi lần chạy: cả hai bước đều upsert, không đụng chuyến đi/tài khoản. Trước đây chỉ nạp khi DB chưa có,
+    # nên máy đã từng chạy vẫn hiện bộ 30 địa điểm cũ sau khi pull dữ liệu mới.
+    from scripts import load_destination
+
+    sys.argv = ["load_destination.py", "hue", "--complete"]
+    load_destination.main()
+    subprocess.run([sys.executable, "-m", "agent.src.rag.ingest"], check=True)
+    if first_run:
+        from fullstack import seed
+
+        seed.run()
     procs.append(subprocess.Popen([sys.executable, "-m", "uvicorn", "fullstack.api:app", "--port", "8000", "--log-level", "warning"]))
     wait_port(8000)
     npm = shutil.which("npm") or "npm"

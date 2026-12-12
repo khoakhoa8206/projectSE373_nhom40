@@ -16,14 +16,16 @@ Lập manifest: 09/11/2026.
 
 | File | Nguồn | Giấy phép/quyền sử dụng | Ngày lấy hoặc tính theo tài liệu hiện có | Số bản ghi | Script tạo |
 |---|---|---|---|---|---|
-| poi.csv | OSM, Wikivoyage; nguồn giá theo từng trường trong sources_licenses.csv | ODbL-1.0 và CC-BY-SA-4.0 theo từng dòng; giá là dữ kiện trích dẫn | 25/10/2026 theo data/README.md; verified_at 2026-10-25; 37 POI W12-P4-3 verified_at 2026-12-10; 27 POI W12-P2-3 verified_at 2026-12-11 | 94 POI: 42 attraction, 32 food, 20 lodging | scripts/prepare_hue_data.py, scripts/add_attractions_w12.py; giờ, giá, tag nhập tay có nguồn bằng scripts/apply_verified_data_2811.py |
+| poi.csv | OSM, Wikivoyage; nguồn giá theo từng trường trong sources_licenses.csv | ODbL-1.0 và CC-BY-SA-4.0 theo từng dòng; giá là dữ kiện trích dẫn | 25/10/2026 theo data/README.md; verified_at 2026-10-25; 37 POI W12-P4-3 verified_at 2026-12-10; 27 POI W12-P2-3 verified_at 2026-12-11 | 92 POI: 42 attraction, 30 food, 20 lodging | scripts/prepare_hue_data.py, scripts/add_attractions_w12.py; giờ, giá, tag nhập tay có nguồn bằng scripts/apply_verified_data_2811.py; 12/12/2026 nhập tay thêm giờ của 10 quán ăn và 4 điểm tham quan |
 | restricted_zones.geojson | Polygon OSM landuse=military | ODbL-1.0 | 25/10/2026 theo data/README.md; verified_at 2026-10-25 | 5 Feature | scripts/prepare_hue_data.py |
 | osm_snapshot.json | Trích xuất tuyển chọn từ Overpass/OSM | ODbL-1.0 | 25/10/2026 theo data/README.md; 37 element W12-P4-3 tải 10/12/2026; 27 element W12-P2-3 tải 11/12/2026 | 95 element: 90 POI OSM và 5 vùng | scripts/prepare_hue_data.py, scripts/add_attractions_w12.py, từ dữ liệu Overpass tải trước |
-| travel_matrix.csv | OSRM, routing trên dữ liệu OSM | ODbL-1.0, dữ liệu dẫn xuất OSM | computed_at 2026-12-12T07:35:42+00:00 | 8836 cặp có hướng, mode drive | scripts/build_travel_matrix.py |
-| routing_provenance.json | Metadata lần lấy ma trận OSRM | Attribution OSM/OSRM; dữ liệu dẫn xuất OSM theo ODbL-1.0 | computed_at 2026-12-12T07:35:42+00:00 | 1 object; 94 sources, 94 destinations | scripts/build_travel_matrix.py |
-| poi_images.csv | Wikimedia Commons, tác giả và link từng ảnh | CC0, Public domain, CC BY, CC BY-SA theo từng dòng | retrieved_at từ 2026-11-09 đến 2026-12-11 theo từng dòng | 55 dòng ảnh POI cho web/public/poi | Chọn thủ công và scripts/fetch_attraction_images_w12.py; illustrative=1 là ảnh món minh hoạ cho 10 quán ăn; 12/12/2026 đã mở xem 19 ảnh điểm tham quan và đối chiếu tên, danh mục Commons |
+| travel_matrix.csv | OSRM, routing trên dữ liệu OSM | ODbL-1.0, dữ liệu dẫn xuất OSM | computed_at 2026-12-12T07:35:42+00:00 | 8464 cặp có hướng, mode drive | scripts/build_travel_matrix.py |
+| routing_provenance.json | Metadata lần lấy ma trận OSRM | Attribution OSM/OSRM; dữ liệu dẫn xuất OSM theo ODbL-1.0 | computed_at 2026-12-12T07:35:42+00:00 | 1 object; 92 sources, 92 destinations | scripts/build_travel_matrix.py |
+| poi_images.csv | Wikimedia Commons, Flickr (Hue Backpackers), tác giả và link từng ảnh | CC0, Public domain, CC BY, CC BY-SA theo từng dòng | retrieved_at từ 2026-11-09 đến 2026-12-12 theo từng dòng | 93 dòng ảnh POI cho web/public/poi | Chọn thủ công và scripts/fetch_attraction_images_w12.py; illustrative=1 là ảnh minh hoạ, không chụp tại chính nơi đó (30 quán ăn, 15 chỗ ở, Kinh thành), giao diện ghi rõ; 12/12/2026 chọn tay thêm 40 ảnh và đã mở xem 19 ảnh điểm tham quan và đối chiếu tên, danh mục Commons |
+| poi_details.csv | OSM, trang chính thức của quán/khách sạn, Vietnam Coracle, VinWonders, AEON Mall Huế, Vietnam Booking và các trang du lịch, Wikipedia tiếng Việt/Anh; nguồn theo từng dòng | Chỉ lấy dữ kiện, nhóm tự viết lại; dòng từ Wikipedia theo CC BY-SA 4.0, dòng từ OSM theo ODbL-1.0 | retrieved_at 2026-12-12 | 141 dòng: giới thiệu ngắn, địa chỉ, giá tham khảo, hạng sao, số phòng, website, lưu ý | Nhập tay; chỉ để hiển thị trên web, agent và validator không đọc |
 
 Thời điểm routing trên tương ứng 14:35:42 ngày 12/12/2026 tại Việt Nam (dựng lại cho 94 POI sau khi gộp, 0 cặp thiếu).
+12/12/2026 gỡ Di Nhiên Trà Thất (đã chuyển đi) và Quán Chay Thanh Liễu (OSM gỡ 22/11/2026): còn 92 POI, 8464 cặp (bỏ dòng của 2 quán, không gọi lại OSRM).
 Snapshot OSM có `timestamp_osm_base=2026-06-01T08:52:28Z` cho 31 element cũ; 37 element W12-P4-3 lấy từ
 `https://z.overpass-api.de/api/interpreter` với `timestamp_osm_base=2026-12-10T16:02:33Z` (file chỉ giữ một `osm3s`, là của lần cũ);
 không coi ngày tải là ngày bản đồ được cập nhật.
@@ -33,11 +35,12 @@ không coi ngày tải là ngày bản đồ được cập nhật.
 | File | SHA256 |
 |---|---|
 | osm_snapshot.json | 53a6d8710fa77b6ebd63b8a22a0da724df200669ed4609146748b309cca6875e |
-| poi_images.csv | 5b571d784be69b516a23160dd36f17eebc7e6e86d9e61438189db29f3ef83e4a |
-| poi.csv | 6ad8ff21ffd59e5716b4de0789848fd4f644de1619b33495a579d83e710d3ba6 |
+| poi_details.csv | b8da9da39a7300b0806ace9658404b692bedaa740584d94578da58c4e75a1e29 |
+| poi_images.csv | 9378085d3f459e78bb99c082acd40c727b9571334d61cb1f54e57a314fa57846 |
+| poi.csv | 4be86eae67bc2d8348066d3fa8b250bcf91586d8faa6ff961e81fe9737d7594a |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
-| routing_provenance.json | 71c4190bfd52768bc124a2bcfda2afe8d467f28c6c7ae03b73bf852560af827d |
-| travel_matrix.csv | b0dfcd442e23a61457f6ab0133474e3918f4a43c65d0acdcf5610022658f6733 |
+| routing_provenance.json | 9c38a987971c75a9b9810a5e262d08b5e1498a8d0557371df1046c65ed12d327 |
+| travel_matrix.csv | c2c083c159d6639c6d252a217b4e63b7182f9cf2483a4c88834181c685001300 |
 
 ## Nguồn và attribution
 
@@ -62,8 +65,8 @@ nghĩa có quyền tái sử dụng toàn bài báo.
 
 ## Chất lượng và giới hạn
 
-- Checker hiện báo 94 POI hợp lệ; 41 POI chưa có giờ (7 điểm tham quan, 17 quán ăn, 17 chỗ ở), 55 POI chưa có giá
-  (3 điểm tham quan, 32 quán ăn, 20 chỗ ở).
+- Checker hiện báo 92 POI hợp lệ; 27 POI chưa có giờ (3 điểm tham quan, 7 quán ăn, 17 chỗ ở; web hiện giờ mặc định 09:00-22:00 kèm nhãn chưa xác minh, dữ liệu vẫn để trống), 53 POI chưa có giá
+  (3 điểm tham quan, 30 quán ăn, 20 chỗ ở).
 - Các giá chưa biết giữ NULL, không coi là miễn phí.
 - Mọi giờ, giá nhập tay có dòng nguồn trong sources_licenses.csv; không dùng số liệu từ Google Maps hay Foody.
 - Thiếu giá khiến tổng chi phí chuyến đi có thể chưa đầy đủ.

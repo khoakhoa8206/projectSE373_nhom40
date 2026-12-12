@@ -119,7 +119,7 @@ export function CreditsPage({ pois }: { pois: Poi[] }) {
   return (
     <div className="wrap page">
       <h1>{t("Nguồn ảnh và giấy phép", "Photo credits and licences")}</h1>
-      <p className="muted">{t("Ảnh lấy từ Wikimedia Commons với giấy phép cho phép tái sử dụng. Ảnh ghi “minh hoạ” (món ăn) không chụp tại chính quán đó.", "Photos come from Wikimedia Commons under reuse-friendly licences. Photos marked “illustrative” (food) were not taken at that exact restaurant.")}</p>
+      <p className="muted">{t("Ảnh lấy từ Wikimedia Commons và Flickr với giấy phép cho phép tái sử dụng. Ảnh ghi “minh hoạ” (món ăn) không chụp tại chính quán đó.", "Photos come from Wikimedia Commons and Flickr under reuse-friendly licences. Photos marked “illustrative” (food) were not taken at that exact restaurant.")}</p>
       <div className="credits">
         {withImage.map((p) => (
           <div key={p.poi_id}>

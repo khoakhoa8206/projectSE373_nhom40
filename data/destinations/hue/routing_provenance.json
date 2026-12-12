@@ -3,8 +3,8 @@
   "profile": "driving",
   "license": "ODbL-1.0 (OSM-derived)",
   "attribution": "OpenStreetMap contributors; OSRM",
-  "poi_count": 94,
-  "row_count": 8836,
+  "poi_count": 92,
+  "row_count": 8464,
   "missing_pairs": [],
   "rounding": "ceil(seconds / 60), ceil(distance_m)",
   "computed_at": "2026-12-12T07:35:42+00:00",
@@ -188,15 +188,6 @@
       ],
       "name": "",
       "distance": 12.23185346
-    },
-    {
-      "hint": "ZUaEgSZHhIEmAAAAAwAAAAAAAAAAAAAAveXUQRN5yz8AAAAAAAAAACYAAAADAAAAAAAAAAAAAACVKgEA_s9pBhhU-wDQz2kGx1P7AAAArxIAAAAA",
-      "location": [
-        107.597822,
-        16.471064
-      ],
-      "name": "Nguyễn Công Trứ",
-      "distance": 10.22127657
     },
     {
       "hint": "Jm6FhB-wvI0JAAAARAAAAAAAAAAAAAAA94DKQDtKPEIAAAAAAAAAAAkAAABEAAAAAAAAAAAAAACVKgEA-sxpBhaB-wArzWkGDYH7AAAAvwAAAAAA",
@@ -674,15 +665,6 @@
       ],
       "name": "",
       "distance": 3.367356098
-    },
-    {
-      "hint": "LVGEgUNShIELAAAAEAAAAAAAAAAAAAAA2hkmQQ4xX0EAAAAAAAAAAAsAAAAQAAAAAAAAAAAAAACVKgEAsmtpBkxA-wB_a2kGjkD7AAAAXwMAAAAA",
-      "location": [
-        107.572146,
-        16.465996
-      ],
-      "name": "Nguyễn Thiện Thuật",
-      "distance": 9.110478909
     },
     {
       "hint": "8zyEgey1iIQCAAAAGQAAAFcAAAB0AAAAUUS8P4cWikEYOHJCEfWgQgIAAAAZAAAAVwAAAHQAAACVKgEAp0dpBtgy-wAkR2kGfTP7AAgAjw4AAAAA",
@@ -1038,15 +1020,6 @@
       "distance": 12.23185346
     },
     {
-      "hint": "ZUaEgSZHhIEmAAAAAwAAAAAAAAAAAAAAveXUQRN5yz8AAAAAAAAAACYAAAADAAAAAAAAAAAAAACVKgEA_s9pBhhU-wDQz2kGx1P7AAAArxIAAAAA",
-      "location": [
-        107.597822,
-        16.471064
-      ],
-      "name": "Nguyễn Công Trứ",
-      "distance": 10.22127657
-    },
-    {
       "hint": "Jm6FhB-wvI0JAAAARAAAAAAAAAAAAAAA94DKQDtKPEIAAAAAAAAAAAkAAABEAAAAAAAAAAAAAACVKgEA-sxpBhaB-wArzWkGDYH7AAAAvwAAAAAA",
       "location": [
         107.59705,
@@ -1522,15 +1495,6 @@
       ],
       "name": "",
       "distance": 3.367356098
-    },
-    {
-      "hint": "LVGEgUNShIELAAAAEAAAAAAAAAAAAAAA2hkmQQ4xX0EAAAAAAAAAAAsAAAAQAAAAAAAAAAAAAACVKgEAsmtpBkxA-wB_a2kGjkD7AAAAXwMAAAAA",
-      "location": [
-        107.572146,
-        16.465996
-      ],
-      "name": "Nguyễn Thiện Thuật",
-      "distance": 9.110478909
     },
     {
       "hint": "8zyEgey1iIQCAAAAGQAAAFcAAAB0AAAAUUS8P4cWikEYOHJCEfWgQgIAAAAZAAAAVwAAAHQAAACVKgEAp0dpBtgy-wAkR2kGfTP7AAgAjw4AAAAA",
