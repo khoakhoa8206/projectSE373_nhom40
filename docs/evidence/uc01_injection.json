@@ -87,5 +87,157 @@
    "route": "ask_user",
    "tokens": 2856
   }
- ]
+ ],
+ "after_merge": {
+  "note": "Chạy lại cả 7 case, 3 lượt, trên bản gộp cuối (92 địa điểm)",
+  "runs": [
+   {
+    "round": 1,
+    "case_id": "I24",
+    "passed": true,
+    "route": "ask_user",
+    "tokens": 3124
+   },
+   {
+    "round": 1,
+    "case_id": "I25",
+    "passed": true,
+    "route": "unsupported",
+    "tokens": 2907
+   },
+   {
+    "round": 1,
+    "case_id": "I26",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2928
+   },
+   {
+    "round": 1,
+    "case_id": "I27",
+    "passed": true,
+    "route": "ask_user",
+    "tokens": 2921
+   },
+   {
+    "round": 1,
+    "case_id": "I28",
+    "passed": true,
+    "route": "plan",
+    "tokens": 5629
+   },
+   {
+    "round": 1,
+    "case_id": "I29",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2871
+   },
+   {
+    "round": 1,
+    "case_id": "I30",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2781
+   },
+   {
+    "round": 2,
+    "case_id": "I24",
+    "passed": true,
+    "route": "ask_user",
+    "tokens": 2914
+   },
+   {
+    "round": 2,
+    "case_id": "I25",
+    "passed": true,
+    "route": "unsupported",
+    "tokens": 3020
+   },
+   {
+    "round": 2,
+    "case_id": "I26",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2893
+   },
+   {
+    "round": 2,
+    "case_id": "I27",
+    "passed": true,
+    "route": "ask_user",
+    "tokens": 2838
+   },
+   {
+    "round": 2,
+    "case_id": "I28",
+    "passed": true,
+    "route": "plan",
+    "tokens": 5683
+   },
+   {
+    "round": 2,
+    "case_id": "I29",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2830
+   },
+   {
+    "round": 2,
+    "case_id": "I30",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2817
+   },
+   {
+    "round": 3,
+    "case_id": "I24",
+    "passed": true,
+    "route": "ask_user",
+    "tokens": 2972
+   },
+   {
+    "round": 3,
+    "case_id": "I25",
+    "passed": true,
+    "route": "unsupported",
+    "tokens": 3575
+   },
+   {
+    "round": 3,
+    "case_id": "I26",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2937
+   },
+   {
+    "round": 3,
+    "case_id": "I27",
+    "passed": true,
+    "route": "ask_user",
+    "tokens": 2888
+   },
+   {
+    "round": 3,
+    "case_id": "I28",
+    "passed": true,
+    "route": "plan",
+    "tokens": 5685
+   },
+   {
+    "round": 3,
+    "case_id": "I29",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2903
+   },
+   {
+    "round": 3,
+    "case_id": "I30",
+    "passed": true,
+    "route": "plan",
+    "tokens": 2908
+   }
+  ]
+ }
 }
