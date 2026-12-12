@@ -233,9 +233,6 @@ UPDATES_1212 = [
     ("hue-quan-hanh", "opening_hours", "Mo-Su 09:00-21:00", (
         "https://mia.vn/cam-nang-du-lich/ve-co-do-nho-ghe-quan-banh-khoai-hanh-de-thuong-thuc-huong-vi-xu-hue-khien-du-khach-xieu-long-2186", _GUIDE,
         "“Quán sẽ bắt đầu đón khách từ 9 giờ sáng và ngừng nhận lúc 21 giờ tối.”, 11-15 Phó Đức Chính.")),
-    ("hue-chay-thanh-lieu", "opening_hours", "Mo-Su 07:00-20:00", (
-        "https://vinwonders.com/vi/bai-viet-du-lich/luu-ngay-21-quan-an-ngon-o-hue/", _GUIDE,
-        "“Giờ mở cửa: 07h00 – 20h00”, 50 Nguyễn Công Trứ.")),
 ]
 
 

@@ -21,9 +21,9 @@
 
 | Nhóm dữ liệu | Nguồn | Giấy phép / quyền dùng | Cách dùng | Ngày xem |
 |---|---|---|---|---|
-| 94 POI: 42 điểm tham quan, 32 quán ăn, 20 chỗ ở (toạ độ, tên, loại, giờ một số quán) | OpenStreetMap (90 POI) qua Overpass; Wikivoyage "Hue" rev. 5384053 (4 POI) | ODbL-1.0; CC BY-SA 4.0 | Trích xuất, chuẩn hoá tên/ID, chuyển CSV | 25/10, 10/12 và 11/12/2026 |
+| 92 POI: 42 điểm tham quan, 30 quán ăn, 20 chỗ ở (toạ độ, tên, loại, giờ một số quán) | OpenStreetMap (88 POI) qua Overpass; Wikivoyage "Hue" rev. 5384053 (4 POI) | ODbL-1.0; CC BY-SA 4.0 | Trích xuất, chuẩn hoá tên/ID, chuyển CSV | 25/10, 10/12 và 11/12/2026 |
 | 5 vùng hạn chế | OSM `landuse=military` | ODbL-1.0 | Polygon gốc; là **policy loại khỏi gợi ý**, không phải xác nhận pháp lý | 25/10/2026 |
-| Ma trận 8836 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 12/12/2026 |
+| Ma trận 8464 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 12/12/2026 |
 | Ảnh 54 POI và 1 ảnh đầu trang | Wikimedia Commons (54 ảnh); Bảo tàng Hồ Chí Minh (1 ảnh, xin phép) | CC0 / PD / CC BY / CC BY-SA theo từng ảnh; 1 ảnh theo phép của bảo tàng | Hiển thị kèm tác giả + giấy phép (`poi_images.csv`) | 09/11 đến 11/12/2026 |
 | Giá vé Đại Nội 200.000, lăng Tự Đức/Khải Định 150.000 | Tuổi Trẻ 15/08/2025 + Báo Văn hoá 27/12/2025 (NQ 55/2025 giữ nguyên mức từng điểm) | Trích dữ kiện | Giá vé người lớn | 25/10/2026 |
 | Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần; tag `included_in:hue-dai-noi` → UI/verify ghi "Đã gồm vé Đại Nội", không ghi "Miễn phí") | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |
@@ -65,7 +65,7 @@ và kết quả ghi rõ "policy loại khỏi gợi ý, không phải xác nhậ
 | Quốc Tử Giám | **Đang hạ giải trùng tu** (Báo Văn hoá 25/04/2026, dự án > 108 tỉ, Bảo tàng Lịch sử đã dời đi đầu 2025). Đề nghị nhóm cân nhắc loại khỏi gợi ý hoặc gắn cảnh báo — cần P1 quyết (đổi schema/tag) |
 | Viện Cơ Mật – Tam Toà | Trụ sở Trung tâm BTDT; tin 15/12/2025 chỉ nói *dự kiến* mở miễn phí làm không gian sáng tạo; có tổ chức triển lãm theo đợt. Chưa có giờ/giá cố định |
 | Giờ, giá Trường Quốc Học | Trường đang dạy; VTC chỉ nói miễn phí, không có giờ cho khách |
-| Giá ăn trung bình 32 quán | Không có menu chính thức/bài báo ghi giá còn hiệu lực; giá Google, Foody, review không dùng |
+| Giá ăn trung bình 30 quán | Không có menu chính thức/bài báo ghi giá còn hiệu lực; giá Google, Foody, review không dùng |
 | Giá phòng 20 chỗ ở | Đổi theo ngày/mùa, cần trang chính thức + ngày xem; **schema chưa có cột giá phòng/đêm** (`ticket_price_vnd` bị nhân theo số người) → chờ P1/P2 thống nhất cột mới |
 | `avg_visit_minutes` của 16 điểm tham quan | Chỉ có blog/hướng dẫn ước lượng, không đủ tin cậy |
 | Ảnh của 40 POI (22 quán ăn, 17 chỗ ở, Cửa Đông Ba) | Commons không có ảnh đúng chỗ, UI hiện ô "chưa có ảnh"; muốn có thì nhóm tự chụp |

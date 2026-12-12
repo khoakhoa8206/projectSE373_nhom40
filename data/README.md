@@ -5,10 +5,10 @@
 ## Nội dung và nguồn
 | File | Nội dung | Quyền sử dụng / nguồn |
 |---|---|---|
-| `destinations/hue/poi.csv` | 94 POI: 42 attraction, 32 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 90 OSM; license theo từng dòng |
+| `destinations/hue/poi.csv` | 92 POI: 42 attraction, 30 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 88 OSM; license theo từng dòng |
 | `destinations/hue/restricted_zones.geojson` | 5 polygon gốc OSM `landuse=military` | © OpenStreetMap contributors, ODbL-1.0 |
 | `destinations/hue/osm_snapshot.json` | Trích xuất yếu tố nguồn dùng để tái tạo | © OpenStreetMap contributors, ODbL-1.0 |
-| `destinations/hue/travel_matrix.csv` | 8836 cặp có hướng, **drive**; gồm 94 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
+| `destinations/hue/travel_matrix.csv` | 8464 cặp có hướng, **drive**; gồm 92 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
 | `destinations/hue/routing_provenance.json` | Endpoint, thời điểm, profile, snap points, số cặp thiếu | Cùng nguồn ma trận |
 | `sources_licenses.csv` | 271 dòng: nguồn của từng POI/vùng và từng trường nhập tay (`<poi_id>#<trường>`) | Không thay thế điều khoản giấy phép gốc |
 
@@ -87,6 +87,7 @@ nwr["place"~"islet|island"]["name"](16.45,107.57,16.49,107.61);
 
 ### Đợt gộp 12/12/2026
 - Gộp 27 điểm tham quan của W12-P2-3 với 37 quán ăn, chỗ ở của W12-P4-3: 94 POI, ma trận OSRM dựng lại (8836 cặp, 0 cặp thiếu).
+- 12/12/2026 gỡ Di Nhiên Trà Thất (đã chuyển đi) và Quán Chay Thanh Liễu (OSM gỡ 22/11/2026): còn 92 POI, 8464 cặp (bỏ dòng của 2 quán, không gọi lại OSRM).
 - **Bỏ mọi giá trị xem từ Google Maps và Foody** (giờ, giá, tag `price_est:*`): điều khoản của hai nguồn không cho trích dữ liệu,
   và giá chỉ là ước lượng. `tests/test_data_sources.py` chặn hai nguồn này quay lại.
 - Thêm 5 giá trị có nguồn đã mở lại ngày 12/12: Quốc Tử Giám `off` (đang trùng tu, Báo Văn hóa) nên agent không xếp vào lịch;

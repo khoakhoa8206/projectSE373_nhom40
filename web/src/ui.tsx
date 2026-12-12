@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { Poi } from "./api";
+import type { Poi, PoiFact } from "./api";
 import { Icon } from "./icons";
 import { getLang, locale, poiName, t } from "./i18n";
 import { isClosedForRestoration } from "./price";
@@ -33,29 +33,39 @@ const DAY: Record<string, [string, string]> = {
   Mo: ["T2", "Mon"], Tu: ["T3", "Tue"], We: ["T4", "Wed"], Th: ["T5", "Thu"], Fr: ["T6", "Fri"], Sa: ["T7", "Sat"], Su: ["CN", "Sun"],
 };
 
-/** Cú pháp OSM → chữ đọc được. Không có dữ liệu thì nói rõ, không đoán. */
+/** Cú pháp OSM → chữ đọc được. Thiếu nguồn thì hiện giờ mặc định của nhóm kèm nhãn; chỉ để hiển thị, agent vẫn thấy NULL. */
 export function hoursText(h: string | null) {
-  if (!h) return t("Giờ mở cửa chưa xác minh", "Opening hours not verified");
+  if (!h) return t("09:00-22:00 (giờ mặc định, chưa xác minh)", "09:00-22:00 (default hours, not verified)");
   if (h === "24/7") return t("Mở cửa 24/24", "Open 24 hours");
   return h.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (d) => t(...DAY[d]));
 }
 
+/** Dữ kiện bổ sung có nguồn (poi_details.csv) của một địa điểm, theo ngôn ngữ đang chọn. */
+export const fact = (p: Poi, field: PoiFact["field"]) => p.details?.find((d) => d.field === field);
+export const factText = (d: PoiFact) => t(d.value_vi, d.value_en);
+
 /** Dòng giờ mở cửa; POI đang trùng tu hiện trạng thái đóng cửa thay cho giờ. */
 export function hoursOf(p: Poi) {
   if (isClosedForRestoration(p.tags)) return t("Tạm đóng cửa để trùng tu (dự kiến hoàn thành 2029)", "Closed for restoration (expected to finish in 2029)");
+  const address = fact(p, "address");
+  if (p.category === "lodging" && !p.opening_hours) return address ? factText(address) : ""; // chỗ ở không có giờ mở cửa: hiện địa chỉ
   return hoursText(p.opening_hours);
 }
 
 export function priceText(p: Poi) {
   if (p.ticket_price_vnd === 0) return t("Miễn phí vào cửa", "Free entry");
   if (p.ticket_price_vnd != null) return t(`Vé ${vnd(p.ticket_price_vnd)} mỗi người`, `Ticket ${vnd(p.ticket_price_vnd)} per person`);
-  return p.category === "attraction" ? t("Giá vé chưa xác minh", "Ticket price not verified") : t("Giá chưa xác minh", "Price not verified");
+  const ref = fact(p, "price_note");
+  if (ref) return t(`Tham khảo: ${ref.value_vi}`, `Guide price: ${ref.value_en}`);
+  if (p.category === "food") return t("Xem giá trực tiếp tại quán", "See prices at the restaurant");
+  if (p.category === "lodging") return t("Xem giá phòng tại trang của chỗ ở hoặc trang đặt phòng", "Check room rates with the property or a booking site");
+  return t("Giá vé chưa xác minh", "Ticket price not verified");
 }
 
-/** Ghi chú ảnh minh hoạ theo loại điểm: quán ăn dùng ảnh món Huế; điểm khác dùng ảnh chụp ở Huế
+/** Ghi chú ảnh minh hoạ theo loại điểm: quán ăn dùng ảnh món quán bán; điểm khác dùng ảnh chụp ở Huế
  * nhưng không tại chính điểm đó. */
 export const illustrativeNote = (p: Poi) => (p.category === "food"
-  ? t("Ảnh minh hoạ món Huế, không phải ảnh của quán", "Illustrative photo of Hue food, not taken at this restaurant")
+  ? t("Ảnh minh hoạ món ăn, thức uống; không chụp tại quán này", "Illustrative food or drink photo, not taken at this restaurant")
   : t("Ảnh minh hoạ chụp ở Huế, không chụp tại địa điểm này", "Illustrative photo taken in Hue, not at this place"));
 
 export function Photo({ poi, eager = false }: { poi: Poi; eager?: boolean }) {
@@ -72,7 +82,7 @@ export function PhotoCredit({ poi }: { poi: Poi }) {
   return (
     <p className="muted tiny credit">
       {poi.image.illustrative && `${illustrativeNote(poi)}. `}
-      {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, Wikimedia Commons
+      {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, {poi.image.source_url.includes("flickr.com") ? "Flickr" : "Wikimedia Commons"}
     </p>
   );
 }

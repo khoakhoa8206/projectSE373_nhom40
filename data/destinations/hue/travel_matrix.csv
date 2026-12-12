@@ -19,7 +19,6 @@ hue-chua-thien-mu,hue-madam-thu,drive,8,6508,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-lac-thien,drive,7,5252,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-lac-thanh,drive,7,5263,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-com-hen-hoa-dong,drive,10,8045,osrm,2026-12-12T07:35:42+00:00
-hue-chua-thien-mu,hue-chay-thanh-lieu,drive,9,6757,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-san-may,drive,10,7696,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-loving-hut,drive,9,7905,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-lien-hoa,drive,8,6378,osrm,2026-12-12T07:35:42+00:00
@@ -73,7 +72,6 @@ hue-chua-thien-mu,hue-huong-com-hen,drive,8,6737,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-com-hen-han-mac-tu,drive,8,6733,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-cafe-muoi,drive,8,6635,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-ca-phe-muoi-dang-thai-than,drive,7,4691,osrm,2026-12-12T07:35:42+00:00
-hue-chua-thien-mu,hue-di-nhien-tra-that,drive,6,4470,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-ancient-hue-royal-cuisine,drive,4,2569,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-bep-thi,drive,8,6477,osrm,2026-12-12T07:35:42+00:00
 hue-chua-thien-mu,hue-quan-chay-tinh,drive,8,6548,osrm,2026-12-12T07:35:42+00:00
@@ -113,7 +111,6 @@ hue-dai-noi,hue-madam-thu,drive,7,3559,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-lac-thien,drive,4,1877,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-lac-thanh,drive,4,1888,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-com-hen-hoa-dong,drive,9,5095,osrm,2026-12-12T07:35:42+00:00
-hue-dai-noi,hue-chay-thanh-lieu,drive,7,3808,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-san-may,drive,8,4746,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-loving-hut,drive,7,5764,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-lien-hoa,drive,6,4237,osrm,2026-12-12T07:35:42+00:00
@@ -167,7 +164,6 @@ hue-dai-noi,hue-huong-com-hen,drive,6,3787,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-com-hen-han-mac-tu,drive,7,3783,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-cafe-muoi,drive,7,4494,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-ca-phe-muoi-dang-thai-than,drive,2,488,osrm,2026-12-12T07:35:42+00:00
-hue-dai-noi,hue-di-nhien-tra-that,drive,3,1167,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-ancient-hue-royal-cuisine,drive,6,3348,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-bep-thi,drive,6,3528,osrm,2026-12-12T07:35:42+00:00
 hue-dai-noi,hue-quan-chay-tinh,drive,7,3601,osrm,2026-12-12T07:35:42+00:00
@@ -207,7 +203,6 @@ hue-lang-tu-duc,hue-madam-thu,drive,11,7123,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-lac-thien,drive,12,6678,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-lac-thanh,drive,12,6689,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-com-hen-hoa-dong,drive,14,9430,osrm,2026-12-12T07:35:42+00:00
-hue-lang-tu-duc,hue-chay-thanh-lieu,drive,10,7111,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-san-may,drive,13,9005,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-loving-hut,drive,9,5520,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-lien-hoa,drive,10,6606,osrm,2026-12-12T07:35:42+00:00
@@ -261,7 +256,6 @@ hue-lang-tu-duc,hue-huong-com-hen,drive,12,7742,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-com-hen-han-mac-tu,drive,12,7738,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-cafe-muoi,drive,10,6204,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-ca-phe-muoi-dang-thai-than,drive,13,7221,osrm,2026-12-12T07:35:42+00:00
-hue-lang-tu-duc,hue-di-nhien-tra-that,drive,13,7000,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-ancient-hue-royal-cuisine,drive,13,6773,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-bep-thi,drive,11,7092,osrm,2026-12-12T07:35:42+00:00
 hue-lang-tu-duc,hue-quan-chay-tinh,drive,10,6945,osrm,2026-12-12T07:35:42+00:00
@@ -301,7 +295,6 @@ hue-lang-khai-dinh,hue-madam-thu,drive,10,10167,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-lac-thien,drive,11,9722,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-lac-thanh,drive,11,9733,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-com-hen-hoa-dong,drive,13,12475,osrm,2026-12-12T07:35:42+00:00
-hue-lang-khai-dinh,hue-chay-thanh-lieu,drive,9,10156,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-san-may,drive,12,12049,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-loving-hut,drive,8,8564,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-lien-hoa,drive,9,9650,osrm,2026-12-12T07:35:42+00:00
@@ -355,7 +348,6 @@ hue-lang-khai-dinh,hue-huong-com-hen,drive,11,10787,osrm,2026-12-12T07:35:42+00:
 hue-lang-khai-dinh,hue-com-hen-han-mac-tu,drive,11,10782,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-cafe-muoi,drive,9,9249,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-ca-phe-muoi-dang-thai-than,drive,12,10265,osrm,2026-12-12T07:35:42+00:00
-hue-lang-khai-dinh,hue-di-nhien-tra-that,drive,12,10044,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-ancient-hue-royal-cuisine,drive,12,9817,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-bep-thi,drive,10,10136,osrm,2026-12-12T07:35:42+00:00
 hue-lang-khai-dinh,hue-quan-chay-tinh,drive,9,9989,osrm,2026-12-12T07:35:42+00:00
@@ -395,7 +387,6 @@ hue-bao-tang-ho-chi-minh,hue-madam-thu,drive,4,2259,osrm,2026-12-12T07:35:42+00:
 hue-bao-tang-ho-chi-minh,hue-lac-thien,drive,4,2283,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-lac-thanh,drive,4,2294,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-com-hen-hoa-dong,drive,6,3795,osrm,2026-12-12T07:35:42+00:00
-hue-bao-tang-ho-chi-minh,hue-chay-thanh-lieu,drive,4,2508,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-san-may,drive,5,3446,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-loving-hut,drive,4,3466,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-lien-hoa,drive,3,2115,osrm,2026-12-12T07:35:42+00:00
@@ -449,7 +440,6 @@ hue-bao-tang-ho-chi-minh,hue-huong-com-hen,drive,4,2487,osrm,2026-12-12T07:35:42
 hue-bao-tang-ho-chi-minh,hue-com-hen-han-mac-tu,drive,4,2483,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-cafe-muoi,drive,4,2372,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-ca-phe-muoi-dang-thai-than,drive,5,3254,osrm,2026-12-12T07:35:42+00:00
-hue-bao-tang-ho-chi-minh,hue-di-nhien-tra-that,drive,5,3033,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-ancient-hue-royal-cuisine,drive,5,2806,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-bep-thi,drive,4,2228,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-ho-chi-minh,hue-quan-chay-tinh,drive,4,2301,osrm,2026-12-12T07:35:42+00:00
@@ -489,7 +479,6 @@ hue-bao-tang-co-vat,hue-madam-thu,drive,5,2246,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-lac-thien,drive,2,565,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-lac-thanh,drive,2,575,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-com-hen-hoa-dong,drive,7,3783,osrm,2026-12-12T07:35:42+00:00
-hue-bao-tang-co-vat,hue-chay-thanh-lieu,drive,5,2496,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-san-may,drive,6,3434,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-loving-hut,drive,5,4073,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-lien-hoa,drive,4,2545,osrm,2026-12-12T07:35:42+00:00
@@ -543,7 +532,6 @@ hue-bao-tang-co-vat,hue-huong-com-hen,drive,4,2475,osrm,2026-12-12T07:35:42+00:0
 hue-bao-tang-co-vat,hue-com-hen-han-mac-tu,drive,4,2471,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-cafe-muoi,drive,5,2803,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-ca-phe-muoi-dang-thai-than,drive,4,1690,osrm,2026-12-12T07:35:42+00:00
-hue-bao-tang-co-vat,hue-di-nhien-tra-that,drive,5,2441,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-ancient-hue-royal-cuisine,drive,6,3554,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-bep-thi,drive,4,2216,osrm,2026-12-12T07:35:42+00:00
 hue-bao-tang-co-vat,hue-quan-chay-tinh,drive,5,2289,osrm,2026-12-12T07:35:42+00:00
@@ -583,7 +571,6 @@ hue-diem-phung-thi,hue-madam-thu,drive,2,922,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-lac-thien,drive,3,1859,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-lac-thanh,drive,3,1870,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-com-hen-hoa-dong,drive,4,2458,osrm,2026-12-12T07:35:42+00:00
-hue-diem-phung-thi,hue-chay-thanh-lieu,drive,2,1171,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-san-may,drive,3,2109,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-loving-hut,drive,3,2653,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-lien-hoa,drive,2,1126,osrm,2026-12-12T07:35:42+00:00
@@ -637,7 +624,6 @@ hue-diem-phung-thi,hue-huong-com-hen,drive,2,1150,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-com-hen-han-mac-tu,drive,2,1146,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-cafe-muoi,drive,3,1383,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-ca-phe-muoi-dang-thai-than,drive,5,2767,osrm,2026-12-12T07:35:42+00:00
-hue-diem-phung-thi,hue-di-nhien-tra-that,drive,4,2585,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-ancient-hue-royal-cuisine,drive,6,3697,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-bep-thi,drive,2,891,osrm,2026-12-12T07:35:42+00:00
 hue-diem-phung-thi,hue-quan-chay-tinh,drive,2,964,osrm,2026-12-12T07:35:42+00:00
@@ -677,7 +663,6 @@ hue-chua-bao-quoc,hue-madam-thu,drive,5,2834,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-lac-thien,drive,5,2859,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-lac-thanh,drive,5,2870,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-com-hen-hoa-dong,drive,7,4371,osrm,2026-12-12T07:35:42+00:00
-hue-chua-bao-quoc,hue-chay-thanh-lieu,drive,5,3084,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-san-may,drive,6,4022,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-loving-hut,drive,5,3805,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-lien-hoa,drive,4,2690,osrm,2026-12-12T07:35:42+00:00
@@ -731,7 +716,6 @@ hue-chua-bao-quoc,hue-huong-com-hen,drive,4,3063,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-com-hen-han-mac-tu,drive,4,3059,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-cafe-muoi,drive,5,2948,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-ca-phe-muoi-dang-thai-than,drive,6,3402,osrm,2026-12-12T07:35:42+00:00
-hue-chua-bao-quoc,hue-di-nhien-tra-that,drive,5,3180,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-ancient-hue-royal-cuisine,drive,6,2954,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-bep-thi,drive,4,2804,osrm,2026-12-12T07:35:42+00:00
 hue-chua-bao-quoc,hue-quan-chay-tinh,drive,5,2877,osrm,2026-12-12T07:35:42+00:00
@@ -771,7 +755,6 @@ hue-chua-dieu-de,hue-madam-thu,drive,4,2322,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-lac-thien,drive,4,2386,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-lac-thanh,drive,4,2397,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-com-hen-hoa-dong,drive,6,3858,osrm,2026-12-12T07:35:42+00:00
-hue-chua-dieu-de,hue-chay-thanh-lieu,drive,4,2571,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-san-may,drive,5,3509,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-loving-hut,drive,5,4054,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-lien-hoa,drive,4,2526,osrm,2026-12-12T07:35:42+00:00
@@ -825,7 +808,6 @@ hue-chua-dieu-de,hue-huong-com-hen,drive,4,2550,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-com-hen-han-mac-tu,drive,4,2546,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-cafe-muoi,drive,5,2784,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-ca-phe-muoi-dang-thai-than,drive,5,2317,osrm,2026-12-12T07:35:42+00:00
-hue-chua-dieu-de,hue-di-nhien-tra-that,drive,5,3113,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-ancient-hue-royal-cuisine,drive,7,4225,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-bep-thi,drive,4,2291,osrm,2026-12-12T07:35:42+00:00
 hue-chua-dieu-de,hue-quan-chay-tinh,drive,4,2364,osrm,2026-12-12T07:35:42+00:00
@@ -865,7 +847,6 @@ hue-cau-thanh-toan,hue-madam-thu,drive,7,6060,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-lac-thien,drive,10,8245,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-lac-thanh,drive,10,8256,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-com-hen-hoa-dong,drive,10,8367,osrm,2026-12-12T07:35:42+00:00
-hue-cau-thanh-toan,hue-chay-thanh-lieu,drive,7,6048,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-san-may,drive,10,7941,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-loving-hut,drive,7,5761,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-lien-hoa,drive,7,6189,osrm,2026-12-12T07:35:42+00:00
@@ -919,7 +900,6 @@ hue-cau-thanh-toan,hue-huong-com-hen,drive,8,6679,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-com-hen-han-mac-tu,drive,8,6675,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-cafe-muoi,drive,6,5141,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-ca-phe-muoi-dang-thai-than,drive,12,9154,osrm,2026-12-12T07:35:42+00:00
-hue-cau-thanh-toan,hue-di-nhien-tra-that,drive,11,8971,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-ancient-hue-royal-cuisine,drive,12,10084,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-bep-thi,drive,7,6029,osrm,2026-12-12T07:35:42+00:00
 hue-cau-thanh-toan,hue-quan-chay-tinh,drive,7,5881,osrm,2026-12-12T07:35:42+00:00
@@ -959,7 +939,6 @@ hue-vien-co-mat,hue-madam-thu,drive,5,2162,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-lac-thien,drive,2,480,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-lac-thanh,drive,2,491,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-com-hen-hoa-dong,drive,7,3698,osrm,2026-12-12T07:35:42+00:00
-hue-vien-co-mat,hue-chay-thanh-lieu,drive,5,2411,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-san-may,drive,6,3349,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-loving-hut,drive,5,3988,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-lien-hoa,drive,4,2461,osrm,2026-12-12T07:35:42+00:00
@@ -1013,7 +992,6 @@ hue-vien-co-mat,hue-huong-com-hen,drive,4,2390,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-com-hen-han-mac-tu,drive,4,2386,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-cafe-muoi,drive,5,2718,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-ca-phe-muoi-dang-thai-than,drive,4,1605,osrm,2026-12-12T07:35:42+00:00
-hue-vien-co-mat,hue-di-nhien-tra-that,drive,5,2357,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-ancient-hue-royal-cuisine,drive,6,3469,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-bep-thi,drive,4,2131,osrm,2026-12-12T07:35:42+00:00
 hue-vien-co-mat,hue-quan-chay-tinh,drive,5,2204,osrm,2026-12-12T07:35:42+00:00
@@ -1053,7 +1031,6 @@ hue-lang-huong-thuy-xuan,hue-madam-thu,drive,8,7436,osrm,2026-12-12T07:35:42+00:
 hue-lang-huong-thuy-xuan,hue-lac-thien,drive,10,6991,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-lac-thanh,drive,10,7002,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-com-hen-hoa-dong,drive,11,9743,osrm,2026-12-12T07:35:42+00:00
-hue-lang-huong-thuy-xuan,hue-chay-thanh-lieu,drive,8,7424,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-san-may,drive,10,9318,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-loving-hut,drive,7,5832,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-lien-hoa,drive,8,6919,osrm,2026-12-12T07:35:42+00:00
@@ -1107,7 +1084,6 @@ hue-lang-huong-thuy-xuan,hue-huong-com-hen,drive,9,8055,osrm,2026-12-12T07:35:42
 hue-lang-huong-thuy-xuan,hue-com-hen-han-mac-tu,drive,9,8051,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-cafe-muoi,drive,8,6517,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-ca-phe-muoi-dang-thai-than,drive,10,6537,osrm,2026-12-12T07:35:42+00:00
-hue-lang-huong-thuy-xuan,hue-di-nhien-tra-that,drive,10,6316,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-ancient-hue-royal-cuisine,drive,10,6090,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-bep-thi,drive,8,7405,osrm,2026-12-12T07:35:42+00:00
 hue-lang-huong-thuy-xuan,hue-quan-chay-tinh,drive,8,7258,osrm,2026-12-12T07:35:42+00:00
@@ -1147,7 +1123,6 @@ hue-bia-quoc-hoc,hue-madam-thu,drive,3,1925,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-lac-thien,drive,3,1949,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-lac-thanh,drive,4,1960,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-com-hen-hoa-dong,drive,5,3462,osrm,2026-12-12T07:35:42+00:00
-hue-bia-quoc-hoc,hue-chay-thanh-lieu,drive,3,2174,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-san-may,drive,4,3112,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-loving-hut,drive,4,3308,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-lien-hoa,drive,3,1781,osrm,2026-12-12T07:35:42+00:00
@@ -1201,7 +1176,6 @@ hue-bia-quoc-hoc,hue-huong-com-hen,drive,3,2153,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-com-hen-han-mac-tu,drive,3,2149,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-cafe-muoi,drive,3,2038,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-ca-phe-muoi-dang-thai-than,drive,5,2858,osrm,2026-12-12T07:35:42+00:00
-hue-bia-quoc-hoc,hue-di-nhien-tra-that,drive,4,2675,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-ancient-hue-royal-cuisine,drive,5,2960,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-bep-thi,drive,3,1894,osrm,2026-12-12T07:35:42+00:00
 hue-bia-quoc-hoc,hue-quan-chay-tinh,drive,3,1967,osrm,2026-12-12T07:35:42+00:00
@@ -1241,7 +1215,6 @@ hue-quoc-tu-giam,hue-madam-thu,drive,4,2152,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-lac-thien,drive,2,470,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-lac-thanh,drive,2,481,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-com-hen-hoa-dong,drive,6,3689,osrm,2026-12-12T07:35:42+00:00
-hue-quoc-tu-giam,hue-chay-thanh-lieu,drive,5,2402,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-san-may,drive,6,3340,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-loving-hut,drive,5,3979,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-lien-hoa,drive,4,2451,osrm,2026-12-12T07:35:42+00:00
@@ -1295,7 +1268,6 @@ hue-quoc-tu-giam,hue-huong-com-hen,drive,4,2381,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-com-hen-han-mac-tu,drive,4,2377,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-cafe-muoi,drive,5,2708,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-ca-phe-muoi-dang-thai-than,drive,4,1417,osrm,2026-12-12T07:35:42+00:00
-hue-quoc-tu-giam,hue-di-nhien-tra-that,drive,4,2377,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-ancient-hue-royal-cuisine,drive,6,3460,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-bep-thi,drive,4,2121,osrm,2026-12-12T07:35:42+00:00
 hue-quoc-tu-giam,hue-quan-chay-tinh,drive,4,2195,osrm,2026-12-12T07:35:42+00:00
@@ -1335,7 +1307,6 @@ hue-dien-thai-hoa,hue-madam-thu,drive,5,3369,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-lac-thien,drive,4,2113,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-lac-thanh,drive,4,2124,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-com-hen-hoa-dong,drive,7,4906,osrm,2026-12-12T07:35:42+00:00
-hue-dien-thai-hoa,hue-chay-thanh-lieu,drive,5,3619,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-san-may,drive,6,4557,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-loving-hut,drive,6,4767,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-lien-hoa,drive,4,3239,osrm,2026-12-12T07:35:42+00:00
@@ -1389,7 +1360,6 @@ hue-dien-thai-hoa,hue-huong-com-hen,drive,5,3598,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-com-hen-han-mac-tu,drive,5,3594,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-cafe-muoi,drive,5,3496,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-ca-phe-muoi-dang-thai-than,drive,3,1077,osrm,2026-12-12T07:35:42+00:00
-hue-dien-thai-hoa,hue-di-nhien-tra-that,drive,2,895,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-ancient-hue-royal-cuisine,drive,5,2350,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-bep-thi,drive,5,3339,osrm,2026-12-12T07:35:42+00:00
 hue-dien-thai-hoa,hue-quan-chay-tinh,drive,5,3410,osrm,2026-12-12T07:35:42+00:00
@@ -1429,7 +1399,6 @@ hue-quan-hanh,hue-madam-thu,drive,2,517,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-lac-thien,drive,4,2391,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-lac-thanh,drive,4,2402,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-com-hen-hoa-dong,drive,5,2474,osrm,2026-12-12T07:35:42+00:00
-hue-quan-hanh,hue-chay-thanh-lieu,drive,2,772,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-san-may,drive,4,2125,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-loving-hut,drive,3,2451,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-lien-hoa,drive,2,923,osrm,2026-12-12T07:35:42+00:00
@@ -1483,7 +1452,6 @@ hue-quan-hanh,hue-huong-com-hen,drive,3,1166,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-com-hen-han-mac-tu,drive,3,1162,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-cafe-muoi,drive,3,1181,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-ca-phe-muoi-dang-thai-than,drive,6,3299,osrm,2026-12-12T07:35:42+00:00
-hue-quan-hanh,hue-di-nhien-tra-that,drive,5,3117,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-ancient-hue-royal-cuisine,drive,6,4229,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-bep-thi,drive,2,458,osrm,2026-12-12T07:35:42+00:00
 hue-quan-hanh,hue-quan-chay-tinh,drive,2,447,osrm,2026-12-12T07:35:42+00:00
@@ -1523,7 +1491,6 @@ hue-madam-thu,hue-madam-thu,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-lac-thien,drive,5,2780,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-lac-thanh,drive,5,2791,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-com-hen-hoa-dong,drive,4,2018,osrm,2026-12-12T07:35:42+00:00
-hue-madam-thu,hue-chay-thanh-lieu,drive,1,387,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-san-may,drive,3,1669,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-loving-hut,drive,3,2668,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-lien-hoa,drive,2,978,osrm,2026-12-12T07:35:42+00:00
@@ -1577,7 +1544,6 @@ hue-madam-thu,hue-huong-com-hen,drive,2,710,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-com-hen-han-mac-tu,drive,2,706,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-cafe-muoi,drive,2,1198,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-ca-phe-muoi-dang-thai-than,drive,6,3688,osrm,2026-12-12T07:35:42+00:00
-hue-madam-thu,hue-di-nhien-tra-that,drive,6,3506,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-ancient-hue-royal-cuisine,drive,7,4618,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-bep-thi,drive,1,60,osrm,2026-12-12T07:35:42+00:00
 hue-madam-thu,hue-quan-chay-tinh,drive,1,268,osrm,2026-12-12T07:35:42+00:00
@@ -1617,7 +1583,6 @@ hue-lac-thien,hue-madam-thu,drive,3,1682,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-lac-thien,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-lac-thanh,drive,1,11,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-com-hen-hoa-dong,drive,5,3219,osrm,2026-12-12T07:35:42+00:00
-hue-lac-thien,hue-chay-thanh-lieu,drive,3,1932,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-san-may,drive,4,2870,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-loving-hut,drive,4,3509,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-lien-hoa,drive,3,1981,osrm,2026-12-12T07:35:42+00:00
@@ -1671,7 +1636,6 @@ hue-lac-thien,hue-huong-com-hen,drive,3,1911,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-com-hen-han-mac-tu,drive,3,1907,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-cafe-muoi,drive,4,2238,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-ca-phe-muoi-dang-thai-than,drive,4,2059,osrm,2026-12-12T07:35:42+00:00
-hue-lac-thien,hue-di-nhien-tra-that,drive,3,1877,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-ancient-hue-royal-cuisine,drive,5,2990,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-bep-thi,drive,3,1651,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thien,hue-quan-chay-tinh,drive,3,1725,osrm,2026-12-12T07:35:42+00:00
@@ -1711,7 +1675,6 @@ hue-lac-thanh,hue-madam-thu,drive,3,1671,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-lac-thien,drive,3,1140,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-lac-thanh,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-com-hen-hoa-dong,drive,5,3208,osrm,2026-12-12T07:35:42+00:00
-hue-lac-thanh,hue-chay-thanh-lieu,drive,3,1921,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-san-may,drive,4,2859,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-loving-hut,drive,4,3498,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-lien-hoa,drive,3,1970,osrm,2026-12-12T07:35:42+00:00
@@ -1765,7 +1728,6 @@ hue-lac-thanh,hue-huong-com-hen,drive,3,1900,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-com-hen-han-mac-tu,drive,3,1896,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-cafe-muoi,drive,4,2228,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-ca-phe-muoi-dang-thai-than,drive,4,2048,osrm,2026-12-12T07:35:42+00:00
-hue-lac-thanh,hue-di-nhien-tra-that,drive,3,1866,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-ancient-hue-royal-cuisine,drive,5,2979,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-bep-thi,drive,3,1641,osrm,2026-12-12T07:35:42+00:00
 hue-lac-thanh,hue-quan-chay-tinh,drive,3,1714,osrm,2026-12-12T07:35:42+00:00
@@ -1805,7 +1767,6 @@ hue-com-hen-hoa-dong,hue-madam-thu,drive,4,2018,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-lac-thien,drive,7,4317,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-lac-thanh,drive,7,4327,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-com-hen-hoa-dong,drive,0,0,osrm,2026-12-12T07:35:42+00:00
-hue-com-hen-hoa-dong,hue-chay-thanh-lieu,drive,4,1934,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-san-may,drive,2,702,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-loving-hut,drive,6,4953,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-lien-hoa,drive,5,3368,osrm,2026-12-12T07:35:42+00:00
@@ -1859,7 +1820,6 @@ hue-com-hen-hoa-dong,hue-huong-com-hen,drive,3,1322,osrm,2026-12-12T07:35:42+00:
 hue-com-hen-hoa-dong,hue-com-hen-han-mac-tu,drive,3,1415,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-cafe-muoi,drive,5,3483,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-ca-phe-muoi-dang-thai-than,drive,8,5225,osrm,2026-12-12T07:35:42+00:00
-hue-com-hen-hoa-dong,hue-di-nhien-tra-that,drive,8,5043,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-ancient-hue-royal-cuisine,drive,9,6155,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-bep-thi,drive,4,1987,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-quan-chay-tinh,drive,4,2196,osrm,2026-12-12T07:35:42+00:00
@@ -1879,100 +1839,6 @@ hue-com-hen-hoa-dong,hue-pilgrimage-village,drive,9,8921,osrm,2026-12-12T07:35:4
 hue-com-hen-hoa-dong,hue-huong-giang,drive,3,1753,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-nha-nghi-hoang,drive,6,4173,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-hoa-dong,hue-hoa-cuc-xanh,drive,6,3492,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chua-thien-mu,drive,9,6761,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-dai-noi,drive,7,3896,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-tu-duc,drive,10,7111,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-khai-dinh,drive,10,10156,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bao-tang-ho-chi-minh,drive,4,2508,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bao-tang-co-vat,drive,5,3060,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-diem-phung-thi,drive,2,1171,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chua-bao-quoc,drive,5,3084,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chua-dieu-de,drive,4,2558,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-cau-thanh-toan,drive,7,6048,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-vien-co-mat,drive,5,3161,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-huong-thuy-xuan,drive,8,7424,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bia-quoc-hoc,drive,3,2174,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-quoc-tu-giam,drive,5,2973,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-dien-thai-hoa,drive,4,2861,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-quan-hanh,drive,2,772,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-madam-thu,drive,2,387,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lac-thien,drive,5,3029,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lac-thanh,drive,5,3040,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-com-hen-hoa-dong,drive,4,1934,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chay-thanh-lieu,drive,0,0,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-san-may,drive,3,1585,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-loving-hut,drive,3,2656,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lien-hoa,drive,2,966,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-spice-viet,drive,3,1776,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-saigon-morin,drive,3,1222,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-indochine-palace,drive,2,1715,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-la-residence,drive,4,2535,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-silk-path,drive,4,2610,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-senna,drive,3,1541,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-cau-truong-tien,drive,2,1312,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-cho-dong-ba,drive,3,1869,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chua-tu-dam,drive,5,3418,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-minh-mang,drive,11,14020,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-cung-an-dinh,drive,3,1829,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-thieu-tri,drive,8,8283,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-dong-khanh,drive,10,6974,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-duc-duc,drive,5,3151,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ho-quyen,drive,9,5901,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-dien-hon-chen,drive,21,15278,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-van-thanh,drive,11,8190,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ho-tinh-tam,drive,7,4124,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chua-tu-hieu,drive,8,7025,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-chua-huyen-khong-son-thuong,drive,20,15763,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-nha-tho-phu-cam,drive,5,3501,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-doi-vong-canh,drive,9,9602,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-pha-tam-giang,drive,18,20055,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-co-phuoc-tich,drive,35,41052,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ky-dai,drive,4,2471,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-dan-nam-giao,drive,5,4904,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-lang-gia-long,drive,21,19917,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-kinh-thanh,drive,4,2884,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-song-huong,drive,2,796,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-nha-tho-dong-chua-cuu-the,drive,2,1893,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-pho-di-bo,drive,2,1214,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-vuon-quoc-gia-bach-ma,drive,62,48502,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bien-thuan-an,drive,26,24787,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bun-bo-di-gai,drive,2,476,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bun-bo-quan-cam,drive,2,658,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bun-bo-ba-nga,drive,5,2971,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bun-bo-kim-dong,drive,2,1839,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-che-cam,drive,2,595,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-che-thanh,drive,5,3047,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-che-nong-5kmh,drive,4,2796,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-banh-beo-ba-do,drive,5,3038,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-banh-beo-o-thao,drive,5,3242,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-banh-canh-nam-pho-thuy,drive,3,1436,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-banh-canh-a-tai,drive,2,736,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-nem-lui-ku-hue,drive,5,3202,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-nem-lui-ba-ty,drive,5,3156,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-huong-com-hen,drive,2,626,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-com-hen-han-mac-tu,drive,2,622,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-cafe-muoi,drive,2,1186,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ca-phe-muoi-dang-thai-than,drive,7,3937,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-di-nhien-tra-that,drive,6,3755,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ancient-hue-royal-cuisine,drive,7,4868,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-bep-thi,drive,2,447,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-quan-chay-tinh,drive,1,326,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-my-chay,drive,6,3660,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-thai-binh-2,drive,3,1356,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-hong-thien-ruby,drive,2,538,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-tre-xanh,drive,2,1245,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-tran-ly,drive,2,517,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-backpackers,drive,2,664,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-amy-hostel,drive,1,298,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ibiza-guest-house,drive,2,351,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-maily-hostel,drive,2,433,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-ansora-homestay,drive,8,5416,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-sahi-homestay,drive,7,4616,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-hajime-homestay,drive,6,5726,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-pilgrimage-village,drive,6,6624,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-huong-giang,drive,2,466,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-nha-nghi-hoang,drive,4,2885,osrm,2026-12-12T07:35:42+00:00
-hue-chay-thanh-lieu,hue-hoa-cuc-xanh,drive,4,2404,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-chua-thien-mu,drive,9,7699,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-dai-noi,drive,8,4834,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-lang-tu-duc,drive,13,8986,osrm,2026-12-12T07:35:42+00:00
@@ -1993,7 +1859,6 @@ hue-san-may,hue-madam-thu,drive,3,1669,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-lac-thien,drive,6,3967,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-lac-thanh,drive,6,3978,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-com-hen-hoa-dong,drive,2,702,osrm,2026-12-12T07:35:42+00:00
-hue-san-may,hue-chay-thanh-lieu,drive,3,1585,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-san-may,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-loving-hut,drive,5,4531,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-lien-hoa,drive,4,2841,osrm,2026-12-12T07:35:42+00:00
@@ -2047,7 +1912,6 @@ hue-san-may,hue-huong-com-hen,drive,2,973,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-com-hen-han-mac-tu,drive,2,1066,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-cafe-muoi,drive,4,3061,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-ca-phe-muoi-dang-thai-than,drive,7,4876,osrm,2026-12-12T07:35:42+00:00
-hue-san-may,hue-di-nhien-tra-that,drive,7,4693,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-ancient-hue-royal-cuisine,drive,8,5806,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-bep-thi,drive,3,1638,osrm,2026-12-12T07:35:42+00:00
 hue-san-may,hue-quan-chay-tinh,drive,4,1846,osrm,2026-12-12T07:35:42+00:00
@@ -2087,7 +1951,6 @@ hue-loving-hut,hue-madam-thu,drive,4,3064,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-lac-thien,drive,6,4604,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-lac-thanh,drive,6,4615,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-com-hen-hoa-dong,drive,7,5372,osrm,2026-12-12T07:35:42+00:00
-hue-loving-hut,hue-chay-thanh-lieu,drive,3,3053,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-san-may,drive,6,4946,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-loving-hut,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-lien-hoa,drive,3,2547,osrm,2026-12-12T07:35:42+00:00
@@ -2141,7 +2004,6 @@ hue-loving-hut,hue-huong-com-hen,drive,5,3684,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-com-hen-han-mac-tu,drive,5,3679,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-cafe-muoi,drive,3,2146,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-ca-phe-muoi-dang-thai-than,drive,7,5512,osrm,2026-12-12T07:35:42+00:00
-hue-loving-hut,hue-di-nhien-tra-that,drive,7,5330,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-ancient-hue-royal-cuisine,drive,8,6442,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-bep-thi,drive,4,3034,osrm,2026-12-12T07:35:42+00:00
 hue-loving-hut,hue-quan-chay-tinh,drive,3,2886,osrm,2026-12-12T07:35:42+00:00
@@ -2181,7 +2043,6 @@ hue-lien-hoa,hue-madam-thu,drive,2,862,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-lac-thien,drive,5,2908,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-lac-thanh,drive,5,2919,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-com-hen-hoa-dong,drive,5,3169,osrm,2026-12-12T07:35:42+00:00
-hue-lien-hoa,hue-chay-thanh-lieu,drive,2,850,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-san-may,drive,4,2743,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-loving-hut,drive,3,2456,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-lien-hoa,drive,0,0,osrm,2026-12-12T07:35:42+00:00
@@ -2235,7 +2096,6 @@ hue-lien-hoa,hue-huong-com-hen,drive,3,1481,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-com-hen-han-mac-tu,drive,3,1477,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-cafe-muoi,drive,2,986,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-ca-phe-muoi-dang-thai-than,drive,6,3816,osrm,2026-12-12T07:35:42+00:00
-hue-lien-hoa,hue-di-nhien-tra-that,drive,6,3634,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-ancient-hue-royal-cuisine,drive,7,4747,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-bep-thi,drive,2,831,osrm,2026-12-12T07:35:42+00:00
 hue-lien-hoa,hue-quan-chay-tinh,drive,2,684,osrm,2026-12-12T07:35:42+00:00
@@ -2275,7 +2135,6 @@ hue-spice-viet,hue-madam-thu,drive,3,1230,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-lac-thien,drive,4,2175,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-lac-thanh,drive,4,2186,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-com-hen-hoa-dong,drive,5,3172,osrm,2026-12-12T07:35:42+00:00
-hue-spice-viet,hue-chay-thanh-lieu,drive,3,1945,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-san-may,drive,4,2822,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-loving-hut,drive,3,2316,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-lien-hoa,drive,2,1096,osrm,2026-12-12T07:35:42+00:00
@@ -2329,7 +2188,6 @@ hue-spice-viet,hue-huong-com-hen,drive,3,1864,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-com-hen-han-mac-tu,drive,3,1859,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-cafe-muoi,drive,3,1353,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-ca-phe-muoi-dang-thai-than,drive,5,3083,osrm,2026-12-12T07:35:42+00:00
-hue-spice-viet,hue-di-nhien-tra-that,drive,5,2901,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-ancient-hue-royal-cuisine,drive,6,4013,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-bep-thi,drive,3,1171,osrm,2026-12-12T07:35:42+00:00
 hue-spice-viet,hue-quan-chay-tinh,drive,3,1272,osrm,2026-12-12T07:35:42+00:00
@@ -2369,7 +2227,6 @@ hue-saigon-morin,hue-madam-thu,drive,2,824,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-lac-thien,drive,4,1966,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-lac-thanh,drive,4,1977,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-com-hen-hoa-dong,drive,4,2509,osrm,2026-12-12T07:35:42+00:00
-hue-saigon-morin,hue-chay-thanh-lieu,drive,3,1222,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-san-may,drive,3,2160,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-loving-hut,drive,3,2556,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-lien-hoa,drive,2,1028,osrm,2026-12-12T07:35:42+00:00
@@ -2423,7 +2280,6 @@ hue-saigon-morin,hue-huong-com-hen,drive,2,1201,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-com-hen-han-mac-tu,drive,2,1197,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-cafe-muoi,drive,3,1286,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-ca-phe-muoi-dang-thai-than,drive,5,2874,osrm,2026-12-12T07:35:42+00:00
-hue-saigon-morin,hue-di-nhien-tra-that,drive,5,2692,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-ancient-hue-royal-cuisine,drive,6,3805,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-bep-thi,drive,2,764,osrm,2026-12-12T07:35:42+00:00
 hue-saigon-morin,hue-quan-chay-tinh,drive,2,866,osrm,2026-12-12T07:35:42+00:00
@@ -2463,7 +2319,6 @@ hue-indochine-palace,hue-madam-thu,drive,3,1451,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-lac-thien,drive,4,2738,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-lac-thanh,drive,4,2749,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-com-hen-hoa-dong,drive,5,3434,osrm,2026-12-12T07:35:42+00:00
-hue-indochine-palace,hue-chay-thanh-lieu,drive,3,1882,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-san-may,drive,4,3085,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-loving-hut,drive,2,1656,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-lien-hoa,drive,2,681,osrm,2026-12-12T07:35:42+00:00
@@ -2517,7 +2372,6 @@ hue-indochine-palace,hue-huong-com-hen,drive,3,2126,osrm,2026-12-12T07:35:42+00:
 hue-indochine-palace,hue-com-hen-han-mac-tu,drive,3,2122,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-cafe-muoi,drive,2,368,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-ca-phe-muoi-dang-thai-than,drive,6,3646,osrm,2026-12-12T07:35:42+00:00
-hue-indochine-palace,hue-di-nhien-tra-that,drive,5,3464,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-ancient-hue-royal-cuisine,drive,7,4576,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-bep-thi,drive,3,1392,osrm,2026-12-12T07:35:42+00:00
 hue-indochine-palace,hue-quan-chay-tinh,drive,3,1715,osrm,2026-12-12T07:35:42+00:00
@@ -2557,7 +2411,6 @@ hue-la-residence,hue-madam-thu,drive,4,2287,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-lac-thien,drive,4,2311,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-lac-thanh,drive,4,2322,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-com-hen-hoa-dong,drive,6,3823,osrm,2026-12-12T07:35:42+00:00
-hue-la-residence,hue-chay-thanh-lieu,drive,4,2536,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-san-may,drive,5,3474,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-loving-hut,drive,4,3389,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-lien-hoa,drive,3,2143,osrm,2026-12-12T07:35:42+00:00
@@ -2611,7 +2464,6 @@ hue-la-residence,hue-huong-com-hen,drive,4,2515,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-com-hen-han-mac-tu,drive,4,2511,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-cafe-muoi,drive,4,2400,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-ca-phe-muoi-dang-thai-than,drive,5,3177,osrm,2026-12-12T07:35:42+00:00
-hue-la-residence,hue-di-nhien-tra-that,drive,5,2956,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-ancient-hue-royal-cuisine,drive,5,2729,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-bep-thi,drive,4,2256,osrm,2026-12-12T07:35:42+00:00
 hue-la-residence,hue-quan-chay-tinh,drive,4,2329,osrm,2026-12-12T07:35:42+00:00
@@ -2651,7 +2503,6 @@ hue-silk-path,hue-madam-thu,drive,4,2361,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-lac-thien,drive,4,2385,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-lac-thanh,drive,4,2396,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-com-hen-hoa-dong,drive,6,3897,osrm,2026-12-12T07:35:42+00:00
-hue-silk-path,hue-chay-thanh-lieu,drive,4,2610,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-san-may,drive,5,3548,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-loving-hut,drive,4,3389,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-lien-hoa,drive,3,2217,osrm,2026-12-12T07:35:42+00:00
@@ -2705,7 +2556,6 @@ hue-silk-path,hue-huong-com-hen,drive,3,2589,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-com-hen-han-mac-tu,drive,3,2585,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-cafe-muoi,drive,4,2474,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-ca-phe-muoi-dang-thai-than,drive,5,2972,osrm,2026-12-12T07:35:42+00:00
-hue-silk-path,hue-di-nhien-tra-that,drive,4,2751,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-ancient-hue-royal-cuisine,drive,4,2524,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-bep-thi,drive,3,2330,osrm,2026-12-12T07:35:42+00:00
 hue-silk-path,hue-quan-chay-tinh,drive,4,2403,osrm,2026-12-12T07:35:42+00:00
@@ -2745,7 +2595,6 @@ hue-senna,hue-madam-thu,drive,2,574,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-lac-thien,drive,4,2226,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-lac-thanh,drive,4,2237,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-com-hen-hoa-dong,drive,5,2799,osrm,2026-12-12T07:35:42+00:00
-hue-senna,hue-chay-thanh-lieu,drive,3,942,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-san-may,drive,4,2450,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-loving-hut,drive,3,2286,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-lien-hoa,drive,2,759,osrm,2026-12-12T07:35:42+00:00
@@ -2799,7 +2648,6 @@ hue-senna,hue-huong-com-hen,drive,2,1491,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-com-hen-han-mac-tu,drive,2,1487,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-cafe-muoi,drive,2,1016,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-ca-phe-muoi-dang-thai-than,drive,5,3134,osrm,2026-12-12T07:35:42+00:00
-hue-senna,hue-di-nhien-tra-that,drive,5,2952,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-ancient-hue-royal-cuisine,drive,6,4065,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-bep-thi,drive,2,515,osrm,2026-12-12T07:35:42+00:00
 hue-senna,hue-quan-chay-tinh,drive,2,617,osrm,2026-12-12T07:35:42+00:00
@@ -2839,7 +2687,6 @@ hue-cau-truong-tien,hue-madam-thu,drive,2,1063,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-lac-thien,drive,3,1720,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-lac-thanh,drive,3,1731,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-com-hen-hoa-dong,drive,4,2599,osrm,2026-12-12T07:35:42+00:00
-hue-cau-truong-tien,hue-chay-thanh-lieu,drive,2,1312,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-san-may,drive,3,2250,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-loving-hut,drive,3,2795,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-lien-hoa,drive,2,1267,osrm,2026-12-12T07:35:42+00:00
@@ -2893,7 +2740,6 @@ hue-cau-truong-tien,hue-huong-com-hen,drive,2,1291,osrm,2026-12-12T07:35:42+00:0
 hue-cau-truong-tien,hue-com-hen-han-mac-tu,drive,2,1287,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-cafe-muoi,drive,3,1525,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-ca-phe-muoi-dang-thai-than,drive,5,2629,osrm,2026-12-12T07:35:42+00:00
-hue-cau-truong-tien,hue-di-nhien-tra-that,drive,4,2446,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-ancient-hue-royal-cuisine,drive,5,3559,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-bep-thi,drive,2,1032,osrm,2026-12-12T07:35:42+00:00
 hue-cau-truong-tien,hue-quan-chay-tinh,drive,2,1105,osrm,2026-12-12T07:35:42+00:00
@@ -2933,7 +2779,6 @@ hue-cho-dong-ba,hue-madam-thu,drive,3,1843,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-lac-thien,drive,4,1908,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-lac-thanh,drive,4,1919,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-com-hen-hoa-dong,drive,5,3380,osrm,2026-12-12T07:35:42+00:00
-hue-cho-dong-ba,hue-chay-thanh-lieu,drive,4,2092,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-san-may,drive,5,3030,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-loving-hut,drive,4,3575,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-lien-hoa,drive,3,2048,osrm,2026-12-12T07:35:42+00:00
@@ -2987,7 +2832,6 @@ hue-cho-dong-ba,hue-huong-com-hen,drive,3,2072,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-com-hen-han-mac-tu,drive,3,2067,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-cafe-muoi,drive,4,2305,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-ca-phe-muoi-dang-thai-than,drive,5,2508,osrm,2026-12-12T07:35:42+00:00
-hue-cho-dong-ba,hue-di-nhien-tra-that,drive,4,2634,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-ancient-hue-royal-cuisine,drive,6,3746,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-bep-thi,drive,3,1812,osrm,2026-12-12T07:35:42+00:00
 hue-cho-dong-ba,hue-quan-chay-tinh,drive,3,1885,osrm,2026-12-12T07:35:42+00:00
@@ -3027,7 +2871,6 @@ hue-chua-tu-dam,hue-madam-thu,drive,5,3168,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-lac-thien,drive,5,3193,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-lac-thanh,drive,5,3204,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-com-hen-hoa-dong,drive,7,4705,osrm,2026-12-12T07:35:42+00:00
-hue-chua-tu-dam,hue-chay-thanh-lieu,drive,5,3418,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-san-may,drive,6,4356,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-loving-hut,drive,5,4694,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-lien-hoa,drive,4,3024,osrm,2026-12-12T07:35:42+00:00
@@ -3081,7 +2924,6 @@ hue-chua-tu-dam,hue-huong-com-hen,drive,4,3397,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-com-hen-han-mac-tu,drive,4,3393,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-cafe-muoi,drive,5,2916,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-ca-phe-muoi-dang-thai-than,drive,6,3735,osrm,2026-12-12T07:35:42+00:00
-hue-chua-tu-dam,hue-di-nhien-tra-that,drive,5,3514,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-ancient-hue-royal-cuisine,drive,6,3288,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-bep-thi,drive,4,3137,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-dam,hue-quan-chay-tinh,drive,5,3211,osrm,2026-12-12T07:35:42+00:00
@@ -3121,7 +2963,6 @@ hue-lang-minh-mang,hue-madam-thu,drive,11,14032,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-lac-thien,drive,13,13587,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-lac-thanh,drive,13,13598,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-com-hen-hoa-dong,drive,14,16339,osrm,2026-12-12T07:35:42+00:00
-hue-lang-minh-mang,hue-chay-thanh-lieu,drive,11,14020,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-san-may,drive,13,15913,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-loving-hut,drive,9,12428,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-lien-hoa,drive,11,13515,osrm,2026-12-12T07:35:42+00:00
@@ -3175,7 +3016,6 @@ hue-lang-minh-mang,hue-huong-com-hen,drive,12,14651,osrm,2026-12-12T07:35:42+00:
 hue-lang-minh-mang,hue-com-hen-han-mac-tu,drive,12,14647,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-cafe-muoi,drive,10,13113,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-ca-phe-muoi-dang-thai-than,drive,13,14130,osrm,2026-12-12T07:35:42+00:00
-hue-lang-minh-mang,hue-di-nhien-tra-that,drive,13,13908,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-ancient-hue-royal-cuisine,drive,13,13682,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-bep-thi,drive,11,14001,osrm,2026-12-12T07:35:42+00:00
 hue-lang-minh-mang,hue-quan-chay-tinh,drive,11,13853,osrm,2026-12-12T07:35:42+00:00
@@ -3215,7 +3055,6 @@ hue-cung-an-dinh,hue-madam-thu,drive,3,1841,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-lac-thien,drive,5,3380,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-lac-thanh,drive,5,3391,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-com-hen-hoa-dong,drive,6,4148,osrm,2026-12-12T07:35:42+00:00
-hue-cung-an-dinh,hue-chay-thanh-lieu,drive,3,1829,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-san-may,drive,5,3722,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-loving-hut,drive,2,1603,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-lien-hoa,drive,2,1323,osrm,2026-12-12T07:35:42+00:00
@@ -3269,7 +3108,6 @@ hue-cung-an-dinh,hue-huong-com-hen,drive,4,2460,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-com-hen-han-mac-tu,drive,4,2456,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-cafe-muoi,drive,2,922,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-ca-phe-muoi-dang-thai-than,drive,7,4288,osrm,2026-12-12T07:35:42+00:00
-hue-cung-an-dinh,hue-di-nhien-tra-that,drive,6,4106,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-ancient-hue-royal-cuisine,drive,7,4537,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-bep-thi,drive,3,1810,osrm,2026-12-12T07:35:42+00:00
 hue-cung-an-dinh,hue-quan-chay-tinh,drive,3,1662,osrm,2026-12-12T07:35:42+00:00
@@ -3309,7 +3147,6 @@ hue-lang-thieu-tri,hue-madam-thu,drive,8,8295,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-lac-thien,drive,10,7850,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-lac-thanh,drive,10,7860,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-com-hen-hoa-dong,drive,11,10602,osrm,2026-12-12T07:35:42+00:00
-hue-lang-thieu-tri,hue-chay-thanh-lieu,drive,8,8283,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-san-may,drive,10,10176,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-loving-hut,drive,7,6691,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-lien-hoa,drive,8,7777,osrm,2026-12-12T07:35:42+00:00
@@ -3363,7 +3200,6 @@ hue-lang-thieu-tri,hue-huong-com-hen,drive,9,8914,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-com-hen-han-mac-tu,drive,9,8910,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-cafe-muoi,drive,7,7376,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-ca-phe-muoi-dang-thai-than,drive,11,8392,osrm,2026-12-12T07:35:42+00:00
-hue-lang-thieu-tri,hue-di-nhien-tra-that,drive,10,8171,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-ancient-hue-royal-cuisine,drive,10,7945,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-bep-thi,drive,8,8264,osrm,2026-12-12T07:35:42+00:00
 hue-lang-thieu-tri,hue-quan-chay-tinh,drive,8,8116,osrm,2026-12-12T07:35:42+00:00
@@ -3403,7 +3239,6 @@ hue-lang-dong-khanh,hue-madam-thu,drive,10,6985,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-lac-thien,drive,11,6540,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-lac-thanh,drive,11,6551,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-com-hen-hoa-dong,drive,13,9293,osrm,2026-12-12T07:35:42+00:00
-hue-lang-dong-khanh,hue-chay-thanh-lieu,drive,10,6974,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-san-may,drive,12,8867,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-loving-hut,drive,8,5382,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-lien-hoa,drive,9,6468,osrm,2026-12-12T07:35:42+00:00
@@ -3457,7 +3292,6 @@ hue-lang-dong-khanh,hue-huong-com-hen,drive,11,7605,osrm,2026-12-12T07:35:42+00:
 hue-lang-dong-khanh,hue-com-hen-han-mac-tu,drive,11,7600,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-cafe-muoi,drive,9,6067,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-ca-phe-muoi-dang-thai-than,drive,12,7083,osrm,2026-12-12T07:35:42+00:00
-hue-lang-dong-khanh,hue-di-nhien-tra-that,drive,12,6862,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-ancient-hue-royal-cuisine,drive,12,6635,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-bep-thi,drive,10,6955,osrm,2026-12-12T07:35:42+00:00
 hue-lang-dong-khanh,hue-quan-chay-tinh,drive,9,6807,osrm,2026-12-12T07:35:42+00:00
@@ -3497,7 +3331,6 @@ hue-lang-duc-duc,hue-madam-thu,drive,5,3163,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-lac-thien,drive,7,3623,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-lac-thanh,drive,7,3633,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-com-hen-hoa-dong,drive,8,5470,osrm,2026-12-12T07:35:42+00:00
-hue-lang-duc-duc,hue-chay-thanh-lieu,drive,5,3151,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-san-may,drive,7,5044,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-loving-hut,drive,3,1559,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-lien-hoa,drive,4,2645,osrm,2026-12-12T07:35:42+00:00
@@ -3551,7 +3384,6 @@ hue-lang-duc-duc,hue-huong-com-hen,drive,6,3782,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-com-hen-han-mac-tu,drive,6,3778,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-cafe-muoi,drive,4,2244,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-ca-phe-muoi-dang-thai-than,drive,8,4531,osrm,2026-12-12T07:35:42+00:00
-hue-lang-duc-duc,hue-di-nhien-tra-that,drive,8,4349,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-ancient-hue-royal-cuisine,drive,9,5045,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-bep-thi,drive,5,3132,osrm,2026-12-12T07:35:42+00:00
 hue-lang-duc-duc,hue-quan-chay-tinh,drive,5,2984,osrm,2026-12-12T07:35:42+00:00
@@ -3591,7 +3423,6 @@ hue-ho-quyen,hue-madam-thu,drive,9,5644,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-lac-thien,drive,9,5559,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-lac-thanh,drive,9,5570,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-com-hen-hoa-dong,drive,11,7181,osrm,2026-12-12T07:35:42+00:00
-hue-ho-quyen,hue-chay-thanh-lieu,drive,9,5893,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-san-may,drive,10,6831,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-loving-hut,drive,9,6672,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-lien-hoa,drive,8,5500,osrm,2026-12-12T07:35:42+00:00
@@ -3645,7 +3476,6 @@ hue-ho-quyen,hue-huong-com-hen,drive,8,5873,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-com-hen-han-mac-tu,drive,8,5869,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-cafe-muoi,drive,9,5757,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-ca-phe-muoi-dang-thai-than,drive,8,4997,osrm,2026-12-12T07:35:42+00:00
-hue-ho-quyen,hue-di-nhien-tra-that,drive,8,4776,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-ancient-hue-royal-cuisine,drive,8,4550,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-bep-thi,drive,8,5613,osrm,2026-12-12T07:35:42+00:00
 hue-ho-quyen,hue-quan-chay-tinh,drive,9,5686,osrm,2026-12-12T07:35:42+00:00
@@ -3685,7 +3515,6 @@ hue-dien-hon-chen,hue-madam-thu,drive,21,15025,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-lac-thien,drive,20,13770,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-lac-thanh,drive,20,13780,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-com-hen-hoa-dong,drive,23,16562,osrm,2026-12-12T07:35:42+00:00
-hue-dien-hon-chen,hue-chay-thanh-lieu,drive,21,15275,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-san-may,drive,22,16213,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-loving-hut,drive,21,19502,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-lien-hoa,drive,20,14895,osrm,2026-12-12T07:35:42+00:00
@@ -3739,7 +3568,6 @@ hue-dien-hon-chen,hue-huong-com-hen,drive,21,15254,osrm,2026-12-12T07:35:42+00:0
 hue-dien-hon-chen,hue-com-hen-han-mac-tu,drive,21,15250,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-cafe-muoi,drive,21,15153,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-ca-phe-muoi-dang-thai-than,drive,19,13208,osrm,2026-12-12T07:35:42+00:00
-hue-dien-hon-chen,hue-di-nhien-tra-that,drive,19,12987,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-ancient-hue-royal-cuisine,drive,17,11086,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-bep-thi,drive,21,14995,osrm,2026-12-12T07:35:42+00:00
 hue-dien-hon-chen,hue-quan-chay-tinh,drive,21,15066,osrm,2026-12-12T07:35:42+00:00
@@ -3779,7 +3607,6 @@ hue-van-thanh,hue-madam-thu,drive,11,7938,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-lac-thien,drive,9,6682,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-lac-thanh,drive,9,6693,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-com-hen-hoa-dong,drive,13,9474,osrm,2026-12-12T07:35:42+00:00
-hue-van-thanh,hue-chay-thanh-lieu,drive,11,8187,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-san-may,drive,12,9125,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-loving-hut,drive,11,9335,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-lien-hoa,drive,10,7808,osrm,2026-12-12T07:35:42+00:00
@@ -3833,7 +3660,6 @@ hue-van-thanh,hue-huong-com-hen,drive,10,8166,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-com-hen-han-mac-tu,drive,10,8162,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-cafe-muoi,drive,11,8065,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-ca-phe-muoi-dang-thai-than,drive,9,6121,osrm,2026-12-12T07:35:42+00:00
-hue-van-thanh,hue-di-nhien-tra-that,drive,9,5899,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-ancient-hue-royal-cuisine,drive,7,3998,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-bep-thi,drive,10,7907,osrm,2026-12-12T07:35:42+00:00
 hue-van-thanh,hue-quan-chay-tinh,drive,11,7978,osrm,2026-12-12T07:35:42+00:00
@@ -3873,7 +3699,6 @@ hue-ho-tinh-tam,hue-madam-thu,drive,6,3321,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-lac-thien,drive,4,1640,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-lac-thanh,drive,4,1651,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-com-hen-hoa-dong,drive,8,4858,osrm,2026-12-12T07:35:42+00:00
-hue-ho-tinh-tam,hue-chay-thanh-lieu,drive,6,3571,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-san-may,drive,7,4509,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-loving-hut,drive,7,5148,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-lien-hoa,drive,6,3620,osrm,2026-12-12T07:35:42+00:00
@@ -3927,7 +3752,6 @@ hue-ho-tinh-tam,hue-huong-com-hen,drive,6,3550,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-com-hen-han-mac-tu,drive,6,3546,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-cafe-muoi,drive,7,3878,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-ca-phe-muoi-dang-thai-than,drive,4,1281,osrm,2026-12-12T07:35:42+00:00
-hue-ho-tinh-tam,hue-di-nhien-tra-that,drive,4,1963,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-ancient-hue-royal-cuisine,drive,8,4144,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-bep-thi,drive,6,3291,osrm,2026-12-12T07:35:42+00:00
 hue-ho-tinh-tam,hue-quan-chay-tinh,drive,6,3364,osrm,2026-12-12T07:35:42+00:00
@@ -3967,7 +3791,6 @@ hue-chua-tu-hieu,hue-madam-thu,drive,9,7037,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-lac-thien,drive,10,5777,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-lac-thanh,drive,10,5788,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-com-hen-hoa-dong,drive,12,9344,osrm,2026-12-12T07:35:42+00:00
-hue-chua-tu-hieu,hue-chay-thanh-lieu,drive,8,7025,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-san-may,drive,11,8919,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-loving-hut,drive,7,5433,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-lien-hoa,drive,8,6520,osrm,2026-12-12T07:35:42+00:00
@@ -4021,7 +3844,6 @@ hue-chua-tu-hieu,hue-huong-com-hen,drive,10,5981,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-com-hen-han-mac-tu,drive,10,5977,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-cafe-muoi,drive,8,6118,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-ca-phe-muoi-dang-thai-than,drive,10,5301,osrm,2026-12-12T07:35:42+00:00
-hue-chua-tu-hieu,hue-di-nhien-tra-that,drive,10,5080,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-ancient-hue-royal-cuisine,drive,10,4853,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-bep-thi,drive,9,7006,osrm,2026-12-12T07:35:42+00:00
 hue-chua-tu-hieu,hue-quan-chay-tinh,drive,8,6859,osrm,2026-12-12T07:35:42+00:00
@@ -4061,7 +3883,6 @@ hue-chua-huyen-khong-son-thuong,hue-madam-thu,drive,20,15511,osrm,2026-12-12T07:
 hue-chua-huyen-khong-son-thuong,hue-lac-thien,drive,19,14255,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-lac-thanh,drive,19,14266,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-com-hen-hoa-dong,drive,22,17047,osrm,2026-12-12T07:35:42+00:00
-hue-chua-huyen-khong-son-thuong,hue-chay-thanh-lieu,drive,20,15760,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-san-may,drive,21,16698,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-loving-hut,drive,20,16908,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-lien-hoa,drive,19,15380,osrm,2026-12-12T07:35:42+00:00
@@ -4115,7 +3936,6 @@ hue-chua-huyen-khong-son-thuong,hue-huong-com-hen,drive,20,15739,osrm,2026-12-12
 hue-chua-huyen-khong-son-thuong,hue-com-hen-han-mac-tu,drive,20,15735,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-cafe-muoi,drive,20,15638,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-ca-phe-muoi-dang-thai-than,drive,18,13694,osrm,2026-12-12T07:35:42+00:00
-hue-chua-huyen-khong-son-thuong,hue-di-nhien-tra-that,drive,18,13472,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-ancient-hue-royal-cuisine,drive,16,11571,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-bep-thi,drive,20,15480,osrm,2026-12-12T07:35:42+00:00
 hue-chua-huyen-khong-son-thuong,hue-quan-chay-tinh,drive,20,15551,osrm,2026-12-12T07:35:42+00:00
@@ -4155,7 +3975,6 @@ hue-nha-tho-phu-cam,hue-madam-thu,drive,6,3585,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-lac-thien,drive,7,3757,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-lac-thanh,drive,7,3768,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-com-hen-hoa-dong,drive,8,4754,osrm,2026-12-12T07:35:42+00:00
-hue-nha-tho-phu-cam,hue-chay-thanh-lieu,drive,5,3573,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-san-may,drive,7,4405,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-loving-hut,drive,5,3348,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-lien-hoa,drive,4,2319,osrm,2026-12-12T07:35:42+00:00
@@ -4209,7 +4028,6 @@ hue-nha-tho-phu-cam,hue-huong-com-hen,drive,6,3446,osrm,2026-12-12T07:35:42+00:0
 hue-nha-tho-phu-cam,hue-com-hen-han-mac-tu,drive,6,3442,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-cafe-muoi,drive,5,2666,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-ca-phe-muoi-dang-thai-than,drive,8,4673,osrm,2026-12-12T07:35:42+00:00
-hue-nha-tho-phu-cam,hue-di-nhien-tra-that,drive,7,4452,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-ancient-hue-royal-cuisine,drive,8,4225,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-bep-thi,drive,6,2753,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-phu-cam,hue-quan-chay-tinh,drive,5,3407,osrm,2026-12-12T07:35:42+00:00
@@ -4249,7 +4067,6 @@ hue-doi-vong-canh,hue-madam-thu,drive,9,9614,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-lac-thien,drive,11,9169,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-lac-thanh,drive,11,9180,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-com-hen-hoa-dong,drive,12,11921,osrm,2026-12-12T07:35:42+00:00
-hue-doi-vong-canh,hue-chay-thanh-lieu,drive,9,9602,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-san-may,drive,11,11495,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-loving-hut,drive,7,8010,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-lien-hoa,drive,9,9097,osrm,2026-12-12T07:35:42+00:00
@@ -4303,7 +4120,6 @@ hue-doi-vong-canh,hue-huong-com-hen,drive,10,10233,osrm,2026-12-12T07:35:42+00:0
 hue-doi-vong-canh,hue-com-hen-han-mac-tu,drive,10,10229,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-cafe-muoi,drive,8,8695,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-ca-phe-muoi-dang-thai-than,drive,11,7196,osrm,2026-12-12T07:35:42+00:00
-hue-doi-vong-canh,hue-di-nhien-tra-that,drive,11,6975,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-ancient-hue-royal-cuisine,drive,11,6749,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-bep-thi,drive,9,9583,osrm,2026-12-12T07:35:42+00:00
 hue-doi-vong-canh,hue-quan-chay-tinh,drive,9,9435,osrm,2026-12-12T07:35:42+00:00
@@ -4343,7 +4159,6 @@ hue-pha-tam-giang,hue-madam-thu,drive,19,20522,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-lac-thien,drive,21,20870,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-lac-thanh,drive,21,20881,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-com-hen-hoa-dong,drive,18,19204,osrm,2026-12-12T07:35:42+00:00
-hue-pha-tam-giang,hue-chay-thanh-lieu,drive,18,19947,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-san-may,drive,17,18726,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-loving-hut,drive,20,22273,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-lien-hoa,drive,19,20583,osrm,2026-12-12T07:35:42+00:00
@@ -4397,7 +4212,6 @@ hue-pha-tam-giang,hue-huong-com-hen,drive,18,19474,osrm,2026-12-12T07:35:42+00:0
 hue-pha-tam-giang,hue-com-hen-han-mac-tu,drive,18,19567,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-cafe-muoi,drive,19,20803,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-ca-phe-muoi-dang-thai-than,drive,22,21161,osrm,2026-12-12T07:35:42+00:00
-hue-pha-tam-giang,hue-di-nhien-tra-that,drive,22,19739,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-ancient-hue-royal-cuisine,drive,24,24307,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-bep-thi,drive,19,20491,osrm,2026-12-12T07:35:42+00:00
 hue-pha-tam-giang,hue-quan-chay-tinh,drive,18,20344,osrm,2026-12-12T07:35:42+00:00
@@ -4437,7 +4251,6 @@ hue-lang-co-phuoc-tich,hue-madam-thu,drive,34,40769,osrm,2026-12-12T07:35:42+00:
 hue-lang-co-phuoc-tich,hue-lac-thien,drive,33,39513,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-lac-thanh,drive,33,39524,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-com-hen-hoa-dong,drive,36,41518,osrm,2026-12-12T07:35:42+00:00
-hue-lang-co-phuoc-tich,hue-chay-thanh-lieu,drive,35,41019,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-san-may,drive,35,41040,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-loving-hut,drive,35,42167,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-lien-hoa,drive,34,40639,osrm,2026-12-12T07:35:42+00:00
@@ -4491,7 +4304,6 @@ hue-lang-co-phuoc-tich,hue-huong-com-hen,drive,34,40998,osrm,2026-12-12T07:35:42
 hue-lang-co-phuoc-tich,hue-com-hen-han-mac-tu,drive,34,40994,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-cafe-muoi,drive,34,40896,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-ca-phe-muoi-dang-thai-than,drive,32,37691,osrm,2026-12-12T07:35:42+00:00
-hue-lang-co-phuoc-tich,hue-di-nhien-tra-that,drive,31,37470,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-ancient-hue-royal-cuisine,drive,32,37325,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-bep-thi,drive,34,40739,osrm,2026-12-12T07:35:42+00:00
 hue-lang-co-phuoc-tich,hue-quan-chay-tinh,drive,34,40810,osrm,2026-12-12T07:35:42+00:00
@@ -4531,7 +4343,6 @@ hue-ky-dai,hue-madam-thu,drive,4,2634,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-lac-thien,drive,3,1378,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-lac-thanh,drive,3,1389,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-com-hen-hoa-dong,drive,6,4171,osrm,2026-12-12T07:35:42+00:00
-hue-ky-dai,hue-chay-thanh-lieu,drive,4,2883,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-san-may,drive,5,3822,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-loving-hut,drive,5,4031,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-lien-hoa,drive,3,2504,osrm,2026-12-12T07:35:42+00:00
@@ -4585,7 +4396,6 @@ hue-ky-dai,hue-huong-com-hen,drive,4,2863,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-com-hen-han-mac-tu,drive,4,2859,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-cafe-muoi,drive,4,2761,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-ca-phe-muoi-dang-thai-than,drive,3,1467,osrm,2026-12-12T07:35:42+00:00
-hue-ky-dai,hue-di-nhien-tra-that,drive,3,1285,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-ancient-hue-royal-cuisine,drive,4,2398,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-bep-thi,drive,4,2603,osrm,2026-12-12T07:35:42+00:00
 hue-ky-dai,hue-quan-chay-tinh,drive,4,2674,osrm,2026-12-12T07:35:42+00:00
@@ -4625,7 +4435,6 @@ hue-dan-nam-giao,hue-madam-thu,drive,5,4916,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-lac-thien,drive,7,4744,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-lac-thanh,drive,7,4755,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-com-hen-hoa-dong,drive,8,7223,osrm,2026-12-12T07:35:42+00:00
-hue-dan-nam-giao,hue-chay-thanh-lieu,drive,5,4904,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-san-may,drive,7,6797,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-loving-hut,drive,3,3312,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-lien-hoa,drive,4,4399,osrm,2026-12-12T07:35:42+00:00
@@ -4679,7 +4488,6 @@ hue-dan-nam-giao,hue-huong-com-hen,drive,6,5535,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-com-hen-han-mac-tu,drive,6,5531,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-cafe-muoi,drive,4,3997,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-ca-phe-muoi-dang-thai-than,drive,8,5287,osrm,2026-12-12T07:35:42+00:00
-hue-dan-nam-giao,hue-di-nhien-tra-that,drive,7,5066,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-ancient-hue-royal-cuisine,drive,7,4840,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-bep-thi,drive,5,4885,osrm,2026-12-12T07:35:42+00:00
 hue-dan-nam-giao,hue-quan-chay-tinh,drive,5,4737,osrm,2026-12-12T07:35:42+00:00
@@ -4719,7 +4527,6 @@ hue-lang-gia-long,hue-madam-thu,drive,22,19928,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-lac-thien,drive,23,19483,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-lac-thanh,drive,23,19494,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-com-hen-hoa-dong,drive,25,22236,osrm,2026-12-12T07:35:42+00:00
-hue-lang-gia-long,hue-chay-thanh-lieu,drive,21,19917,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-san-may,drive,24,21810,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-loving-hut,drive,20,18325,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-lien-hoa,drive,21,19411,osrm,2026-12-12T07:35:42+00:00
@@ -4773,7 +4580,6 @@ hue-lang-gia-long,hue-huong-com-hen,drive,23,20548,osrm,2026-12-12T07:35:42+00:0
 hue-lang-gia-long,hue-com-hen-han-mac-tu,drive,23,20544,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-cafe-muoi,drive,21,19010,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-ca-phe-muoi-dang-thai-than,drive,24,20026,osrm,2026-12-12T07:35:42+00:00
-hue-lang-gia-long,hue-di-nhien-tra-that,drive,24,19805,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-ancient-hue-royal-cuisine,drive,24,19578,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-bep-thi,drive,22,19898,osrm,2026-12-12T07:35:42+00:00
 hue-lang-gia-long,hue-quan-chay-tinh,drive,21,19750,osrm,2026-12-12T07:35:42+00:00
@@ -4813,7 +4619,6 @@ hue-kinh-thanh,hue-madam-thu,drive,4,2589,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-lac-thien,drive,3,1203,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-lac-thanh,drive,3,1214,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-com-hen-hoa-dong,drive,6,4126,osrm,2026-12-12T07:35:42+00:00
-hue-kinh-thanh,hue-chay-thanh-lieu,drive,4,2839,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-san-may,drive,5,3777,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-loving-hut,drive,5,4321,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-lien-hoa,drive,4,2794,osrm,2026-12-12T07:35:42+00:00
@@ -4867,7 +4672,6 @@ hue-kinh-thanh,hue-huong-com-hen,drive,4,2818,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-com-hen-han-mac-tu,drive,4,2814,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-cafe-muoi,drive,5,3051,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-ca-phe-muoi-dang-thai-than,drive,4,1494,osrm,2026-12-12T07:35:42+00:00
-hue-kinh-thanh,hue-di-nhien-tra-that,drive,4,2454,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-ancient-hue-royal-cuisine,drive,7,4492,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-bep-thi,drive,4,2559,osrm,2026-12-12T07:35:42+00:00
 hue-kinh-thanh,hue-quan-chay-tinh,drive,4,2632,osrm,2026-12-12T07:35:42+00:00
@@ -4907,7 +4711,6 @@ hue-song-huong,hue-madam-thu,drive,2,546,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-lac-thien,drive,4,2234,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-lac-thanh,drive,4,2245,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-com-hen-hoa-dong,drive,4,2083,osrm,2026-12-12T07:35:42+00:00
-hue-song-huong,hue-chay-thanh-lieu,drive,2,796,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-san-may,drive,3,1734,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-loving-hut,drive,3,2813,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-lien-hoa,drive,2,1285,osrm,2026-12-12T07:35:42+00:00
@@ -4961,7 +4764,6 @@ hue-song-huong,hue-huong-com-hen,drive,1,775,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-com-hen-han-mac-tu,drive,1,771,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-cafe-muoi,drive,3,1542,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-ca-phe-muoi-dang-thai-than,drive,5,3142,osrm,2026-12-12T07:35:42+00:00
-hue-song-huong,hue-di-nhien-tra-that,drive,5,2960,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-ancient-hue-royal-cuisine,drive,6,4072,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-bep-thi,drive,1,516,osrm,2026-12-12T07:35:42+00:00
 hue-song-huong,hue-quan-chay-tinh,drive,2,611,osrm,2026-12-12T07:35:42+00:00
@@ -5001,7 +4803,6 @@ hue-nha-tho-dong-chua-cuu-the,hue-madam-thu,drive,3,1905,osrm,2026-12-12T07:35:4
 hue-nha-tho-dong-chua-cuu-the,hue-lac-thien,drive,5,3444,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-lac-thanh,drive,5,3455,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-com-hen-hoa-dong,drive,6,4212,osrm,2026-12-12T07:35:42+00:00
-hue-nha-tho-dong-chua-cuu-the,hue-chay-thanh-lieu,drive,2,1893,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-san-may,drive,5,3786,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-loving-hut,drive,2,1667,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-lien-hoa,drive,2,1388,osrm,2026-12-12T07:35:42+00:00
@@ -5055,7 +4856,6 @@ hue-nha-tho-dong-chua-cuu-the,hue-huong-com-hen,drive,4,2524,osrm,2026-12-12T07:
 hue-nha-tho-dong-chua-cuu-the,hue-com-hen-han-mac-tu,drive,4,2520,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-cafe-muoi,drive,2,986,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-ca-phe-muoi-dang-thai-than,drive,7,4352,osrm,2026-12-12T07:35:42+00:00
-hue-nha-tho-dong-chua-cuu-the,hue-di-nhien-tra-that,drive,6,4170,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-ancient-hue-royal-cuisine,drive,7,4524,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-bep-thi,drive,3,1874,osrm,2026-12-12T07:35:42+00:00
 hue-nha-tho-dong-chua-cuu-the,hue-quan-chay-tinh,drive,2,1726,osrm,2026-12-12T07:35:42+00:00
@@ -5095,7 +4895,6 @@ hue-pho-di-bo,hue-madam-thu,drive,2,964,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-lac-thien,drive,3,1816,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-lac-thanh,drive,3,1827,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-com-hen-hoa-dong,drive,4,2501,osrm,2026-12-12T07:35:42+00:00
-hue-pho-di-bo,hue-chay-thanh-lieu,drive,2,1214,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-san-may,drive,3,2152,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-loving-hut,drive,3,2696,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-lien-hoa,drive,2,1169,osrm,2026-12-12T07:35:42+00:00
@@ -5149,7 +4948,6 @@ hue-pho-di-bo,hue-huong-com-hen,drive,2,1193,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-com-hen-han-mac-tu,drive,2,1189,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-cafe-muoi,drive,3,1426,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-ca-phe-muoi-dang-thai-than,drive,5,2724,osrm,2026-12-12T07:35:42+00:00
-hue-pho-di-bo,hue-di-nhien-tra-that,drive,4,2542,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-ancient-hue-royal-cuisine,drive,6,3655,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-bep-thi,drive,2,934,osrm,2026-12-12T07:35:42+00:00
 hue-pho-di-bo,hue-quan-chay-tinh,drive,2,1007,osrm,2026-12-12T07:35:42+00:00
@@ -5189,7 +4987,6 @@ hue-vuon-quoc-gia-bach-ma,hue-madam-thu,drive,62,48508,osrm,2026-12-12T07:35:42+
 hue-vuon-quoc-gia-bach-ma,hue-lac-thien,drive,65,50047,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-lac-thanh,drive,65,50058,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-com-hen-hoa-dong,drive,66,50815,osrm,2026-12-12T07:35:42+00:00
-hue-vuon-quoc-gia-bach-ma,hue-chay-thanh-lieu,drive,62,48496,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-san-may,drive,65,50390,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-loving-hut,drive,60,45885,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-lien-hoa,drive,62,47991,osrm,2026-12-12T07:35:42+00:00
@@ -5243,7 +5040,6 @@ hue-vuon-quoc-gia-bach-ma,hue-huong-com-hen,drive,63,49127,osrm,2026-12-12T07:35
 hue-vuon-quoc-gia-bach-ma,hue-com-hen-han-mac-tu,drive,63,49123,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-cafe-muoi,drive,62,47589,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-ca-phe-muoi-dang-thai-than,drive,66,50956,osrm,2026-12-12T07:35:42+00:00
-hue-vuon-quoc-gia-bach-ma,hue-di-nhien-tra-that,drive,66,50774,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-ancient-hue-royal-cuisine,drive,67,51886,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-bep-thi,drive,63,48477,osrm,2026-12-12T07:35:42+00:00
 hue-vuon-quoc-gia-bach-ma,hue-quan-chay-tinh,drive,62,48330,osrm,2026-12-12T07:35:42+00:00
@@ -5283,7 +5079,6 @@ hue-bien-thuan-an,hue-madam-thu,drive,26,25350,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-lac-thien,drive,29,25698,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-lac-thanh,drive,29,25709,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-com-hen-hoa-dong,drive,26,24031,osrm,2026-12-12T07:35:42+00:00
-hue-bien-thuan-an,hue-chay-thanh-lieu,drive,25,24775,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-san-may,drive,25,23554,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-loving-hut,drive,27,27100,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-lien-hoa,drive,26,25410,osrm,2026-12-12T07:35:42+00:00
@@ -5337,7 +5132,6 @@ hue-bien-thuan-an,hue-huong-com-hen,drive,25,24302,osrm,2026-12-12T07:35:42+00:0
 hue-bien-thuan-an,hue-com-hen-han-mac-tu,drive,26,24395,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-cafe-muoi,drive,26,25631,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-ca-phe-muoi-dang-thai-than,drive,30,25989,osrm,2026-12-12T07:35:42+00:00
-hue-bien-thuan-an,hue-di-nhien-tra-that,drive,30,26949,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-ancient-hue-royal-cuisine,drive,32,29135,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-bep-thi,drive,26,25319,osrm,2026-12-12T07:35:42+00:00
 hue-bien-thuan-an,hue-quan-chay-tinh,drive,26,25171,osrm,2026-12-12T07:35:42+00:00
@@ -5377,7 +5171,6 @@ hue-bun-bo-di-gai,hue-madam-thu,drive,1,89,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-lac-thien,drive,5,2692,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-lac-thanh,drive,5,2702,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-com-hen-hoa-dong,drive,4,1929,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-di-gai,hue-chay-thanh-lieu,drive,2,476,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-san-may,drive,3,1580,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-loving-hut,drive,3,2666,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-lien-hoa,drive,2,976,osrm,2026-12-12T07:35:42+00:00
@@ -5431,7 +5224,6 @@ hue-bun-bo-di-gai,hue-huong-com-hen,drive,1,621,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-com-hen-han-mac-tu,drive,1,617,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-cafe-muoi,drive,2,1196,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-ca-phe-muoi-dang-thai-than,drive,6,3600,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-di-gai,hue-di-nhien-tra-that,drive,5,3418,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-ancient-hue-royal-cuisine,drive,7,4530,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-bep-thi,drive,1,58,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-di-gai,hue-quan-chay-tinh,drive,1,267,osrm,2026-12-12T07:35:42+00:00
@@ -5471,7 +5263,6 @@ hue-bun-bo-quan-cam,hue-madam-thu,drive,1,409,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-lac-thien,drive,4,2372,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-lac-thanh,drive,4,2382,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-com-hen-hoa-dong,drive,3,1945,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-quan-cam,hue-chay-thanh-lieu,drive,2,658,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-san-may,drive,3,1596,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-loving-hut,drive,3,2950,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-lien-hoa,drive,2,1423,osrm,2026-12-12T07:35:42+00:00
@@ -5525,7 +5316,6 @@ hue-bun-bo-quan-cam,hue-huong-com-hen,drive,1,637,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-com-hen-han-mac-tu,drive,1,633,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-cafe-muoi,drive,3,1511,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-ca-phe-muoi-dang-thai-than,drive,5,3280,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-quan-cam,hue-di-nhien-tra-that,drive,5,3098,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-ancient-hue-royal-cuisine,drive,6,4210,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-bep-thi,drive,1,378,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-quan-cam,hue-quan-chay-tinh,drive,2,581,osrm,2026-12-12T07:35:42+00:00
@@ -5565,7 +5355,6 @@ hue-bun-bo-ba-nga,hue-madam-thu,drive,4,2676,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-lac-thien,drive,3,1259,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-lac-thanh,drive,3,1270,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-com-hen-hoa-dong,drive,7,4213,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-ba-nga,hue-chay-thanh-lieu,drive,5,2926,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-san-may,drive,6,3864,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-loving-hut,drive,5,4408,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-lien-hoa,drive,4,2881,osrm,2026-12-12T07:35:42+00:00
@@ -5619,7 +5408,6 @@ hue-bun-bo-ba-nga,hue-huong-com-hen,drive,4,2905,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-com-hen-han-mac-tu,drive,4,2901,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-cafe-muoi,drive,5,3138,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-ca-phe-muoi-dang-thai-than,drive,4,1550,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-ba-nga,hue-di-nhien-tra-that,drive,5,2510,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-ancient-hue-royal-cuisine,drive,7,4579,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-bep-thi,drive,4,2646,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-ba-nga,hue-quan-chay-tinh,drive,4,2719,osrm,2026-12-12T07:35:42+00:00
@@ -5659,7 +5447,6 @@ hue-bun-bo-kim-dong,hue-madam-thu,drive,3,1850,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-lac-thien,drive,4,2712,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-lac-thanh,drive,4,2723,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-com-hen-hoa-dong,drive,5,3408,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-kim-dong,hue-chay-thanh-lieu,drive,2,1838,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-san-may,drive,4,3059,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-loving-hut,drive,2,1613,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-lien-hoa,drive,1,655,osrm,2026-12-12T07:35:42+00:00
@@ -5713,7 +5500,6 @@ hue-bun-bo-kim-dong,hue-huong-com-hen,drive,3,2100,osrm,2026-12-12T07:35:42+00:0
 hue-bun-bo-kim-dong,hue-com-hen-han-mac-tu,drive,3,2096,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-cafe-muoi,drive,1,342,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-ca-phe-muoi-dang-thai-than,drive,6,3620,osrm,2026-12-12T07:35:42+00:00
-hue-bun-bo-kim-dong,hue-di-nhien-tra-that,drive,5,3438,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-ancient-hue-royal-cuisine,drive,7,4550,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-bep-thi,drive,3,1366,osrm,2026-12-12T07:35:42+00:00
 hue-bun-bo-kim-dong,hue-quan-chay-tinh,drive,2,1671,osrm,2026-12-12T07:35:42+00:00
@@ -5753,7 +5539,6 @@ hue-che-cam,hue-madam-thu,drive,2,679,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-lac-thien,drive,5,2978,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-lac-thanh,drive,5,2989,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-com-hen-hoa-dong,drive,3,1339,osrm,2026-12-12T07:35:42+00:00
-hue-che-cam,hue-chay-thanh-lieu,drive,2,595,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-san-may,drive,2,990,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-loving-hut,drive,4,3251,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-lien-hoa,drive,3,2029,osrm,2026-12-12T07:35:42+00:00
@@ -5807,7 +5592,6 @@ hue-che-cam,hue-huong-com-hen,drive,1,31,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-com-hen-han-mac-tu,drive,1,77,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-cafe-muoi,drive,3,1781,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-ca-phe-muoi-dang-thai-than,drive,6,3886,osrm,2026-12-12T07:35:42+00:00
-hue-che-cam,hue-di-nhien-tra-that,drive,5,3704,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-ancient-hue-royal-cuisine,drive,7,4816,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-bep-thi,drive,2,648,osrm,2026-12-12T07:35:42+00:00
 hue-che-cam,hue-quan-chay-tinh,drive,2,857,osrm,2026-12-12T07:35:42+00:00
@@ -5847,7 +5631,6 @@ hue-che-thanh,hue-madam-thu,drive,4,2752,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-lac-thien,drive,3,1183,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-lac-thanh,drive,3,1194,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-com-hen-hoa-dong,drive,6,4289,osrm,2026-12-12T07:35:42+00:00
-hue-che-thanh,hue-chay-thanh-lieu,drive,5,3002,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-san-may,drive,6,3940,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-loving-hut,drive,5,4484,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-lien-hoa,drive,4,2957,osrm,2026-12-12T07:35:42+00:00
@@ -5901,7 +5684,6 @@ hue-che-thanh,hue-huong-com-hen,drive,4,2981,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-com-hen-han-mac-tu,drive,4,2977,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-cafe-muoi,drive,5,3214,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-ca-phe-muoi-dang-thai-than,drive,3,1331,osrm,2026-12-12T07:35:42+00:00
-hue-che-thanh,hue-di-nhien-tra-that,drive,4,2291,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-ancient-hue-royal-cuisine,drive,7,4655,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-bep-thi,drive,4,2721,osrm,2026-12-12T07:35:42+00:00
 hue-che-thanh,hue-quan-chay-tinh,drive,4,2795,osrm,2026-12-12T07:35:42+00:00
@@ -5941,7 +5723,6 @@ hue-che-nong-5kmh,hue-madam-thu,drive,4,2547,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-lac-thien,drive,4,2572,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-lac-thanh,drive,4,2582,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-com-hen-hoa-dong,drive,6,4084,osrm,2026-12-12T07:35:42+00:00
-hue-che-nong-5kmh,hue-chay-thanh-lieu,drive,4,2796,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-san-may,drive,5,3734,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-loving-hut,drive,4,3518,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-lien-hoa,drive,3,2403,osrm,2026-12-12T07:35:42+00:00
@@ -5995,7 +5776,6 @@ hue-che-nong-5kmh,hue-huong-com-hen,drive,4,2776,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-com-hen-han-mac-tu,drive,4,2771,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-cafe-muoi,drive,4,2660,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-ca-phe-muoi-dang-thai-than,drive,5,3114,osrm,2026-12-12T07:35:42+00:00
-hue-che-nong-5kmh,hue-di-nhien-tra-that,drive,4,2893,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-ancient-hue-royal-cuisine,drive,5,2667,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-bep-thi,drive,4,2516,osrm,2026-12-12T07:35:42+00:00
 hue-che-nong-5kmh,hue-quan-chay-tinh,drive,4,2589,osrm,2026-12-12T07:35:42+00:00
@@ -6035,7 +5815,6 @@ hue-banh-beo-ba-do,hue-madam-thu,drive,5,2802,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-lac-thien,drive,5,2234,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-lac-thanh,drive,5,2245,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-com-hen-hoa-dong,drive,7,3932,osrm,2026-12-12T07:35:42+00:00
-hue-banh-beo-ba-do,hue-chay-thanh-lieu,drive,5,3051,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-san-may,drive,6,3454,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-loving-hut,drive,6,4534,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-lien-hoa,drive,5,3006,osrm,2026-12-12T07:35:42+00:00
@@ -6089,7 +5868,6 @@ hue-banh-beo-ba-do,hue-huong-com-hen,drive,5,3031,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-com-hen-han-mac-tu,drive,5,3026,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-cafe-muoi,drive,5,3264,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-ca-phe-muoi-dang-thai-than,drive,6,2525,osrm,2026-12-12T07:35:42+00:00
-hue-banh-beo-ba-do,hue-di-nhien-tra-that,drive,6,3593,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-ancient-hue-royal-cuisine,drive,7,4705,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-bep-thi,drive,5,2771,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-ba-do,hue-quan-chay-tinh,drive,5,2844,osrm,2026-12-12T07:35:42+00:00
@@ -6129,7 +5907,6 @@ hue-banh-beo-o-thao,hue-madam-thu,drive,5,2948,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-lac-thien,drive,3,1129,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-lac-thanh,drive,3,1140,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-com-hen-hoa-dong,drive,7,4484,osrm,2026-12-12T07:35:42+00:00
-hue-banh-beo-o-thao,hue-chay-thanh-lieu,drive,5,3197,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-san-may,drive,6,4135,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-loving-hut,drive,6,4680,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-lien-hoa,drive,5,3152,osrm,2026-12-12T07:35:42+00:00
@@ -6183,7 +5960,6 @@ hue-banh-beo-o-thao,hue-huong-com-hen,drive,5,3176,osrm,2026-12-12T07:35:42+00:0
 hue-banh-beo-o-thao,hue-com-hen-han-mac-tu,drive,5,3172,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-cafe-muoi,drive,5,3410,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-ca-phe-muoi-dang-thai-than,drive,3,1277,osrm,2026-12-12T07:35:42+00:00
-hue-banh-beo-o-thao,hue-di-nhien-tra-that,drive,4,2096,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-ancient-hue-royal-cuisine,drive,7,4118,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-bep-thi,drive,5,2917,osrm,2026-12-12T07:35:42+00:00
 hue-banh-beo-o-thao,hue-quan-chay-tinh,drive,5,2990,osrm,2026-12-12T07:35:42+00:00
@@ -6223,7 +5999,6 @@ hue-banh-canh-nam-pho-thuy,hue-madam-thu,drive,3,1187,osrm,2026-12-12T07:35:42+0
 hue-banh-canh-nam-pho-thuy,hue-lac-thien,drive,4,1794,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-lac-thanh,drive,4,1805,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-com-hen-hoa-dong,drive,5,2723,osrm,2026-12-12T07:35:42+00:00
-hue-banh-canh-nam-pho-thuy,hue-chay-thanh-lieu,drive,3,1436,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-san-may,drive,4,2374,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-loving-hut,drive,4,2752,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-lien-hoa,drive,2,1224,osrm,2026-12-12T07:35:42+00:00
@@ -6277,7 +6052,6 @@ hue-banh-canh-nam-pho-thuy,hue-huong-com-hen,drive,2,1415,osrm,2026-12-12T07:35:
 hue-banh-canh-nam-pho-thuy,hue-com-hen-han-mac-tu,drive,2,1411,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-cafe-muoi,drive,3,1482,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-ca-phe-muoi-dang-thai-than,drive,5,2702,osrm,2026-12-12T07:35:42+00:00
-hue-banh-canh-nam-pho-thuy,hue-di-nhien-tra-that,drive,4,2520,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-ancient-hue-royal-cuisine,drive,6,3632,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-bep-thi,drive,2,1156,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-nam-pho-thuy,hue-quan-chay-tinh,drive,3,1229,osrm,2026-12-12T07:35:42+00:00
@@ -6317,7 +6091,6 @@ hue-banh-canh-a-tai,hue-madam-thu,drive,2,544,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-lac-thien,drive,4,2433,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-lac-thanh,drive,4,2444,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-com-hen-hoa-dong,drive,5,2522,osrm,2026-12-12T07:35:42+00:00
-hue-banh-canh-a-tai,hue-chay-thanh-lieu,drive,2,736,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-san-may,drive,4,2173,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-loving-hut,drive,3,2493,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-lien-hoa,drive,2,622,osrm,2026-12-12T07:35:42+00:00
@@ -6371,7 +6144,6 @@ hue-banh-canh-a-tai,hue-huong-com-hen,drive,3,1214,osrm,2026-12-12T07:35:42+00:0
 hue-banh-canh-a-tai,hue-com-hen-han-mac-tu,drive,3,1210,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-cafe-muoi,drive,3,1341,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-ca-phe-muoi-dang-thai-than,drive,6,3342,osrm,2026-12-12T07:35:42+00:00
-hue-banh-canh-a-tai,hue-di-nhien-tra-that,drive,5,3160,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-ancient-hue-royal-cuisine,drive,7,4272,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-bep-thi,drive,2,506,osrm,2026-12-12T07:35:42+00:00
 hue-banh-canh-a-tai,hue-quan-chay-tinh,drive,1,411,osrm,2026-12-12T07:35:42+00:00
@@ -6411,7 +6183,6 @@ hue-nem-lui-ku-hue,hue-madam-thu,drive,5,2971,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-lac-thien,drive,3,1025,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-lac-thanh,drive,3,1036,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-com-hen-hoa-dong,drive,7,4508,osrm,2026-12-12T07:35:42+00:00
-hue-nem-lui-ku-hue,hue-chay-thanh-lieu,drive,5,3220,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-san-may,drive,6,4158,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-loving-hut,drive,6,4703,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-lien-hoa,drive,5,3175,osrm,2026-12-12T07:35:42+00:00
@@ -6465,7 +6236,6 @@ hue-nem-lui-ku-hue,hue-huong-com-hen,drive,5,3200,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-com-hen-han-mac-tu,drive,5,3195,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-cafe-muoi,drive,5,3433,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-ca-phe-muoi-dang-thai-than,drive,4,1300,osrm,2026-12-12T07:35:42+00:00
-hue-nem-lui-ku-hue,hue-di-nhien-tra-that,drive,4,2260,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-ancient-hue-royal-cuisine,drive,7,4014,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-bep-thi,drive,5,2940,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ku-hue,hue-quan-chay-tinh,drive,5,3013,osrm,2026-12-12T07:35:42+00:00
@@ -6505,7 +6275,6 @@ hue-nem-lui-ba-ty,hue-madam-thu,drive,5,2862,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-lac-thien,drive,4,1611,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-lac-thanh,drive,4,1622,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-com-hen-hoa-dong,drive,7,4398,osrm,2026-12-12T07:35:42+00:00
-hue-nem-lui-ba-ty,hue-chay-thanh-lieu,drive,5,3111,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-san-may,drive,6,4049,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-loving-hut,drive,5,4594,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-lien-hoa,drive,4,3066,osrm,2026-12-12T07:35:42+00:00
@@ -6559,7 +6328,6 @@ hue-nem-lui-ba-ty,hue-huong-com-hen,drive,4,3090,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-com-hen-han-mac-tu,drive,4,3086,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-cafe-muoi,drive,5,3323,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-ca-phe-muoi-dang-thai-than,drive,5,1901,osrm,2026-12-12T07:35:42+00:00
-hue-nem-lui-ba-ty,hue-di-nhien-tra-that,drive,5,2862,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-ancient-hue-royal-cuisine,drive,7,4765,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-bep-thi,drive,4,2831,osrm,2026-12-12T07:35:42+00:00
 hue-nem-lui-ba-ty,hue-quan-chay-tinh,drive,5,2904,osrm,2026-12-12T07:35:42+00:00
@@ -6599,7 +6367,6 @@ hue-huong-com-hen,hue-madam-thu,drive,2,710,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-lac-thien,drive,5,3008,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-lac-thanh,drive,5,3019,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-com-hen-hoa-dong,drive,3,1322,osrm,2026-12-12T07:35:42+00:00
-hue-huong-com-hen,hue-chay-thanh-lieu,drive,2,626,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-san-may,drive,2,973,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-loving-hut,drive,4,3282,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-lien-hoa,drive,3,2060,osrm,2026-12-12T07:35:42+00:00
@@ -6653,7 +6420,6 @@ hue-huong-com-hen,hue-huong-com-hen,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-com-hen-han-mac-tu,drive,1,107,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-cafe-muoi,drive,3,1812,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-ca-phe-muoi-dang-thai-than,drive,6,3917,osrm,2026-12-12T07:35:42+00:00
-hue-huong-com-hen,hue-di-nhien-tra-that,drive,5,3734,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-ancient-hue-royal-cuisine,drive,7,4847,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-bep-thi,drive,2,679,osrm,2026-12-12T07:35:42+00:00
 hue-huong-com-hen,hue-quan-chay-tinh,drive,2,887,osrm,2026-12-12T07:35:42+00:00
@@ -6693,7 +6459,6 @@ hue-com-hen-han-mac-tu,hue-madam-thu,drive,2,706,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-lac-thien,drive,5,3004,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-lac-thanh,drive,5,3015,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-com-hen-hoa-dong,drive,3,1415,osrm,2026-12-12T07:35:42+00:00
-hue-com-hen-han-mac-tu,hue-chay-thanh-lieu,drive,2,622,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-san-may,drive,2,1066,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-loving-hut,drive,4,3277,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-lien-hoa,drive,3,2056,osrm,2026-12-12T07:35:42+00:00
@@ -6747,7 +6512,6 @@ hue-com-hen-han-mac-tu,hue-huong-com-hen,drive,1,107,osrm,2026-12-12T07:35:42+00
 hue-com-hen-han-mac-tu,hue-com-hen-han-mac-tu,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-cafe-muoi,drive,3,1808,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-ca-phe-muoi-dang-thai-than,drive,6,3913,osrm,2026-12-12T07:35:42+00:00
-hue-com-hen-han-mac-tu,hue-di-nhien-tra-that,drive,6,3730,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-ancient-hue-royal-cuisine,drive,7,4843,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-bep-thi,drive,2,675,osrm,2026-12-12T07:35:42+00:00
 hue-com-hen-han-mac-tu,hue-quan-chay-tinh,drive,2,883,osrm,2026-12-12T07:35:42+00:00
@@ -6787,7 +6551,6 @@ hue-cafe-muoi,hue-madam-thu,drive,2,1198,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-lac-thien,drive,5,2916,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-lac-thanh,drive,5,2927,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-com-hen-hoa-dong,drive,5,3505,osrm,2026-12-12T07:35:42+00:00
-hue-cafe-muoi,hue-chay-thanh-lieu,drive,2,1186,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-san-may,drive,5,3080,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-loving-hut,drive,2,1846,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-lien-hoa,drive,2,451,osrm,2026-12-12T07:35:42+00:00
@@ -6841,7 +6604,6 @@ hue-cafe-muoi,hue-huong-com-hen,drive,3,1817,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-com-hen-han-mac-tu,drive,3,1813,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-cafe-muoi,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-ca-phe-muoi-dang-thai-than,drive,6,3824,osrm,2026-12-12T07:35:42+00:00
-hue-cafe-muoi,hue-di-nhien-tra-that,drive,6,3642,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-ancient-hue-royal-cuisine,drive,7,4754,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-bep-thi,drive,2,1167,osrm,2026-12-12T07:35:42+00:00
 hue-cafe-muoi,hue-quan-chay-tinh,drive,2,1020,osrm,2026-12-12T07:35:42+00:00
@@ -6881,7 +6643,6 @@ hue-ca-phe-muoi-dang-thai-than,hue-madam-thu,drive,6,4015,osrm,2026-12-12T07:35:
 hue-ca-phe-muoi-dang-thai-than,hue-lac-thien,drive,5,2278,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-lac-thanh,drive,5,2289,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-com-hen-hoa-dong,drive,8,5551,osrm,2026-12-12T07:35:42+00:00
-hue-ca-phe-muoi-dang-thai-than,hue-chay-thanh-lieu,drive,6,4264,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-san-may,drive,7,5202,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-loving-hut,drive,7,5412,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-lien-hoa,drive,5,3885,osrm,2026-12-12T07:35:42+00:00
@@ -6935,7 +6696,6 @@ hue-ca-phe-muoi-dang-thai-than,hue-huong-com-hen,drive,6,4243,osrm,2026-12-12T07
 hue-ca-phe-muoi-dang-thai-than,hue-com-hen-han-mac-tu,drive,6,4239,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-cafe-muoi,drive,6,4142,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-ca-phe-muoi-dang-thai-than,drive,0,0,osrm,2026-12-12T07:35:42+00:00
-hue-ca-phe-muoi-dang-thai-than,hue-di-nhien-tra-that,drive,2,814,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-ancient-hue-royal-cuisine,drive,6,2996,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-bep-thi,drive,6,3984,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-quan-chay-tinh,drive,6,4055,osrm,2026-12-12T07:35:42+00:00
@@ -6955,100 +6715,6 @@ hue-ca-phe-muoi-dang-thai-than,hue-pilgrimage-village,drive,8,6989,osrm,2026-12-
 hue-ca-phe-muoi-dang-thai-than,hue-huong-giang,drive,6,3918,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-nha-nghi-hoang,drive,5,3160,osrm,2026-12-12T07:35:42+00:00
 hue-ca-phe-muoi-dang-thai-than,hue-hoa-cuc-xanh,drive,5,3215,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chua-thien-mu,drive,6,4373,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-dai-noi,drive,3,1167,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-tu-duc,drive,12,6245,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-khai-dinh,drive,11,10004,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bao-tang-ho-chi-minh,drive,4,2979,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bao-tang-co-vat,drive,4,2272,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-diem-phung-thi,drive,4,2577,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chua-bao-quoc,drive,5,3141,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chua-dieu-de,drive,4,3117,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-cau-thanh-toan,drive,10,8954,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-vien-co-mat,drive,4,2374,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-huong-thuy-xuan,drive,8,5811,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bia-quoc-hoc,drive,4,2645,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-quoc-tu-giam,drive,4,2186,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-dien-thai-hoa,drive,2,1269,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-quan-hanh,drive,4,3134,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-madam-thu,drive,5,3498,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lac-thien,drive,4,2242,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lac-thanh,drive,4,2253,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-com-hen-hoa-dong,drive,7,5035,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chay-thanh-lieu,drive,5,3747,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-san-may,drive,6,4685,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-loving-hut,drive,5,4895,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lien-hoa,drive,4,3368,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-spice-viet,drive,4,2885,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-saigon-morin,drive,4,2684,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-indochine-palace,drive,5,3975,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-la-residence,drive,4,3006,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-silk-path,drive,4,2711,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-senna,drive,4,2970,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-cau-truong-tien,drive,3,2434,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-cho-dong-ba,drive,3,2428,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chua-tu-dam,drive,5,3475,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-minh-mang,drive,12,13869,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-cung-an-dinh,drive,5,4068,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-thieu-tri,drive,10,8132,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-dong-khanh,drive,11,6822,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-duc-duc,drive,7,5390,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ho-quyen,drive,6,4272,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-dien-hon-chen,drive,18,12890,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-van-thanh,drive,8,5802,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ho-tinh-tam,drive,4,1963,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chua-tu-hieu,drive,10,4929,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-chua-huyen-khong-son-thuong,drive,17,13375,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-nha-tho-phu-cam,drive,6,4071,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-doi-vong-canh,drive,9,6471,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-pha-tam-giang,drive,22,23282,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-co-phuoc-tich,drive,32,38664,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ky-dai,drive,3,1683,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-dan-nam-giao,drive,7,5026,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-lang-gia-long,drive,23,19765,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-kinh-thanh,drive,4,2448,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-song-huong,drive,4,2952,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-nha-tho-dong-chua-cuu-the,drive,5,4132,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-pho-di-bo,drive,3,2534,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-vuon-quoc-gia-bach-ma,drive,65,50741,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bien-thuan-an,drive,30,28014,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bun-bo-di-gai,drive,5,3410,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bun-bo-quan-cam,drive,4,3090,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bun-bo-ba-nga,drive,5,2505,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bun-bo-kim-dong,drive,4,3404,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-che-cam,drive,5,3696,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-che-thanh,drive,4,2285,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-che-nong-5kmh,drive,4,2853,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-banh-beo-ba-do,drive,5,3597,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-banh-beo-o-thao,drive,4,2096,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-banh-canh-nam-pho-thuy,drive,4,2512,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-banh-canh-a-tai,drive,5,3177,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-nem-lui-ku-hue,drive,4,2256,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-nem-lui-ba-ty,drive,5,3715,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-huong-com-hen,drive,5,3727,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-com-hen-han-mac-tu,drive,5,3722,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-cafe-muoi,drive,5,3625,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ca-phe-muoi-dang-thai-than,drive,2,814,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-di-nhien-tra-that,drive,0,0,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ancient-hue-royal-cuisine,drive,4,2479,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-bep-thi,drive,5,3467,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-quan-chay-tinh,drive,5,3538,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-my-chay,drive,5,3717,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-thai-binh-2,drive,4,2737,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-hong-thien-ruby,drive,5,3582,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-tre-xanh,drive,4,3216,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-tran-ly,drive,4,3230,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-backpackers,drive,4,3209,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-amy-hostel,drive,5,3540,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ibiza-guest-house,drive,5,3554,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-maily-hostel,drive,5,3527,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-ansora-homestay,drive,5,3028,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-sahi-homestay,drive,5,3332,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-hajime-homestay,drive,7,5076,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-pilgrimage-village,drive,7,6472,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-huong-giang,drive,5,3401,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-nha-nghi-hoang,drive,4,2643,osrm,2026-12-12T07:35:42+00:00
-hue-di-nhien-tra-that,hue-hoa-cuc-xanh,drive,4,2698,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-chua-thien-mu,drive,4,2565,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-dai-noi,drive,6,3147,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-lang-tu-duc,drive,10,4438,osrm,2026-12-12T07:35:42+00:00
@@ -7069,7 +6735,6 @@ hue-ancient-hue-royal-cuisine,hue-madam-thu,drive,7,4611,osrm,2026-12-12T07:35:4
 hue-ancient-hue-royal-cuisine,hue-lac-thien,drive,6,3355,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-lac-thanh,drive,6,3366,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-com-hen-hoa-dong,drive,9,6148,osrm,2026-12-12T07:35:42+00:00
-hue-ancient-hue-royal-cuisine,hue-chay-thanh-lieu,drive,7,4860,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-san-may,drive,8,5799,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-loving-hut,drive,8,6008,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-lien-hoa,drive,6,4481,osrm,2026-12-12T07:35:42+00:00
@@ -7123,7 +6788,6 @@ hue-ancient-hue-royal-cuisine,hue-huong-com-hen,drive,7,4840,osrm,2026-12-12T07:
 hue-ancient-hue-royal-cuisine,hue-com-hen-han-mac-tu,drive,7,4836,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-cafe-muoi,drive,7,4738,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-ca-phe-muoi-dang-thai-than,drive,6,2794,osrm,2026-12-12T07:35:42+00:00
-hue-ancient-hue-royal-cuisine,hue-di-nhien-tra-that,drive,5,2573,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-ancient-hue-royal-cuisine,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-bep-thi,drive,7,4580,osrm,2026-12-12T07:35:42+00:00
 hue-ancient-hue-royal-cuisine,hue-quan-chay-tinh,drive,7,4651,osrm,2026-12-12T07:35:42+00:00
@@ -7163,7 +6827,6 @@ hue-bep-thi,hue-madam-thu,drive,1,60,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-lac-thien,drive,5,2749,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-lac-thanh,drive,5,2760,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-com-hen-hoa-dong,drive,4,1987,osrm,2026-12-12T07:35:42+00:00
-hue-bep-thi,hue-chay-thanh-lieu,drive,2,447,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-san-may,drive,3,1638,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-loving-hut,drive,3,2637,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-lien-hoa,drive,2,947,osrm,2026-12-12T07:35:42+00:00
@@ -7217,7 +6880,6 @@ hue-bep-thi,hue-huong-com-hen,drive,2,679,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-com-hen-han-mac-tu,drive,2,675,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-cafe-muoi,drive,2,1167,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-ca-phe-muoi-dang-thai-than,drive,6,3657,osrm,2026-12-12T07:35:42+00:00
-hue-bep-thi,hue-di-nhien-tra-that,drive,6,3475,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-ancient-hue-royal-cuisine,drive,7,4588,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-bep-thi,drive,0,0,osrm,2026-12-12T07:35:42+00:00
 hue-bep-thi,hue-quan-chay-tinh,drive,1,237,osrm,2026-12-12T07:35:42+00:00
@@ -7257,7 +6919,6 @@ hue-quan-chay-tinh,hue-madam-thu,drive,1,268,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-lac-thien,drive,5,2825,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-lac-thanh,drive,5,2836,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-com-hen-hoa-dong,drive,4,2196,osrm,2026-12-12T07:35:42+00:00
-hue-quan-chay-tinh,hue-chay-thanh-lieu,drive,1,326,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-san-may,drive,3,1846,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-loving-hut,drive,3,2490,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-lien-hoa,drive,2,799,osrm,2026-12-12T07:35:42+00:00
@@ -7311,7 +6972,6 @@ hue-quan-chay-tinh,hue-huong-com-hen,drive,2,887,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-com-hen-han-mac-tu,drive,2,883,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-cafe-muoi,drive,2,1020,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-ca-phe-muoi-dang-thai-than,drive,6,3733,osrm,2026-12-12T07:35:42+00:00
-hue-quan-chay-tinh,hue-di-nhien-tra-that,drive,6,3551,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-ancient-hue-royal-cuisine,drive,7,4664,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-bep-thi,drive,1,237,osrm,2026-12-12T07:35:42+00:00
 hue-quan-chay-tinh,hue-quan-chay-tinh,drive,0,0,osrm,2026-12-12T07:35:42+00:00
@@ -7351,7 +7011,6 @@ hue-my-chay,hue-madam-thu,drive,5,3326,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-lac-thien,drive,5,3350,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-lac-thanh,drive,5,3361,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-com-hen-hoa-dong,drive,7,4863,osrm,2026-12-12T07:35:42+00:00
-hue-my-chay,hue-chay-thanh-lieu,drive,5,3575,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-san-may,drive,6,4513,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-loving-hut,drive,5,3690,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-lien-hoa,drive,4,2517,osrm,2026-12-12T07:35:42+00:00
@@ -7405,7 +7064,6 @@ hue-my-chay,hue-huong-com-hen,drive,5,3555,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-com-hen-han-mac-tu,drive,5,3550,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-cafe-muoi,drive,5,3008,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-ca-phe-muoi-dang-thai-than,drive,6,3893,osrm,2026-12-12T07:35:42+00:00
-hue-my-chay,hue-di-nhien-tra-that,drive,6,3672,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-ancient-hue-royal-cuisine,drive,6,3446,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-bep-thi,drive,5,3295,osrm,2026-12-12T07:35:42+00:00
 hue-my-chay,hue-quan-chay-tinh,drive,5,3368,osrm,2026-12-12T07:35:42+00:00
@@ -7445,7 +7103,6 @@ hue-thai-binh-2,hue-madam-thu,drive,2,773,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-lac-thien,drive,4,2019,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-lac-thanh,drive,4,2030,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-com-hen-hoa-dong,drive,5,2711,osrm,2026-12-12T07:35:42+00:00
-hue-thai-binh-2,hue-chay-thanh-lieu,drive,3,1424,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-san-may,drive,4,2362,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-loving-hut,drive,3,2505,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-lien-hoa,drive,2,978,osrm,2026-12-12T07:35:42+00:00
@@ -7499,7 +7156,6 @@ hue-thai-binh-2,hue-huong-com-hen,drive,2,1403,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-com-hen-han-mac-tu,drive,2,1399,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-cafe-muoi,drive,3,1235,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-ca-phe-muoi-dang-thai-than,drive,5,2927,osrm,2026-12-12T07:35:42+00:00
-hue-thai-binh-2,hue-di-nhien-tra-that,drive,5,2745,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-ancient-hue-royal-cuisine,drive,6,3857,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-bep-thi,drive,2,714,osrm,2026-12-12T07:35:42+00:00
 hue-thai-binh-2,hue-quan-chay-tinh,drive,2,815,osrm,2026-12-12T07:35:42+00:00
@@ -7539,7 +7195,6 @@ hue-hong-thien-ruby,hue-madam-thu,drive,1,175,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-lac-thien,drive,5,2864,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-lac-thanh,drive,5,2875,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-com-hen-hoa-dong,drive,4,2102,osrm,2026-12-12T07:35:42+00:00
-hue-hong-thien-ruby,hue-chay-thanh-lieu,drive,2,561,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-san-may,drive,3,1753,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-loving-hut,drive,3,2613,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-lien-hoa,drive,2,923,osrm,2026-12-12T07:35:42+00:00
@@ -7593,7 +7248,6 @@ hue-hong-thien-ruby,hue-huong-com-hen,drive,2,794,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-com-hen-han-mac-tu,drive,2,790,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-cafe-muoi,drive,2,1143,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-ca-phe-muoi-dang-thai-than,drive,7,3772,osrm,2026-12-12T07:35:42+00:00
-hue-hong-thien-ruby,hue-di-nhien-tra-that,drive,6,3590,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-ancient-hue-royal-cuisine,drive,7,4702,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-bep-thi,drive,1,144,osrm,2026-12-12T07:35:42+00:00
 hue-hong-thien-ruby,hue-quan-chay-tinh,drive,1,213,osrm,2026-12-12T07:35:42+00:00
@@ -7633,7 +7287,6 @@ hue-tre-xanh,hue-madam-thu,drive,2,922,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-lac-thien,drive,4,2356,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-lac-thanh,drive,4,2367,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-com-hen-hoa-dong,drive,5,2906,osrm,2026-12-12T07:35:42+00:00
-hue-tre-xanh,hue-chay-thanh-lieu,drive,2,1312,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-san-may,drive,4,2556,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-loving-hut,drive,2,1990,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-lien-hoa,drive,1,463,osrm,2026-12-12T07:35:42+00:00
@@ -7687,7 +7340,6 @@ hue-tre-xanh,hue-huong-com-hen,drive,2,1597,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-com-hen-han-mac-tu,drive,2,1593,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-cafe-muoi,drive,2,720,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-ca-phe-muoi-dang-thai-than,drive,5,3264,osrm,2026-12-12T07:35:42+00:00
-hue-tre-xanh,hue-di-nhien-tra-that,drive,5,3082,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-ancient-hue-royal-cuisine,drive,6,4194,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-bep-thi,drive,2,863,osrm,2026-12-12T07:35:42+00:00
 hue-tre-xanh,hue-quan-chay-tinh,drive,2,965,osrm,2026-12-12T07:35:42+00:00
@@ -7727,7 +7379,6 @@ hue-tran-ly,hue-madam-thu,drive,1,268,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-lac-thien,drive,4,2512,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-lac-thanh,drive,4,2523,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-com-hen-hoa-dong,drive,3,1805,osrm,2026-12-12T07:35:42+00:00
-hue-tran-ly,hue-chay-thanh-lieu,drive,2,517,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-san-may,drive,2,1455,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-loving-hut,drive,4,3091,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-lien-hoa,drive,2,1564,osrm,2026-12-12T07:35:42+00:00
@@ -7781,7 +7432,6 @@ hue-tran-ly,hue-huong-com-hen,drive,1,497,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-com-hen-han-mac-tu,drive,1,492,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-cafe-muoi,drive,3,1376,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-ca-phe-muoi-dang-thai-than,drive,6,3421,osrm,2026-12-12T07:35:42+00:00
-hue-tran-ly,hue-di-nhien-tra-that,drive,5,3238,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-ancient-hue-royal-cuisine,drive,6,4351,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-bep-thi,drive,1,237,osrm,2026-12-12T07:35:42+00:00
 hue-tran-ly,hue-quan-chay-tinh,drive,2,446,osrm,2026-12-12T07:35:42+00:00
@@ -7821,7 +7471,6 @@ hue-backpackers,hue-madam-thu,drive,1,312,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-lac-thien,drive,4,2491,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-lac-thanh,drive,4,2502,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-com-hen-hoa-dong,drive,4,1951,osrm,2026-12-12T07:35:42+00:00
-hue-backpackers,hue-chay-thanh-lieu,drive,2,664,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-san-may,drive,3,1602,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-loving-hut,drive,4,3070,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-lien-hoa,drive,3,1542,osrm,2026-12-12T07:35:42+00:00
@@ -7875,7 +7524,6 @@ hue-backpackers,hue-huong-com-hen,drive,1,643,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-com-hen-han-mac-tu,drive,1,639,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-cafe-muoi,drive,3,1491,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-ca-phe-muoi-dang-thai-than,drive,6,3399,osrm,2026-12-12T07:35:42+00:00
-hue-backpackers,hue-di-nhien-tra-that,drive,5,3217,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-ancient-hue-royal-cuisine,drive,6,4330,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-bep-thi,drive,1,252,osrm,2026-12-12T07:35:42+00:00
 hue-backpackers,hue-quan-chay-tinh,drive,2,561,osrm,2026-12-12T07:35:42+00:00
@@ -7915,7 +7563,6 @@ hue-amy-hostel,hue-madam-thu,drive,1,349,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-lac-thien,drive,5,2822,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-lac-thanh,drive,5,2833,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-com-hen-hoa-dong,drive,4,1727,osrm,2026-12-12T07:35:42+00:00
-hue-amy-hostel,hue-chay-thanh-lieu,drive,1,298,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-san-may,drive,3,1378,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-loving-hut,drive,4,2954,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-lien-hoa,drive,3,1263,osrm,2026-12-12T07:35:42+00:00
@@ -7969,7 +7616,6 @@ hue-amy-hostel,hue-huong-com-hen,drive,1,419,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-com-hen-han-mac-tu,drive,1,415,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-cafe-muoi,drive,3,1484,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-ca-phe-muoi-dang-thai-than,drive,6,3730,osrm,2026-12-12T07:35:42+00:00
-hue-amy-hostel,hue-di-nhien-tra-that,drive,6,3548,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-ancient-hue-royal-cuisine,drive,7,4661,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-bep-thi,drive,2,408,osrm,2026-12-12T07:35:42+00:00
 hue-amy-hostel,hue-quan-chay-tinh,drive,2,557,osrm,2026-12-12T07:35:42+00:00
@@ -8009,7 +7655,6 @@ hue-ibiza-guest-house,hue-madam-thu,drive,1,284,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-lac-thien,drive,5,2841,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-lac-thanh,drive,5,2852,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-com-hen-hoa-dong,drive,4,2211,osrm,2026-12-12T07:35:42+00:00
-hue-ibiza-guest-house,hue-chay-thanh-lieu,drive,2,351,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-san-may,drive,4,1862,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-loving-hut,drive,3,2505,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-lien-hoa,drive,2,815,osrm,2026-12-12T07:35:42+00:00
@@ -8063,7 +7708,6 @@ hue-ibiza-guest-house,hue-huong-com-hen,drive,2,903,osrm,2026-12-12T07:35:42+00:
 hue-ibiza-guest-house,hue-com-hen-han-mac-tu,drive,2,899,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-cafe-muoi,drive,2,1035,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-ca-phe-muoi-dang-thai-than,drive,6,3749,osrm,2026-12-12T07:35:42+00:00
-hue-ibiza-guest-house,hue-di-nhien-tra-that,drive,6,3567,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-ancient-hue-royal-cuisine,drive,7,4679,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-bep-thi,drive,1,253,osrm,2026-12-12T07:35:42+00:00
 hue-ibiza-guest-house,hue-quan-chay-tinh,drive,1,26,osrm,2026-12-12T07:35:42+00:00
@@ -8103,7 +7747,6 @@ hue-maily-hostel,hue-madam-thu,drive,1,46,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-lac-thien,drive,5,2809,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-lac-thanh,drive,5,2820,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-com-hen-hoa-dong,drive,4,2047,osrm,2026-12-12T07:35:42+00:00
-hue-maily-hostel,hue-chay-thanh-lieu,drive,2,433,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-san-may,drive,3,1698,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-loving-hut,drive,3,2697,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-lien-hoa,drive,3,1007,osrm,2026-12-12T07:35:42+00:00
@@ -8157,7 +7800,6 @@ hue-maily-hostel,hue-huong-com-hen,drive,2,739,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-com-hen-han-mac-tu,drive,2,735,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-cafe-muoi,drive,3,1227,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-ca-phe-muoi-dang-thai-than,drive,7,3717,osrm,2026-12-12T07:35:42+00:00
-hue-maily-hostel,hue-di-nhien-tra-that,drive,6,3535,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-ancient-hue-royal-cuisine,drive,7,4647,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-bep-thi,drive,1,89,osrm,2026-12-12T07:35:42+00:00
 hue-maily-hostel,hue-quan-chay-tinh,drive,1,297,osrm,2026-12-12T07:35:42+00:00
@@ -8197,7 +7839,6 @@ hue-ansora-homestay,hue-madam-thu,drive,8,5160,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-lac-thien,drive,6,3904,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-lac-thanh,drive,6,3915,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-com-hen-hoa-dong,drive,10,6696,osrm,2026-12-12T07:35:42+00:00
-hue-ansora-homestay,hue-chay-thanh-lieu,drive,8,5409,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-san-may,drive,9,6347,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-loving-hut,drive,8,6557,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-lien-hoa,drive,7,5029,osrm,2026-12-12T07:35:42+00:00
@@ -8251,7 +7892,6 @@ hue-ansora-homestay,hue-huong-com-hen,drive,7,5388,osrm,2026-12-12T07:35:42+00:0
 hue-ansora-homestay,hue-com-hen-han-mac-tu,drive,8,5384,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-cafe-muoi,drive,8,5287,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-ca-phe-muoi-dang-thai-than,drive,6,3343,osrm,2026-12-12T07:35:42+00:00
-hue-ansora-homestay,hue-di-nhien-tra-that,drive,6,3121,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-ancient-hue-royal-cuisine,drive,2,812,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-bep-thi,drive,7,5129,osrm,2026-12-12T07:35:42+00:00
 hue-ansora-homestay,hue-quan-chay-tinh,drive,8,5200,osrm,2026-12-12T07:35:42+00:00
@@ -8291,7 +7931,6 @@ hue-sahi-homestay,hue-madam-thu,drive,7,4351,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-lac-thien,drive,7,4266,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-lac-thanh,drive,7,4277,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-com-hen-hoa-dong,drive,9,5888,osrm,2026-12-12T07:35:42+00:00
-hue-sahi-homestay,hue-chay-thanh-lieu,drive,7,4601,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-san-may,drive,8,5539,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-loving-hut,drive,7,5380,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-lien-hoa,drive,6,4207,osrm,2026-12-12T07:35:42+00:00
@@ -8345,7 +7984,6 @@ hue-sahi-homestay,hue-huong-com-hen,drive,6,4580,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-com-hen-han-mac-tu,drive,6,4576,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-cafe-muoi,drive,7,4464,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-ca-phe-muoi-dang-thai-than,drive,6,3705,osrm,2026-12-12T07:35:42+00:00
-hue-sahi-homestay,hue-di-nhien-tra-that,drive,6,3483,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-ancient-hue-royal-cuisine,drive,6,3257,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-bep-thi,drive,6,4320,osrm,2026-12-12T07:35:42+00:00
 hue-sahi-homestay,hue-quan-chay-tinh,drive,7,4394,osrm,2026-12-12T07:35:42+00:00
@@ -8385,7 +8023,6 @@ hue-hajime-homestay,hue-madam-thu,drive,6,5738,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-lac-thien,drive,7,4794,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-lac-thanh,drive,7,4804,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-com-hen-hoa-dong,drive,9,6306,osrm,2026-12-12T07:35:42+00:00
-hue-hajime-homestay,hue-chay-thanh-lieu,drive,6,5726,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-san-may,drive,8,5957,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-loving-hut,drive,5,4134,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-lien-hoa,drive,6,5220,osrm,2026-12-12T07:35:42+00:00
@@ -8439,7 +8076,6 @@ hue-hajime-homestay,hue-huong-com-hen,drive,7,4998,osrm,2026-12-12T07:35:42+00:0
 hue-hajime-homestay,hue-com-hen-han-mac-tu,drive,7,4994,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-cafe-muoi,drive,6,4819,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-ca-phe-muoi-dang-thai-than,drive,8,5336,osrm,2026-12-12T07:35:42+00:00
-hue-hajime-homestay,hue-di-nhien-tra-that,drive,8,5115,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-ancient-hue-royal-cuisine,drive,8,4889,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-bep-thi,drive,6,5707,osrm,2026-12-12T07:35:42+00:00
 hue-hajime-homestay,hue-quan-chay-tinh,drive,6,5559,osrm,2026-12-12T07:35:42+00:00
@@ -8479,7 +8115,6 @@ hue-pilgrimage-village,hue-madam-thu,drive,6,6635,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-lac-thien,drive,8,6190,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-lac-thanh,drive,8,6201,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-com-hen-hoa-dong,drive,9,8943,osrm,2026-12-12T07:35:42+00:00
-hue-pilgrimage-village,hue-chay-thanh-lieu,drive,6,6623,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-san-may,drive,8,8517,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-loving-hut,drive,4,5032,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-lien-hoa,drive,5,6118,osrm,2026-12-12T07:35:42+00:00
@@ -8533,7 +8168,6 @@ hue-pilgrimage-village,hue-huong-com-hen,drive,7,7254,osrm,2026-12-12T07:35:42+0
 hue-pilgrimage-village,hue-com-hen-han-mac-tu,drive,7,7250,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-cafe-muoi,drive,5,5717,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-ca-phe-muoi-dang-thai-than,drive,8,6733,osrm,2026-12-12T07:35:42+00:00
-hue-pilgrimage-village,hue-di-nhien-tra-that,drive,8,6512,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-ancient-hue-royal-cuisine,drive,8,6285,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-bep-thi,drive,6,6604,osrm,2026-12-12T07:35:42+00:00
 hue-pilgrimage-village,hue-quan-chay-tinh,drive,6,6457,osrm,2026-12-12T07:35:42+00:00
@@ -8573,7 +8207,6 @@ hue-huong-giang,hue-madam-thu,drive,2,385,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-lac-thien,drive,4,2683,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-lac-thanh,drive,4,2694,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-com-hen-hoa-dong,drive,4,1753,osrm,2026-12-12T07:35:42+00:00
-hue-huong-giang,hue-chay-thanh-lieu,drive,2,466,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-san-may,drive,3,1404,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-loving-hut,drive,4,2962,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-lien-hoa,drive,3,1735,osrm,2026-12-12T07:35:42+00:00
@@ -8627,7 +8260,6 @@ hue-huong-giang,hue-huong-com-hen,drive,1,445,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-com-hen-han-mac-tu,drive,1,441,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-cafe-muoi,drive,3,1492,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-ca-phe-muoi-dang-thai-than,drive,6,3592,osrm,2026-12-12T07:35:42+00:00
-hue-huong-giang,hue-di-nhien-tra-that,drive,5,3409,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-ancient-hue-royal-cuisine,drive,7,4522,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-bep-thi,drive,1,354,osrm,2026-12-12T07:35:42+00:00
 hue-huong-giang,hue-quan-chay-tinh,drive,2,562,osrm,2026-12-12T07:35:42+00:00
@@ -8667,7 +8299,6 @@ hue-nha-nghi-hoang,hue-madam-thu,drive,4,2636,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-lac-thien,drive,5,2660,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-lac-thanh,drive,5,2671,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-com-hen-hoa-dong,drive,6,4173,osrm,2026-12-12T07:35:42+00:00
-hue-nha-nghi-hoang,hue-chay-thanh-lieu,drive,4,2885,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-san-may,drive,5,3823,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-loving-hut,drive,5,3664,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-lien-hoa,drive,4,2492,osrm,2026-12-12T07:35:42+00:00
@@ -8721,7 +8352,6 @@ hue-nha-nghi-hoang,hue-huong-com-hen,drive,4,2865,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-com-hen-han-mac-tu,drive,4,2860,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-cafe-muoi,drive,4,2749,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-ca-phe-muoi-dang-thai-than,drive,5,2904,osrm,2026-12-12T07:35:42+00:00
-hue-nha-nghi-hoang,hue-di-nhien-tra-that,drive,4,2683,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-ancient-hue-royal-cuisine,drive,5,2457,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-bep-thi,drive,4,2605,osrm,2026-12-12T07:35:42+00:00
 hue-nha-nghi-hoang,hue-quan-chay-tinh,drive,4,2678,osrm,2026-12-12T07:35:42+00:00
@@ -8761,7 +8391,6 @@ hue-hoa-cuc-xanh,hue-madam-thu,drive,5,1999,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-lac-thien,drive,5,2067,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-lac-thanh,drive,5,2078,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-com-hen-hoa-dong,drive,7,3535,osrm,2026-12-12T07:35:42+00:00
-hue-hoa-cuc-xanh,hue-chay-thanh-lieu,drive,5,2248,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-san-may,drive,6,3186,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-loving-hut,drive,5,3048,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-lien-hoa,drive,4,1521,osrm,2026-12-12T07:35:42+00:00
@@ -8815,7 +8444,6 @@ hue-hoa-cuc-xanh,hue-huong-com-hen,drive,5,2227,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-com-hen-han-mac-tu,drive,5,2223,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-cafe-muoi,drive,5,1778,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-ca-phe-muoi-dang-thai-than,drive,7,2975,osrm,2026-12-12T07:35:42+00:00
-hue-hoa-cuc-xanh,hue-di-nhien-tra-that,drive,6,2793,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-ancient-hue-royal-cuisine,drive,7,3783,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-bep-thi,drive,5,1968,osrm,2026-12-12T07:35:42+00:00
 hue-hoa-cuc-xanh,hue-quan-chay-tinh,drive,5,2041,osrm,2026-12-12T07:35:42+00:00

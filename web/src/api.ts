@@ -7,7 +7,13 @@ export type PoiImage = { file: string; illustrative: boolean; title: string; aut
 export type Poi = {
   poi_id: string; name_vi: string; name_en: string | null; category: "attraction" | "food" | "lodging"; lat: number; lon: number;
   opening_hours: string | null; ticket_price_vnd: number | null; source_url: string; license: string; verified_at: string;
-  image: PoiImage | null; has_story?: boolean; tags?: string[];
+  image: PoiImage | null; has_story?: boolean; tags?: string[]; details?: PoiFact[];
+};
+
+// data/destinations/hue/poi_details.csv: mỗi dòng một dữ kiện kèm nguồn riêng
+export type PoiFact = {
+  field: "intro" | "address" | "price_note" | "rooms" | "stars" | "website" | "notice"; value_vi: string; value_en: string;
+  source_name: string; source_url: string; retrieved_at: string;
 };
 
 export type PoiDetail = Poi & {

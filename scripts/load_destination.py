@@ -31,7 +31,7 @@ def main() -> None:
             raise ValueError("Bundle chưa đủ 15 tham quan, 10 ăn uống, 5 lưu trú và 5 vùng.")
         if len({(r["from_poi_id"], r["to_poi_id"]) for r in matrix}) < len(pois) ** 2:
             raise ValueError("Bundle chưa có cache cho toàn bộ cặp POI có hướng.")
-    result = repo.save_hue_destination(pois, zones, matrix)
+    result = repo.save_hue_destination(pois, zones, matrix, prune=args.complete)
     print(f"Đã nạp/cập nhật: {result}")
 
 

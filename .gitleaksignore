@@ -1,0 +1,3 @@
+# Báo nhầm: chuỗi "hint" của OSRM (base64, toàn chữ A) trùng mẫu khoá AWS. Đã mở xem từng dòng ngày 12/12/2026.
+a8f41168fb5d47fd3194fcb90243b925d9258e6b:data/destinations/hue/routing_provenance.json:aws-access-token:319
+a8f41168fb5d47fd3194fcb90243b925d9258e6b:data/destinations/hue/routing_provenance.json:aws-access-token:834
