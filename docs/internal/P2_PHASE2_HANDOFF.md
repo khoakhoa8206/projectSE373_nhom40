@@ -1,6 +1,6 @@
 # Bàn giao Phase 2 P2 · 09/11/2026
 
-Phạm vi duy nhất: `C:\Users\NGO HOANG KHANG\Downloads\P2_EnnKhang.md`.
+Phạm vi duy nhất: `P2_EnnKhang.md`.
 Không coi unit test/mock/screenshot là kết quả LLM thật hoặc nghiệm thu tích hợp.
 
 ## Hiện hành: UC-01 pass23case và đã có3mẫuliveUC-02

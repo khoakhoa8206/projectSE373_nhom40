@@ -25,10 +25,10 @@ Runtime agent không được đọc thư mục evals/.
 
 ## Lệnh user chạy sau khi có key
 
-Từ worktree `nhom-40-p2-work`, dùng Python venv repo gốc:
+Từ thư mục gốc của repo, đã kích hoạt `.venv`:
 
-```powershell
-& 'D:\SE373_Agentic-ai_tourguide_hue\nhom-40\.venv\Scripts\python.exe' -X utf8 -m evals.run --uc UC-01
+```bash
+python -X utf8 -m evals.run --uc UC-01
 # Sau đó thay đường dẫn bằng results thật vừa tạo:
 # python -m evals.uc01.report results/uc01-.../cases.jsonl
 ```

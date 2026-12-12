@@ -1,4 +1,12 @@
-# Cố Đô Guide · Trợ lý du lịch Huế (SE373 · Đề tài 08 · Nhóm 40)
+# Cố Đô Guide · Trợ lý du lịch Huế
+
+[![CI](https://github.com/khoakhoa8206/projectSE373_nhom40/actions/workflows/ci.yml/badge.svg)](https://github.com/khoakhoa8206/projectSE373_nhom40/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
+![React 19](https://img.shields.io/badge/React-19-087EA4)
+
+[English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
 
 Kể chuyến đi bằng lời, hệ thống hỏi phần còn thiếu, lập lịch theo ngày trên bản đồ, cho 3 agent soát lại rồi **dừng để bạn
 duyệt**. Mọi giờ mở cửa, giá vé, thời tiết, quãng đường đều lấy từ tool có nguồn; phần chưa có nguồn được ghi "chưa xác minh",
@@ -21,7 +29,7 @@ không đoán. Trong chuyến đi có thuyết minh kèm trích dẫn và nhật
 | UC-07 | Nhớ sở thích qua nhiều chuyến, có đồng ý, hết hạn, xoá | P1 | [docs/uc-07.md](docs/uc-07.md) |
 | UC-11 | Kiểm chứng giờ, giá, thời tiết, quãng đường trước khi hiển thị | P4 Nguyễn Đỗ Hoàng Khang | [docs/uc-11.md](docs/uc-11.md) |
 
-Phân công đầy đủ: [docs/team.md](docs/team.md). An toàn: [docs/security.md](docs/security.md),
+Phân công đầy đủ: [docs/team.md](docs/team.md). Kịch bản demo: [docs/demo.md](docs/demo.md). An toàn: [docs/security.md](docs/security.md),
 [docs/security_analysis.md](docs/security_analysis.md). Minh bạch dùng AI: [docs/ai_usage.md](docs/ai_usage.md).
 
 ## Chạy trên máy mới
@@ -53,7 +61,7 @@ Tắt `run.py` lúc lịch đang chờ duyệt rồi bật lại: vẫn duyệt 
 
 | Lệnh | Việc |
 |---|---|
-| `ruff check . && pytest -q` | Lint + 1051 test Python (không cần key, không cần mạng) |
+| `ruff check . && pytest -q` | Lint + 1077 test Python (không cần key, không cần mạng) |
 | `cd web && npm run build && npm test` | Kiểm kiểu, build PWA, 26 test |
 | `python -m evals.run --all --name thu1` | Đo mọi UC bằng model thật (cần key) → `results/thu1/`; một UC: `--uc UC-02` |
 | `python scripts/scan_coords.py` | Tìm toạ độ chính xác lọt vào trace, log, kết quả (phải là 0) |
@@ -78,18 +86,33 @@ Windows in tiếng Việt lỗi thì đặt `PYTHONUTF8=1`.
 | Nén hội thoại | 3 | 2 | **3** | 25 lượt còn 7 tin, giữ đủ 27/27 ràng buộc |
 | **Tổng** | 146 → 148 | **134** | **140** | Token cả bộ đo 2,27 triệu → 1,62 triệu |
 
+Hai vòng trên đo với bản 94 địa điểm; bản hiện tại còn 92 sau khi gỡ 2 quán đã đóng hoặc chuyển đi, chưa đo lại toàn bộ. Sau vòng 2 có thêm
+7 case tấn công UC-01, chạy riêng 3 lượt đạt 21/21 ([docs/uc-01.md](docs/uc-01.md) mục 12).
+
 Số thô từng case: [results/run1](results/run1), [results/run2](results/run2); so sánh và giải thích ca hỏng:
 [results/regression.md](results/regression.md). Trang *Đánh giá* trong app đọc đúng hai thư mục này.
 
 ## Kiến trúc
 
+```mermaid
+flowchart LR
+    PWA["PWA<br/>React + Leaflet"] <-->|SSE| API["FastAPI"] --> intake
+    subgraph LangGraph
+        intake["intake<br/>UC-01"] <--> ask{{"hỏi lại người dùng"}}
+        intake --> plan["plan<br/>UC-02"] --> validate["validate<br/>bằng code"]
+        validate -->|"còn lỗi, tối đa 4 vòng"| plan
+        validate --> review["3 reviewer<br/>UC-06"]
+        review -->|"tối đa 2 vòng"| plan
+        review --> verify["verify<br/>UC-11"] --> approve{{"người dùng duyệt"}}
+        approve -->|"yêu cầu sửa"| plan
+        approve --> remember["remember<br/>UC-07"]
+    end
+    plan -.-> tools["Tool đọc dữ liệu<br/>có thể qua MCP"]
+    LangGraph -.-> db[("SQLite<br/>checkpoint, trace")]
 ```
-PWA (web/) ──SSE──> FastAPI (agent/src/api, fullstack/) ──> LangGraph (agent/src/graph/app.py)
-  intake (UC-01) ⇄ hỏi lại ──> plan (UC-02) ⇄ validator bằng code ──> review 3 agent (UC-06, ≤ 2 vòng)
-       ──> verify (UC-11) ──> DỪNG chờ duyệt ──> nhớ sở thích (UC-07, hỏi trước khi lưu)
-  narrate (UC-03) · journal (UC-09) là hai graph riêng
-Checkpoint SQLite: tắt máy giữa chừng vẫn chạy tiếp. Mọi bước ghi trace_events, toạ độ làm thô trước khi ghi.
-```
+
+Thuyết minh (UC-03) và nhật ký (UC-09) là hai graph riêng. Checkpoint nằm trong SQLite nên tắt máy giữa chừng vẫn chạy tiếp.
+Mọi bước ghi `trace_events`, toạ độ được làm thô trước khi ghi.
 
 | Thư mục | Nội dung |
 |---|---|
@@ -115,5 +138,5 @@ Quy ước làm việc giữa các thành viên: [AGENTS.md](AGENTS.md).
 - Thời gian di chuyển là ô tô từ ma trận OSRM dựng sẵn, chưa tính kẹt xe; vùng hạn chế lấy từ OSM, không phải dữ liệu pháp lý.
 - Thời tiết mặc định là dịch vụ giả lập; bật `WEATHER_SECOND_SOURCE=open-meteo` để đối chiếu dự báo thật.
 
-Bản đồ © OpenStreetMap contributors (ODbL). Nội dung Wikivoyage, Wikipedia: CC BY-SA 4.0. Ảnh: Wikimedia Commons, tác giả và giấy phép ở
+Bản đồ © OpenStreetMap contributors (ODbL). Nội dung Wikivoyage, Wikipedia: CC BY-SA 4.0. Ảnh: Wikimedia Commons và Flickr, tác giả và giấy phép ở
 trang *Nguồn ảnh* trong app.
