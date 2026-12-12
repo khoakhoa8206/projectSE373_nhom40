@@ -123,4 +123,4 @@ def test_default_budget_leaves_uc01_eval_conversations_alone():
                 if i < len(case["turns"]) - 1:
                     messages.append({"role": "assistant", "content": ask})
             sizes.append(estimate_tokens(messages))
-    assert len(cases) == 23 and max(sizes) == 142 < DEFAULT_BUDGET_TOKENS / 2  # số ghi trong docstring compress.py
+    assert len(cases) == 27 and max(sizes) == 142 < DEFAULT_BUDGET_TOKENS / 2  # số ghi trong docstring compress.py
