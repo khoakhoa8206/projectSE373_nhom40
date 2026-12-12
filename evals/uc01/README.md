@@ -18,7 +18,8 @@ Các nhánh nguồn ban đầu giữ nguyên; không sửa gold/scorer để kh�
 
 ---
 
-23 case: R01–R15 tham chiếu gold/text gốc (không sửa file P3) + 8 case mới, trong đó 2 case nhiều lượt.
+27 case: R01–R15 tham chiếu gold/text gốc (không sửa file P3) + 8 case mới, trong đó 2 case nhiều lượt,
++ 4 case direct injection I24–I27 (W11-P2-7, thêm sau run2; kết quả ở `docs/uc-01.md` mục 12).
 `expand_case` nạp gold **ở evaluator**, `run_case` chỉ gửi messages hội thoại vào intake/LLM, không gửi gold/expect.
 Runtime agent không được đọc thư mục evals/.
 
