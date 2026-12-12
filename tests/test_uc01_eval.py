@@ -127,3 +127,12 @@ def test_report_uses_weighted_fields_and_keeps_missing_metrics_visible():
     assert report["hard_accuracy_pct"] == 10
     assert report["cases_missing_metrics"] == 1
     assert report["conflict_detection_pct"] is None
+
+
+def test_must_ask_fails_when_the_field_is_not_asked(evaluation):
+    run, case = evaluation
+    case["expect"] = {"must_ask": ["budget_total_vnd"]}
+    record(run, TripProfile.model_validate(case["gold_profile"]))
+    with closing(repo.get_conn()) as conn:
+        result = scorer.score(case, conn, run)
+    assert result["reasons"] == ["Không hỏi đủ field được yêu cầu"]
