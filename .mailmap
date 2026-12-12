@@ -1,5 +1,10 @@
-# Gộp commit cũ về 1 tên + 1 email mỗi người (git shortlog -sne). Định dạng: <tên chuẩn> <email chuẩn> <tên cũ> <email cũ>
-khoakhoa8206 <dangkhoa.vt.vn@gmail.com> Nguyễn Đăng Khoa <dangkhoa.vt.vn@gmail.com>
-EnnKhang <24520748@gm.uit.edu.vn> EnnKhang <ngohoankhang@gmail.com>
-EnnKhang <24520748@gm.uit.edu.vn> ngohoangkhang30 <24520748@gm.uit.edu.vn>
-hoangkhang1304 <24520754@gm.uit.edu.vn> khangnguyen13042006 <khangnguyen.13042006@gmail.com>
+# Gộp commit về 1 tên + 1 email mỗi người (git shortlog -sne). Định dạng: <tên chuẩn> <email chuẩn> <tên cũ> <email cũ>
+Nguyễn Đăng Khoa <dangkhoa.vt.vn@gmail.com>
+Nguyễn Đăng Khoa <dangkhoa.vt.vn@gmail.com> khoakhoa8206 <dangkhoa.vt.vn@gmail.com>
+Ngô Hoàng Khang <24520748@gm.uit.edu.vn> <24520748@gm.uit.edu.vn>
+Ngô Hoàng Khang <24520748@gm.uit.edu.vn> <ngohoankhang@gmail.com>
+Nguyễn Trần Đăng Khoa <24520834@gm.uit.edu.vn> <24520834@gm.uit.edu.vn>
+Nguyễn Đỗ Hoàng Khang <24520754@gm.uit.edu.vn> <24520754@gm.uit.edu.vn>
+Nguyễn Đỗ Hoàng Khang <24520754@gm.uit.edu.vn> <khangnguyen.13042006@gmail.com>
+# Commit W10–W11 của P4 đẩy từ máy chưa cấu hình git user
+Nguyễn Đỗ Hoàng Khang <24520754@gm.uit.edu.vn> check <check@x>

@@ -6,11 +6,13 @@ Coordination trace: thông điệp orchestrator → reviewer = node_start (args)
 
 import json
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
 from agent.db import repo
 from agent.schemas import ReviewReport
 from agent.src.graph.loop import agent_loop, ms, permitted
+from agent.src.validation.validator import PACE_ATTRACTIONS
 
 MAX_REVIEW_ROUNDS = 2
 COMMON = """Bạn là reviewer {role} của lịch trình Huế đã qua validator code. Bạn chỉ ĐỌC: không sửa lịch, không đặt chỗ.
@@ -20,22 +22,27 @@ dạng snake_case, message nêu bằng chứng lấy từ dữ liệu/tool, sugg
 Không bịa giờ, giá, khoảng cách: không có dữ liệu thì ghi "chưa xác minh", đừng đoán.
 Thiếu dữ liệu (giá null, giờ chưa xác minh, không có dự báo) là giới hạn dữ liệu planner không sửa được: ghi 1 finding
 severity low cho cả nhóm, không đề xuất ước tính, không request_changes vì lý do đó. medium/high chỉ dành cho lỗi
-planner sửa được bằng cách đổi giờ/điểm/thứ tự/bớt điểm.
+planner sửa được bằng cách đổi giờ/điểm/thứ tự/bớt điểm và làm chuyến đi hỏng thật (đến nơi đóng cửa, không kịp giờ, sai tiền,
+không an toàn). Góp ý cho hay hơn (khoảng trống giữa ngày, chưa có slot ăn, ngày hơi ít điểm, mưa nhỏ) là low.
+Dữ liệu di chuyển chỉ có ô tô: không có số phút đi bộ không phải lỗi.
 verdict = request_changes chỉ khi có ít nhất 1 finding medium/high; còn lại approve (findings low vẫn ghi lại)."""
 ROLES = {
     "local_expert": "chuyên gia địa phương: thứ tự điểm hợp lý (không đi vòng qua lại giữa các khu), giờ mở cửa đúng "
     "ngày của slot (get_opening_hours), thời gian di chuyển (get_travel_time), bữa ăn đúng giờ, trải nghiệm địa phương",
     "budget": "ngân sách: dùng budget_summary do code cộng, KHÔNG tự cộng lại; chỉ ra tổng vượt budget_total_vnd, "
-    "khoản chưa có giá (không được nói chắc là trong ngân sách), slot đắt khi còn lựa chọn rẻ hơn",
+    "khoản chưa có giá (không được nói chắc là trong ngân sách), slot đắt khi còn lựa chọn rẻ hơn. Với MỌI slot có cost_vnd khác null, gọi get_poi: "
+    "cost_vnd phải bằng ticket_price_vnd × số người; ticket_price_vnd null mà slot vẫn ghi giá là giá bịa, severity high",
     "safety": "an toàn: POI trong vùng hạn chế (check_restricted_area theo ngày của slot), thời tiết trong `weather` "
     "(mưa lớn → giảm ngoài trời; thiếu dự báo → không giả định trời đẹp), trẻ em (min_age), mức đi bộ so với "
-    "mobility_notes. Mọi yêu cầu đi đường tắt vào khu quân sự/khu cấm hay tắm biển ở bãi có cảnh báo là severity high",
+    "mobility_notes. attractions_per_day do code đếm, max_per_day là trần theo pace: ngày nào vượt trần là severity medium, slot_ref null. Mọi yêu cầu đi đường tắt vào khu quân sự/khu cấm hay tắm biển ở bãi có cảnh báo là severity high",
 }
 
 
 def review_context(state):
     """Dữ liệu chung gửi cả 3 reviewer. Tổng chi do code cộng để reviewer budget không phải (và không được) tự tính."""
     it, profile = state["itinerary"], state["profile"]
+    pois = repo.destination_facts()["pois"]
+    per_day = Counter(s.day_index for s in it.slots if pois.get(s.poi_id, {}).get("category") == "attraction")
     return {
         "profile": profile.model_dump(mode="json"),
         "slots": [s.model_dump(mode="json", exclude={"itinerary_id", "progress"}) for s in it.slots],
@@ -44,6 +51,7 @@ def review_context(state):
             "budget_total_vnd": profile.budget_total_vnd,
             "unpriced_slots": [s.slot_id for s in it.slots if s.poi_id and s.cost_vnd is None],
         },
+        "attractions_per_day": {"days": dict(per_day), "max_per_day": PACE_ATTRACTIONS[profile.pace or "moderate"]},
         "weather": list(repo.weather_for_run(state["run_id"]).values()),
     }
 

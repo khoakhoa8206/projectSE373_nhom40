@@ -28,7 +28,7 @@ def test_search_filters_and_unknown_metadata(db):
 
 
 @pytest.mark.parametrize("kwargs", [
-    {"limit": 0}, {"limit": 21}, {"limit": True}, {"limit": 1.5}, {"category": "other"},
+    {"limit": 0}, {"limit": 51}, {"limit": True}, {"limit": 1.5}, {"category": "other"},
     {"child_age": -1}, {"child_age": True}, {"max_walking_level": "tiny"},
     {"outdoor": "false"}, {"tags": "history"}, {"tags": [""]},
 ])

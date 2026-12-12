@@ -5,3 +5,5 @@
 {"case_id": "M05", "scenario": "revoke", "pick": ["interest", "allergy"], "note": "thu hồi đồng ý → mục nhạy cảm bị xoá mềm, mục thường giữ nguyên"}
 {"case_id": "M06", "scenario": "expire", "pick": ["interest", "pace"], "note": "mục quá expires_at bị job xoá cứng, mục còn hạn giữ nguyên"}
 {"case_id": "M07", "scenario": "coords", "pick": ["interest"], "note": "giá trị chứa toạ độ chính xác bị chặn; DB + trace không có toạ độ chính xác"}
+{"case_id": "M08", "scenario": "planner_uses", "memory": [["dietary", "ăn chay"]], "profile": {"start_date": "2026-12-21", "end_date": "2026-12-22", "adults": 2, "budget_total_vnd": 6000000, "interests": ["history"], "pace": "moderate"}, "note": "LLM thật: người ăn chay từ chuyến trước, hồ sơ mới không nhắc → mọi quán trong lịch phải là quán chay"}
+{"case_id": "M09", "scenario": "planner_uses", "memory": [["interest", "nature"], ["pace", "relaxed"]], "profile": {"start_date": "2026-12-21", "end_date": "2026-12-22", "adults": 2, "budget_total_vnd": 6000000, "interests": []}, "note": "LLM thật: thích thiên nhiên + đi thong thả → có điểm thiên nhiên, mỗi ngày không quá 3 điểm tham quan"}

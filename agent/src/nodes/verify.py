@@ -97,10 +97,11 @@ EN_MONTHS = {m: i for i, m in enumerate(("jan", "feb", "mar", "apr", "may", "jun
 
 
 def _number(s):
-    """'200.000' / '200,000' = hàng nghìn; '1,5' / '1.5' = thập phân."""
+    """'200.000' / '200,000' = hàng nghìn; '1,5' / '1.5' = thập phân; có cả hai ('4.947,11') thì dấu cuối là thập phân."""
     if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", s):
         return int(re.sub(r"[.,]", "", s))
-    return float(s.replace(",", "."))
+    *whole, frac = re.split(r"[.,]", s)
+    return float(f"{''.join(whole)}.{frac}") if whole else float(frac)
 
 
 def normalize(value_raw: str, kind: str, year: int | None = None) -> Value:

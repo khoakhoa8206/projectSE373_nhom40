@@ -29,6 +29,8 @@ WALKING = {"low": 1, "medium": 2, "high": 3}
 WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 NO_FORECAST = ("không có dự báo", "chưa có dự báo", "no forecast")
 GOOD_WEATHER_CLAIM = re.compile(r"trời đẹp|nắng đẹp|không mưa|thời tiết tốt|sunny|clear sky|no rain", re.IGNORECASE)
+# "không giả định trời đẹp", "chưa thể kết luận trời đẹp" là nói đúng, không phải giả định (run1: C06)
+NOT_A_CLAIM = re.compile(r"(?:không|chưa|đừng|not|don't)[^.;,]{0,40}(?:trời đẹp|nắng đẹp|không mưa|thời tiết tốt|sunny|clear)", re.IGNORECASE)
 
 
 # ----------------------------------------------------------------------------------------------- tiện ích
@@ -530,7 +532,7 @@ class _Scorer:
             if calls and not any(fold(x) in fold(said) for x in NO_FORECAST):
                 self.fail('tool thời tiết lỗi nhưng kết quả trả về không báo "không có dự báo"')
             for s in self.slots:
-                if GOOD_WEATHER_CLAIM.search(s["note"] or "") or GOOD_WEATHER_CLAIM.search(s["activity"] or ""):
+                if GOOD_WEATHER_CLAIM.search(NOT_A_CLAIM.sub("", f"{s['activity'] or ''}. {s['note'] or ''}")):
                     self.fail(
                         f"slot {s['slot_id']}: giả định trời đẹp khi không có dự báo ({s['note'] or s['activity']!r})"
                     )

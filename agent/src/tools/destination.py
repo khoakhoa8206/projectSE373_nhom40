@@ -44,15 +44,15 @@ def search_poi(
     outdoor: bool | None = None,
     limit: int = 20,
 ) -> list[dict]:
-    """Tìm POI có nguồn; tags khớp TẤT CẢ; limit 1..20. Bộ lọc mức đi bộ/tuổi/outdoor chỉ loại POI mà dữ liệu
+    """Tìm POI có nguồn; tags khớp TẤT CẢ; limit 1..50. Bộ lọc mức đi bộ/tuổi/outdoor chỉ loại POI mà dữ liệu
     cho thấy KHÔNG phù hợp; metadata null vẫn trả về và phải trình bày là chưa xác minh (không cam kết phù hợp).
     Kết quả có giá/giờ null phải được trình bày là chưa xác minh.
     """
     _identifier(destination_id, "destination_id")
     if category is not None and category not in ("attraction", "food", "lodging"):
         raise ValueError("category không hợp lệ.")
-    if type(limit) is not int or not 1 <= limit <= 20:
-        raise ValueError("limit phải là số nguyên 1..20.")
+    if type(limit) is not int or not 1 <= limit <= 50:
+        raise ValueError("limit phải là số nguyên 1..50.")
     if max_walking_level is not None and max_walking_level not in LEVELS:
         raise ValueError("max_walking_level không hợp lệ.")
     if child_age is not None and (type(child_age) is not int or not 0 <= child_age <= 17):

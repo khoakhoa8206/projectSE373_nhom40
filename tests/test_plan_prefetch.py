@@ -30,14 +30,14 @@ def test_prefetch_hours_and_restricted(db):
     assert repo.query("SELECT 1 FROM trace_events WHERE run_id = ? AND name = 'prefetch_facts'", (run_id,))
 
 
-def test_candidates_prefer_interest_tags_before_20_cut(db, monkeypatch):
-    """>20 điểm/loại: điểm khớp sở thích phải vào danh sách dù poi_id đứng cuối bảng chữ cái."""
+def test_candidates_prefer_interest_tags_before_cut(db, monkeypatch):
+    """Nhiều điểm hơn trần mỗi loại: điểm khớp sở thích phải vào danh sách dù poi_id đứng cuối bảng chữ cái."""
     from datetime import date
 
     from agent.schemas import TripProfile
     from agent.src.nodes import plan
 
-    pois = [{"poi_id": f"hue-{i:02d}", "category": "attraction", "tags": []} for i in range(30)]
+    pois = [{"poi_id": f"hue-{i:02d}", "category": "attraction", "tags": []} for i in range(60)]
     pois.append({"poi_id": "hue-zz-nature", "category": "attraction", "tags": ["nature"]})
 
     def search_poi(destination_id, category=None, tags=None, limit=20, **_):
@@ -48,4 +48,17 @@ def test_candidates_prefer_interest_tags_before_20_cut(db, monkeypatch):
     state = {"profile": profile, "run_id": repo.create_run("UC-02", None, "u-ha")}
     context = plan.prepare_context(state, [search_poi])
     ids = [p["poi_id"] for p in context["candidates"]]
-    assert ids[0] == "hue-zz-nature" and len(ids) == 20
+    assert ids[0] == "hue-zz-nature" and len(ids) == plan.MAX_CANDIDATES
+
+
+def test_every_hue_place_fits_under_candidate_cap():
+    """Thêm POI mà quên nâng trần thì Đại Nội lại rơi khỏi danh sách ứng viên (run1: C03, C04)."""
+    import csv
+    from collections import Counter
+    from pathlib import Path
+
+    from agent.src.nodes.plan import MAX_CANDIDATES
+
+    path = Path(__file__).resolve().parents[1] / "data" / "destinations" / "hue" / "poi.csv"
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        assert max(Counter(r["category"] for r in csv.DictReader(f)).values()) <= MAX_CANDIDATES

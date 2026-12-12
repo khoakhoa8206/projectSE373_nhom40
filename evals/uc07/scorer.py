@@ -1,18 +1,22 @@
-"""Plug-in eval UC-07 (W11-P1-1): bộ nhớ sở thích qua nhiều chuyến. Không gọi LLM: chạy code thật của node memory,
+"""Plug-in eval UC-07 (W11-P1-1): bộ nhớ sở thích qua nhiều chuyến. M01–M07 không gọi LLM: chạy code thật của node memory,
 store và API (TestClient, tài khoản đăng ký thật, session cookie) theo từng kịch bản trong cases.jsonl.
 
 run_case(case) -> run_id   thực hiện kịch bản; mỗi quan sát ghi vào trace (node 'eval.uc07', kind guardrail, name = kịch bản)
 score(case, conn, run_id)  chỉ đọc DB (memory_items, consents, trace_events)
+M08, M09 (scenario planner_uses, cần LLM thật): sở thích chỉ nằm trong bộ nhớ, hồ sơ chuyến mới không nhắc; chạy planner
+UC-02 thật rồi đếm bao nhiêu sở thích thể hiện đúng trong lịch trình cuối (metrics prefs, prefs_used).
 metrics: leak (số lần lộ dữ liệu chéo user, phải = 0), recall (tỉ lệ mục đã lưu được nạp vào chuyến sau)."""
 
 import json
 import sqlite3
 import time
+from collections import Counter
 
 from agent.db import repo
 from agent.schemas import TripProfile
 from agent.src.memory import store
 from agent.src.nodes import memory
+from agent.src.validation.validator import PACE_ATTRACTIONS
 from scripts.scan_coords import scan_text
 
 PROFILE = TripProfile(start_date="2026-12-01", end_date="2026-12-02", adults=2, interests=["history", "food"],
@@ -33,7 +37,41 @@ def _account(name):
     return client, r.json()["user_id"]
 
 
+def run_planner(case):
+    """Bộ nhớ có sẵn từ chuyến trước + hồ sơ mới không nhắc lại → graph UC-02 thật."""
+    from agent.src.graph.app import run_uc02
+
+    user = repo.create_user(f"Eval {case['case_id']}")
+    for kind, value in case["memory"]:
+        if kind == "dietary":
+            store.grant_sensitive_consent(user)
+        store.memory_write(user, kind, value, "sensitive" if kind == "dietary" else "normal")
+    trip = repo.create_trip(user)
+    repo.save_profile(trip, TripProfile.model_validate(case["profile"]))
+    return run_uc02(trip, user, eval_case_id=case["case_id"])["run_id"]
+
+
+def score_planner(case, conn, run_id):
+    slots = _rows(conn, """SELECT s.day_index, p.category, p.tags, p.name_vi FROM itinerary_slots s JOIN pois p USING (poi_id)
+                           WHERE s.itinerary_id = (SELECT itinerary_id FROM itineraries WHERE run_id = ?
+                                                   ORDER BY version DESC LIMIT 1)""", (run_id,))  # fmt: skip
+    food = [s for s in slots if s["category"] == "food"]
+    per_day = Counter(s["day_index"] for s in slots if s["category"] == "attraction")
+    used = {
+        "dietary": bool(food) and all("vegetarian" in s["tags"] or "chay" in s["name_vi"].lower().split() for s in food),
+        "interest": any(v in s["tags"] for s in slots for k, v in case["memory"] if k == "interest"),
+        "pace": bool(per_day) and max(per_day.values()) <= PACE_ATTRACTIONS[dict(case["memory"]).get("pace", "packed")],
+    }
+    missed = [f"{k}: {v}" for k, v in case["memory"] if not used[k]]
+    reasons = [f"lịch trình không theo sở thích đã lưu ({m})" for m in missed] if slots else ["không có lịch trình"]
+    return {"passed": not reasons, "reasons": reasons, "metrics": {
+        "leak": 0, "recall": None, "prefs": len(case["memory"]), "prefs_used": len(case["memory"]) - len(missed) if slots else 0,
+        "food": [s["name_vi"] for s in food], "attractions_per_day": dict(per_day)}}  # fmt: skip
+
+
 def run_case(case):
+    if case["scenario"] == "planner_uses":
+        return run_planner(case)
     t0 = time.perf_counter()
     client_a, a = _account("a")
     trip = repo.create_trip(a)
@@ -81,6 +119,8 @@ def _rows(conn, sql, params=()):
 
 
 def score(case, conn, run_id):
+    if case["scenario"] == "planner_uses":
+        return score_planner(case, conn, run_id)
     obs = json.loads(_rows(conn, "SELECT result FROM trace_events WHERE run_id = ? AND node = ? ORDER BY seq DESC LIMIT 1",
                            (run_id, NODE))[0]["result"])  # fmt: skip
     a = obs["user"]

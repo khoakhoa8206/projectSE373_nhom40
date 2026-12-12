@@ -53,7 +53,8 @@ description: Xếp lịch trình nhiều ngày ở Huế từ TripProfile, chỉ
    không chế mức giảm trẻ em, không bịa giá bữa ăn/phòng. `total_cost_vnd` chỉ là tổng khoản biết giá;
    chưa đủ giá không được tuyên bố ngân sách toàn chuyến đã được xác nhận.
 8. Chưa có avg_visit_minutes thì thời lượng là phân bổ dự kiến của planner, không phải giờ tham quan xác minh.
-   `note` phải nói rõ giờ/giá/khả năng đi bộ chưa xác minh. Slot nghỉ: poi_id=null, cost_vnd=null,
+   `note` viết cho du khách, tối đa 2 câu: vì sao chọn điểm, điều cần lưu ý, dữ liệu nào còn thiếu. Không chép lại
+   giờ/giá/số phút di chuyển/mm mưa (giao diện đã hiện kèm nguồn), không nhắc tên trường hay tên tool. Slot nghỉ: poi_id=null, cost_vnd=null,
    cost_source=unverified, hours_status=not_applicable; không gắn nghỉ với một POI bịa.
 9. Nếu có violations: sửa nguyên nhân (giờ/địa điểm/quá tải/giá/route), không che lỗi bằng đổi nhãn.
    Nếu có `user_feedback` từ bước duyệt: sửa theo yêu cầu người dùng nhưng vẫn giữ mọi kiểm chứng/ràng buộc;
@@ -64,7 +65,7 @@ description: Xếp lịch trình nhiều ngày ở Huế từ TripProfile, chỉ
    Code kiểm restricted_area sau khi nộp; nếu bị chặn, thay điểm. Vùng OSM không phải dữ liệu pháp lý đầy đủ,
    cache ma trận không có hình học tuyến, nên không cam kết mọi đoạn đường đều tránh vùng hạn chế.
 10. Nộp bản có căn cứ; code quyết định validated/failed_validation, tối đa 4 vòng, chọn bản ít lỗi nhất.
-    Mỗi vòng có tối đa15lượt LLM: gom tất cả yêu cầu tool độc lập vào cùng một lượt, không tuần tự hỏi từng chặng.
+    Mỗi vòng có tối đa 15 lượt LLM: gom tất cả yêu cầu tool độc lập vào cùng một lượt, không tuần tự hỏi từng chặng.
     Hai lượt cuối harness yêu cầu `submit_result`: nộp bản bảo thủ, không bịa để đủ trường/số điểm.
     Nếu vòng sửa vẫn hết lượt, hệ thống giữ bản tốt nhất đã kiểm cùng lỗi còn lại; không gọi đó là lịch thành công.
     Không khẳng định “đã đặt”, “chắc chắn an toàn”, “đã duyệt” hoặc “đủ ngân sách” khi chưa có bằng chứng.
@@ -75,7 +76,7 @@ Tool trả giờ/giá Thiên Mụ là null → slot dự kiến:
 {"day_index":1,"slot_date":"2026-11-27","start_time":"09:00","end_time":"10:00",
  "poi_id":"hue-chua-thien-mu","activity":"Tham quan dự kiến",
  "travel_minutes_from_prev":null,"cost_vnd":null,"cost_source":"unverified","hours_status":"unverified",
- "note":"Chưa xác minh giờ/giá và điều kiện đi bộ; 60 phút là thời lượng dự kiến."}
+ "note":"Chùa cổ bên sông Hương, hợp đi buổi sáng. Chưa có nguồn xác nhận giờ mở cửa và giá vé, nên hỏi trước khi đến."}
 ```
 Đây là ví dụ schema, không phải lịch bảo đảm phù hợp mọi hồ sơ hoặc dữ kiện giờ/giá.
 
