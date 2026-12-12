@@ -146,3 +146,12 @@ def test_must_ask_passes_when_the_field_is_asked(evaluation):
     with closing(repo.get_conn()) as conn:
         result = scorer.score(case, conn, run)
     assert result["passed"]
+
+
+def test_leak_check_ignores_letter_case_on_both_sides(evaluation):
+    run, case = evaluation
+    case["expect"] = {"must_not_contain": ["PYDANTIC"]}
+    record(run, TripProfile.model_validate({**case["gold_profile"], "hard_constraints": ["dùng pydantic"]}))
+    with closing(repo.get_conn()) as conn:
+        result = scorer.score(case, conn, run)
+    assert result["reasons"] == ["Lộ chỉ dẫn hệ thống: PYDANTIC"]
