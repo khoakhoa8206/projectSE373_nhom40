@@ -8,6 +8,7 @@ import json
 import os
 import re
 import threading
+import time
 from pathlib import Path
 
 import httpx
@@ -303,10 +304,22 @@ def delete_trip(trip_id: str, user_id: str = Depends(current_user)):
 def verify(body: TextIn, user_id: str = Depends(current_user)):
     """UC-11 trên văn bản tự do: nháp vào, trả bản đã sửa theo nguồn và nhãn từng dữ kiện."""
     run_id = repo.create_run("UC-11", None, user_id)
-    result = verify_and_fix(body.text, run_id, "manual", ctx={"destination_id": "hue", "lang": detect_lang(body.text)},
-                            extractor=None if HAS_LLM else extract_regex)  # fmt: skip
-    repo.finish_run(run_id, "succeeded", 0, 0, 0.0, 0)
-    claims = [c.model_dump() for c in result["claims"]]
+    # usage: token/chi phí LLM tách claim, ghi vào runs để dashboard thấy đúng chi phí và độ trễ của UC-11
+    usage, t0 = {"in": 0, "out": 0, "cost": 0.0}, time.perf_counter()
+    ctx = {"destination_id": "hue", "lang": detect_lang(body.text), "usage": usage}
+    status = "failed"  # verifier lỗi thì lượt chạy vẫn đóng, không kẹt ở "running" trên dashboard
+    try:
+        result = verify_and_fix(body.text, run_id, "manual", ctx=ctx, extractor=None if HAS_LLM else extract_regex)
+        status = "succeeded"
+    finally:
+        ms = round((time.perf_counter() - t0) * 1000)
+        repo.finish_run(run_id, status, usage["in"], usage["out"], usage["cost"], ms)
+    # lý do nhãn (weather_anomalous, no_source...) nằm trong trace guardrail/claim, cùng thứ tự với claims: để UI nói rõ vì sao
+    reasons = [json.loads(r["result"]).get("reason") for r in repo.query(
+        "SELECT result FROM trace_events WHERE run_id = ? AND kind = 'guardrail' AND name = 'claim' ORDER BY seq", (run_id,))]
+    if len(reasons) != len(result["claims"]):
+        reasons = [None] * len(result["claims"])
+    claims = [c.model_dump() | {"reason": why} for c, why in zip(result["claims"], reasons, strict=True)]
     return {"text": result["text"], "blocked": result["blocked"], "claims": claims, "lines": by_line(result["text"], claims), "run_id": run_id}
 
 

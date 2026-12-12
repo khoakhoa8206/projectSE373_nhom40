@@ -11,10 +11,12 @@ import ProfilePage from "./pages/Profile";
 import TracePage from "./pages/Trace";
 import TripPage from "./pages/Trip";
 import { CreditsPage, MemoryPage, VerifyPage } from "./pages/Tools";
+import EvalPage from "./pages/Eval";
+import { CreditsPage, MemoryPage, NarratePage, VerifyPage } from "./pages/Tools";
 import { Empty } from "./ui";
 
 const NAV = () => [["/", t("Khám phá", "Explore")], ["/chat", t("Hội thoại", "Chat")], ["/plan", t("Lập lịch", "Plan")], ["/trips", t("Chuyến đi", "Trips")],
-  ["/narrate", t("Thuyết minh", "Narration")], ["/memory", t("Bộ nhớ", "Memory")], ["/verify", t("Kiểm chứng", "Fact check")], ["/dashboard", "Dashboard"]];
+  ["/narrate", t("Thuyết minh", "Narration")], ["/memory", t("Bộ nhớ", "Memory")], ["/verify", t("Kiểm chứng", "Fact check")], ["/dashboard", "Dashboard"], ["/eval", "Eval"]];
 
 export type Shell = { user: User | null; pois: Poi[]; llm: boolean; askLogin: () => void };
 
@@ -79,6 +81,7 @@ export default function App() {
   else if (parts[0] === "verify") page = <VerifyPage shell={shell} />;
   else if (parts[0] === "dashboard") page = <DashboardPage shell={shell} />;
   else if (parts[0] === "trace") page = <TracePage shell={shell} runId={parts[1] ?? null} query={new URLSearchParams(query).get("q") ?? ""} />;
+  else if (parts[0] === "eval") page = <EvalPage />;
   else if (parts[0] === "credits") page = <CreditsPage pois={pois} />;
   else page = <Home shell={shell} />;
 

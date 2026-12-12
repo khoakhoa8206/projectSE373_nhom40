@@ -30,6 +30,7 @@ sum_expenses và hiển thị riêng. Không ghi toạ độ; vị trí chỉ l�
 DAY_SYSTEM = "Bạn viết nhật ký MỘT ngày du lịch ở Huế từ danh sách sự kiện trong <su_kien>.\n" + RULES
 TRIP_SYSTEM = "Bạn viết tóm tắt CẢ chuyến du lịch ở Huế từ các tóm tắt ngày trong dữ liệu.\n" + RULES
 GENERATE_TURNS = 3  # số lượt agent_loop của generate()
+MAX_HIGHLIGHTS = 3  # mẫu nhật ký cố định: tối đa 3 điểm nổi bật mỗi ngày / chuyến
 
 
 class Highlight(BaseModel):
@@ -39,7 +40,7 @@ class Highlight(BaseModel):
 
 class DayDraft(BaseModel):
     summary: str = Field(description="2–4 câu kể lại ngày: đi đâu, bỏ gì, điều chỉnh gì; không có số tiền")
-    highlights: list[Highlight] = []
+    highlights: list[Highlight] = Field([], description="tối đa 3 điểm nổi bật")
 
 
 class TripHighlight(BaseModel):
@@ -49,7 +50,19 @@ class TripHighlight(BaseModel):
 
 class TripDraft(BaseModel):
     summary: str = Field(description="3–6 câu tóm tắt cả chuyến; không có số tiền")
-    highlights: list[TripHighlight] = []
+    highlights: list[TripHighlight] = Field([], description="tối đa 3 điểm nổi bật")
+
+
+def day_facts(events, lang) -> dict:
+    """Phần dữ kiện của mẫu nhật ký, do code điền từ sự kiện (không qua LLM, lần nào cũng như nhau): điểm đã đi,
+    bỏ qua (theo thứ tự ghi), ghi chú của người dùng (kèm tên điểm nếu có)."""
+    def place(e):
+        return (e.get("name_en") if lang == "en" else None) or e.get("name_vi") or e.get("poi_id") or ""
+
+    names = lambda kind: list(dict.fromkeys(place(e) for e in events if e["event_type"] == kind and place(e)))
+    notes = [{"place": place(e) or None, "text": e["payload"]["text"]} for e in events
+             if e["event_type"] == "note" and e["payload"].get("text")]  # fmt: skip
+    return {"visited": names("slot_done"), "skipped": names("slot_skipped"), "notes": notes}
 
 
 class UsageRecorder:
@@ -151,10 +164,11 @@ def summarize_day(state, day, events, get_client, usage) -> dict:
         if bad:  # event_id bịa → bỏ mục, không để sự kiện không có thật vào nhật ký
             repo.log_event(run_id, "summarize_days", "guardrail", name="unknown_event_ids",
                            result={"day_index": day, "items": [h.model_dump() for h in bad]})
-        content = {"summary": draft.summary, "highlights": [h.model_dump() for h in draft.highlights if h not in bad]}
+        kept = [h.model_dump() for h in draft.highlights if h not in bad][:MAX_HIGHLIGHTS]
+        content = {"summary": draft.summary, "highlights": kept}
     else:
         content = {"summary": EMPTY[lang], "highlights": [], "is_empty": True}
-    content |= {"total_spent_vnd": total["total_vnd"], "expense_count": total["expense_count"]}
+    content |= day_facts(events, lang) | {"total_spent_vnd": total["total_vnd"], "expense_count": total["expense_count"]}
     journal_id = repo.save_journal(state["trip_id"], "day", day, lang, content, ids, total["total_vnd"], tokens, None,
                                    run_id)  # fmt: skip
     return {"day_index": day, "journal_id": journal_id, "content": content, "event_ids": ids,
@@ -242,11 +256,13 @@ def summarize_trip(state, get_client, usage):
                                        head + day_summaries_block(days), TripDraft)  # fmt: skip
         known = {d["day_index"] for d in days}
         content = {"summary": draft.summary,
-                   "highlights": [h.model_dump() for h in draft.highlights if set(h.day_indexes) <= known]}
+                   "highlights": [h.model_dump() for h in draft.highlights if set(h.day_indexes) <= known][:MAX_HIGHLIGHTS]}
     else:
         content = {"summary": EMPTY_TRIP[lang], "highlights": [], "is_empty": True}
     content |= {"days": [{"day_index": d["day_index"], "journal_id": d["journal_id"],
-                          "total_spent_vnd": d["total_spent_vnd"]} for d in days],
+                          "total_spent_vnd": d["total_spent_vnd"],
+                          "visited": len(d["content"].get("visited", [])),
+                          "skipped": len(d["content"].get("skipped", []))} for d in days],
                 "total_spent_vnd": total["total_vnd"], "expense_count": total["expense_count"],
                 "compression": {"tokens_before": tokens_before, "tokens_after": tokens_after}}  # fmt: skip
     journal_id = repo.save_journal(trip_id, "trip", None, lang, content, ids, total["total_vnd"], tokens_before,

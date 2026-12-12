@@ -224,3 +224,45 @@ def test_sample_itineraries(tmp_path, monkeypatch, name):
         assert c.status != "contradicted" or c.corrected_text  # schema: sai thì phải có giá trị đúng theo nguồn
     db_rows = repo.query("SELECT COUNT(*) AS n FROM claims WHERE run_id = ? AND target_type = 'itinerary_slot'", (run_id,))
     assert db_rows[0]["n"] == len(claims)
+
+
+def test_itinerary_llm_extraction_runs_in_parallel_once_per_text(tmp_path, monkeypatch):
+    """Node verify của UC-02: LLM tách claim cho các activity/note chạy song song (mỗi đoạn 1 lần), token cộng đủ."""
+    import threading
+    import time
+
+    monkeypatch.setenv("DB_PATH", str(tmp_path / "uc11.db"))
+    monkeypatch.setenv("TRACE_DIR", str(tmp_path / "traces"))
+    init_db()
+    monkeypatch.setattr("sys.argv", ["load_destination.py", "hue", "--complete"])
+    load_destination.main()
+    monkeypatch.setattr(weather, "_client", lambda: TestClient(mock.app, base_url="http://localhost:8081",
+                                                               headers={"X-Mock-Mode": "normal"}))  # fmt: skip
+    fx = json.loads((FIXTURES / "01-hop-le.json").read_text(encoding="utf-8"))
+    trip_id = repo.create_trip("u-ha")
+    repo.save_profile(trip_id, TripProfile.model_validate(fx["profile"]))
+    run_id = repo.create_run("UC-02", trip_id, "u-ha")
+    it = Itinerary.model_validate(fx["itinerary"] | {"trip_id": trip_id})
+    it = it.model_copy(update={"slots": [s.model_copy(update={"activity": f"Tham quan {i + 1} giờ"})
+                                         for i, s in enumerate(it.slots)]})  # fmt: skip
+
+    calls, threads = [], set()
+
+    def loop(client, system, user, tools, output, rid, node, usage, max_turns):
+        calls.append(user)
+        threads.add(threading.current_thread().name)
+        time.sleep(0.2)
+        usage["in"] += 100
+        usage["out"] += 10
+        return LlmClaims(claims=[])
+
+    monkeypatch.setattr(verify, "agent_loop", loop)
+    monkeypatch.setattr(verify, "make_client", lambda: None)
+    monkeypatch.setattr(verify, "load_skill", lambda *a: "skill")
+    usage = {"in": 0, "out": 0, "cost": 0.0}
+    t0 = time.perf_counter()
+    verify.check_itinerary(it, run_id, extractor=verify.extract_llm, fix=True, usage=usage)
+    n = len({v for s in it.slots for v in (s.activity, s.note) if v and any(ch.isdigit() for ch in v)})
+    assert n >= 3 and len(calls) == n and len(threads) > 1
+    assert time.perf_counter() - t0 < 0.2 * n  # tuần tự sẽ mất ≥ 0,2 s × số đoạn
+    assert usage == {"in": 100 * n, "out": 10 * n, "cost": 0.0}

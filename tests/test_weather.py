@@ -72,6 +72,18 @@ def test_mode_from_env(monkeypatch):
     assert get().status_code == 500
 
 
+def test_december_data_valid(run_id, monkeypatch):
+    """Tháng 12/2026 có đủ 31 ngày, qua tool không ngày nào bị gắn bất thường; condition khớp lượng mưa như tháng 11."""
+    use_mock(monkeypatch, "normal")
+    for d in range(1, 32):
+        day = f"2026-12-{d:02d}"
+        res = weather.get_weather_forecast("hue", day, run_id)
+        assert res["status"] == "ok", (day, res)
+        mm, cond = res["precip_mm"], res["condition"]
+        assert cond == ("light_rain" if 0 < mm < 10 else "rain" if mm >= 10 else cond) and mm < 50, (day, res)
+        assert (mm == 0) == (cond in ("clear", "partly_cloudy", "cloudy")), (day, res)
+
+
 def test_no_data_and_disallowed_host(run_id, monkeypatch):
     use_mock(monkeypatch, "normal")
     assert weather.get_weather_forecast("hue", "2027-01-01", run_id)["reason"] == "HTTP 404"

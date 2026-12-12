@@ -3,6 +3,7 @@ Giá, giờ mở cửa do node plan điền từ dữ liệu; validator thật v
 
 import json
 import math
+import re
 from datetime import date, timedelta
 from types import SimpleNamespace as NS
 
@@ -32,20 +33,28 @@ def _hhmm(m):
     return f"{m // 60:02d}:{m % 60:02d}"
 
 
-def _slots(profile):
+def _slots(profile, feedback=None):
+    """Ràng buộc trong hồ sơ + ghi chú sửa của người dùng (nút "Sửa" / sửa lịch đã duyệt), hiểu theo luật đơn giản:
+    "bỏ <tên điểm>", "thêm <tên điểm>" (vào ngày N nếu ghi "ngày N", không thì ngày cuối), "ăn chay"."""
     facts = repo.destination_facts()
     drive = {(r["from_poi_id"], r["to_poi_id"]): r["minutes"] for r in facts["matrix"] if r["mode"] == "drive"}
-    notes = fold(" ".join(profile["hard_constraints"]))
+    notes = fold(" ".join([*profile["hard_constraints"], feedback or ""]))
     veg = "an chay" in notes
     dropped = {p for p, row in facts["pois"].items() if "bo " + fold(row["name_vi"]) in notes}
+    added = [p for p, row in facts["pois"].items() if "them " + fold(row["name_vi"]) in notes]
     start = date.fromisoformat(profile["start_date"])
     days = (date.fromisoformat(profile["end_date"]) - start).days + 1
     en = profile["language"] == "en"
     slots = []
+    m = re.search(r"ngay (\d)", notes)
+    add_day = min(int(m.group(1)), days) if m else days
     for i in range(days):
         stops = [s for s in DAYS[i % len(DAYS)] if s[0] not in dropped]
         if profile["pace"] == "relaxed":
             stops = stops[:3]
+        if i + 1 == add_day:
+            planned = {p for d in DAYS[:days] for p, *_ in d}
+            stops += [(p, 75, 0) for p in added if p not in planned]
         clock, previous = 8 * 60 + 30, None
         for poi_id, minutes, meal in stops:
             if meal and veg:
@@ -70,7 +79,8 @@ class DemoLLM:
 
     def create(self, **kw):
         msgs = kw["messages"]
-        profile = json.loads(next(m["content"] for m in msgs if m["role"] == "user"))["profile"]
+        user = json.loads(next(m["content"] for m in msgs if m["role"] == "user"))
+        profile = user["profile"]
         if msgs[-1]["role"] != "tool":
             first = DAYS[0][0][0]
             message = {"content": None, "tool_calls": [
@@ -78,7 +88,8 @@ class DemoLLM:
                 _call(2, "get_travel_time", {"from_poi_id": first, "to_poi_id": DAYS[0][1][0], "mode": "drive"}),
             ]}  # fmt: skip
         else:
-            message = {"content": None, "tool_calls": [_call(3, SUBMIT, {"slots": _slots(profile)})]}
+            slots = _slots(profile, user.get("user_feedback"))
+            message = {"content": None, "tool_calls": [_call(3, SUBMIT, {"slots": slots})]}
         return ChatCompletion.model_validate({
             "id": "demo", "object": "chat.completion", "created": 0, "model": "demo-planner-no-llm",
             "choices": [{"index": 0, "finish_reason": "tool_calls", "message": {"role": "assistant", **message}}],
