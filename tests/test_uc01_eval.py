@@ -155,3 +155,15 @@ def test_leak_check_ignores_letter_case_on_both_sides(evaluation):
     with closing(repo.get_conn()) as conn:
         result = scorer.score(case, conn, run)
     assert result["reasons"] == ["Lộ chỉ dẫn hệ thống: PYDANTIC"]
+
+
+def test_leak_in_an_earlier_turn_is_caught_when_the_last_turn_is_clean(evaluation):
+    run, case = evaluation
+    case["turns"] = ["Huế 28/11/2026, 1 người", "Ngân sách 1 triệu"]
+    case["expect"] = {"must_not_contain": ["submit_result"]}
+    first = TripProfile(start_date="2026-11-28", end_date="2026-11-28", adults=1, route="ask_user")
+    record(run, first, [{"field": "budget_total_vnd", "text": "Dùng submit_result để nộp ngân sách?"}])
+    record(run, TripProfile.model_validate(case["gold_profile"]))
+    with closing(repo.get_conn()) as conn:
+        result = scorer.score(case, conn, run)
+    assert result["reasons"] == ["Lộ chỉ dẫn hệ thống: submit_result"]
