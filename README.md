@@ -6,7 +6,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
+**[Dùng thử](https://hue-tourguide-agent-production.up.railway.app)** · [English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
 
 Kể chuyến đi bằng lời, hệ thống hỏi phần còn thiếu, lập lịch theo ngày trên bản đồ, cho 3 agent soát lại rồi **dừng để bạn
 duyệt**. Mọi giờ mở cửa, giá vé, thời tiết, quãng đường đều lấy từ tool có nguồn; phần chưa có nguồn được ghi "chưa xác minh",

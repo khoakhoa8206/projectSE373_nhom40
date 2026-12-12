@@ -19,8 +19,9 @@ kiểm tài khoản còn nguyên sau khi khởi động lại.
 
 1. New Project → Deploy from GitHub repo → chọn repo này. Railway tự nhận `Dockerfile`.
 2. Variables: ba biến `LLM_*` ở trên, thêm `RAILWAY_RUN_UID=0` vì ổ đĩa của Railway thuộc root còn image chạy bằng user thường.
-3. Chuột phải vào service → Attach volume → mount path `/data`.
-4. Settings → Networking → Generate Domain.
+3. Ở màn hình các service: **+ Add** (hoặc chuột phải vào chỗ trống) → Volume → chọn service → mount path `/data`.
+4. Settings → Networking → Generate Domain, cổng 8000; thêm biến `PORT=8000`.
+5. Bấm **Deploy** trên thanh thay đổi. Lần khởi động đầu trang báo "Application failed to respond" khoảng một phút rồi mới lên.
 
 ## Trước khi đưa link công khai
 

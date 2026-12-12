@@ -6,7 +6,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[Tiếng Việt](README.md) · Course project, SE373 (Agentic AI), team of four
+**[Live demo](https://hue-tourguide-agent-production.up.railway.app)** · [Tiếng Việt](README.md) · Course project, SE373 (Agentic AI), team of four
 
 Describe a trip to Huế, Vietnam in plain language. The agent asks for what is missing, plans each day on a map, has three reviewer
 agents check the plan, then **stops for the user's approval**. Opening hours, ticket prices, weather and travel times come from
