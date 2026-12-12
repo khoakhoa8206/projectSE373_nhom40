@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-lang-minh-mang-en-01"
-poi_id: null
+poi_id: hue-lang-minh-mang
 destination: "hue"
 lang: "en"
 title: "Tomb of Minh Mạng (Hiếu Lăng)"

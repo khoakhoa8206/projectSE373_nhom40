@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-lang-thieu-tri-en-01"
-poi_id: null
+poi_id: hue-lang-thieu-tri
 destination: "hue"
 lang: "en"
 title: "Tomb of Thiệu Trị (Xương Lăng)"

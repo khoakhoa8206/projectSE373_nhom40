@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-lang-minh-mang-vi-01"
-poi_id: null
+poi_id: hue-lang-minh-mang
 destination: "hue"
 lang: "vi"
 title: "Lăng Minh Mạng (Hiếu Lăng)"

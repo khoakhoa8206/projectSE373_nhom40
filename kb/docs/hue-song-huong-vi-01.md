@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-song-huong-vi-01"
-poi_id: null
+poi_id: hue-song-huong
 destination: "hue"
 lang: "vi"
 title: "Sông Hương"

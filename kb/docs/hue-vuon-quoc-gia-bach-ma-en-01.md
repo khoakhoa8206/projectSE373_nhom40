@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-vuon-quoc-gia-bach-ma-en-01"
-poi_id: null
+poi_id: hue-vuon-quoc-gia-bach-ma
 destination: "hue"
 lang: "en"
 title: "Bạch Mã National Park"

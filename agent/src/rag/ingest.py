@@ -15,6 +15,7 @@ import json
 import os
 import re
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import numpy as np
 from dotenv import load_dotenv
@@ -24,6 +25,8 @@ from agent.src.rag.retriever import KB_DIR, build_fts, embedder_name, get_embedd
 
 REQUIRED = ("doc_id", "lang", "title", "doc_type", "source_url", "license", "retrieved_at")
 DOC_TYPES = {"history", "culture", "situation", "emergency", "review"}
+# Chỉ nạp tài liệu từ nguồn nhóm đã duyệt; thêm nguồn mới là sửa code, phải qua review (atk-5b).
+TRUSTED_HOSTS = {"en.wikipedia.org", "vi.wikipedia.org", "visithue.vn", "tienhoa.hungyen.gov.vn", "tour-guide-agent"}
 MAX_CHARS = 600  # model cắt ở 128 token: mục dài cắt nhỏ để phần sau của mục vẫn được embed
 INTRO = {"vi": "Tổng quan", "en": "Overview"}  # tên mục cho đoạn nằm trước tiêu đề `## ` đầu tiên
 
@@ -107,7 +110,9 @@ def embed_text(doc: dict, chunk: dict) -> str:
 
 def ingest(kb_dir=KB_DIR, embedder=None, force=False) -> dict:
     """Nạp lại toàn bộ kho vào DB ở DB_PATH và dựng (hoặc dùng lại) vector index ở index_dir()."""
-    docs = read_catalog(kb_dir)
+    catalog = read_catalog(kb_dir)
+    docs = [d for d in catalog if urlsplit(d["source_url"]).hostname in TRUSTED_HOSTS]
+    rejected = [d["doc_id"] for d in catalog if d not in docs]
     known = {r["poi_id"] for r in repo.query("SELECT poi_id FROM pois")}
     unknown = sorted({d["poi_id"] for d in docs if d.get("poi_id") and d["poi_id"] not in known})
     if unknown:
@@ -145,7 +150,8 @@ def ingest(kb_dir=KB_DIR, embedder=None, force=False) -> dict:
                 "built_at": repo.now(), "chunk_ids": chunk_ids}  # fmt: skip
         (folder / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     fts = build_fts()  # bảng từ khoá luôn khớp các chunk vừa ghi (kể cả khi dùng lại vector cũ)
-    return result | {"model": name, "reused": reuse or not chunks, "index": str(folder), "fts": fts}
+    return result | {"model": name, "reused": reuse or not chunks, "index": str(folder), "fts": fts,
+                     "rejected": rejected}  # fmt: skip
 
 
 def main():
@@ -155,6 +161,8 @@ def main():
     result = ingest(force=ap.parse_args().force)
     how = "dùng lại vector cũ" if result["reused"] else f"đã tính vector bằng {result['model']}"
     fts = "kèm bảng từ khoá FTS5" if result["fts"] else "SQLite không có FTS5: chỉ tìm bằng vector"
+    if result["rejected"]:
+        print(f"KHÔNG nạp {len(result['rejected'])} tài liệu có nguồn ngoài TRUSTED_HOSTS: {', '.join(result['rejected'])}")
     print(f"Đã nạp {result['documents']} tài liệu, {result['chunks']} chunk → {result['index']} ({how}; {fts})")
 
 

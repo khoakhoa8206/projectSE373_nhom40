@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-kinh-thanh-vi-01"
-poi_id: null
+poi_id: hue-kinh-thanh
 destination: "hue"
 lang: "vi"
 title: "Kinh thành Huế"

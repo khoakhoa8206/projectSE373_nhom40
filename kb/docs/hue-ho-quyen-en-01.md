@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-ho-quyen-en-01"
-poi_id: null
+poi_id: hue-ho-quyen
 destination: "hue"
 lang: "en"
 title: "Hổ Quyền (Tiger Arena)"

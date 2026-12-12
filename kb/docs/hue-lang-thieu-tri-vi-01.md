@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-lang-thieu-tri-vi-01"
-poi_id: null
+poi_id: hue-lang-thieu-tri
 destination: "hue"
 lang: "vi"
 title: "Lăng Thiệu Trị (Xương Lăng)"

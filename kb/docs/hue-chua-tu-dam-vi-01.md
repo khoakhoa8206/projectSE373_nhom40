@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-chua-tu-dam-vi-01"
-poi_id: null
+poi_id: hue-chua-tu-dam
 destination: "hue"
 lang: "vi"
 title: "Chùa Từ Đàm"

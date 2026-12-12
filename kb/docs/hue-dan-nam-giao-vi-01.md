@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-dan-nam-giao-vi-01"
-poi_id: null
+poi_id: hue-dan-nam-giao
 destination: "hue"
 lang: "vi"
 title: "Đàn Nam Giao (Huế)"

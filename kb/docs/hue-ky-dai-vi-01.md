@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-ky-dai-vi-01"
-poi_id: null
+poi_id: hue-ky-dai
 destination: "hue"
 lang: "vi"
 title: "Kỳ Đài (cột cờ Kinh thành Huế)"

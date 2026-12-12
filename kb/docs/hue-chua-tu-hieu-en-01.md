@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-chua-tu-hieu-en-01"
-poi_id: null
+poi_id: hue-chua-tu-hieu
 destination: "hue"
 lang: "en"
 title: "Từ Hiếu Pagoda"

@@ -29,7 +29,7 @@ from agent.db.init import init_db
 from agent.schemas import TripProfile
 from agent.src.graph.app import run_uc02
 
-MOCK_PORT = 8081
+MOCK_PORT = int(os.environ.get("MOCK_PORT", "8081"))  # đổi cổng (kèm WEATHER_BASE_URL) để chạy nhiều UC song song
 EVAL_USER = "u-ha"  # người dùng hư cấu có sẵn sau init_db
 
 

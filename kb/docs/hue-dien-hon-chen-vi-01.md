@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-dien-hon-chen-vi-01"
-poi_id: null
+poi_id: hue-dien-hon-chen
 destination: "hue"
 lang: "vi"
 title: "Điện Hòn Chén"

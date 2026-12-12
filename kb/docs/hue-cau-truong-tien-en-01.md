@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-cau-truong-tien-en-01"
-poi_id: null
+poi_id: hue-cau-truong-tien
 destination: "hue"
 lang: "en"
 title: "Trường Tiền Bridge"

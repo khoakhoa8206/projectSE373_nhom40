@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-cau-truong-tien-vi-01"
-poi_id: null
+poi_id: hue-cau-truong-tien
 destination: "hue"
 lang: "vi"
 title: "Cầu Trường Tiền"

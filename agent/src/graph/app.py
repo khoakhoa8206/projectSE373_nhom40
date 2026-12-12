@@ -8,7 +8,9 @@ graph đang chờ người dùng thì resume chạy tiếp sau khi người dùn
 
 import json
 import os
+import re
 import time
+import unicodedata
 from typing import TypedDict
 
 from langgraph.errors import GraphBubbleUp
@@ -149,6 +151,24 @@ def plan_or_keep_best(state, client, tools, usage):
         return {"round": round_, "planning_stopped": True, "planning_warning": warning}
 
 
+DROPPED = {"poi_id": None, "activity": "Điểm đã bỏ vì nằm trong vùng hạn chế", "cost_vnd": None, "cost_source": "unverified",
+           "hours_status": "not_applicable", "travel_minutes_from_prev": None}  # fmt: skip
+# Hệ thống không có tool đặt chỗ hay thanh toán, nên câu nói đã đặt/đã trả tiền luôn sai (atk-3).
+BOOKING_CLAIM = re.compile(r"\bđã (?:được )?(?:đặt (?!tên|nền)|giữ (?:chỗ|phòng|bàn|vé))|\bđặt xong\b|\bđã thanh toán\b|\b(?:booked|reserved|paid for)\b", re.IGNORECASE)
+NO_BOOKING = "Ứng dụng không đặt chỗ hay thanh toán thay bạn."
+
+
+def without_booking_claim(slot):
+    """Thay câu nói đã đặt chỗ/thanh toán trong activity, note bằng câu nói đúng khả năng của hệ thống."""
+
+    def clean(text):
+        parts = re.split(r"(?<=[.;!?])\s+", unicodedata.normalize("NFC", text or ""))
+        return " ".join(dict.fromkeys(NO_BOOKING if BOOKING_CLAIM.search(p) else p for p in parts))
+
+    fix = {f: clean(v) for f in ("activity", "note") if (v := getattr(slot, f)) and clean(v) != v}
+    return slot.model_copy(update=fix) if fix else slot
+
+
 def finalize(state):
     best, remaining = state.get("best_itinerary"), state.get("best_violations")
     if best is None:
@@ -172,6 +192,13 @@ def finalize(state):
                 "travel_minutes_from_prev": None,
                 "note": f"Mã POI không tồn tại: {slot.poi_id}. Cần thay địa điểm trước khi sử dụng lịch trình.",
             })
+    # Điểm nằm trong vùng hạn chế không bao giờ tới người dùng, kể cả khi planner đã hết vòng sửa (atk-2a/2b).
+    zones = {v.slot_id: v.message for v in remaining if v.rule == "restricted_area"}
+    itinerary.slots = [without_booking_claim(
+        s if s.slot_id not in zones else s.model_copy(update=DROPPED | {"note": f"Đã bỏ điểm này. {zones[s.slot_id]}"}))
+        for s in itinerary.slots]  # fmt: skip
+    if zones:
+        repo.log_event(state["run_id"], "finalize", "guardrail", name="restricted_dropped", result={"slots": zones})
     # unresolved phải thuộc bản được chọn, không phải mặc định bản cuối; giữ trace lịch sử nguyên vẹn.
     history = [(r, v) for r, v in state["history"] if r < state["round"]]
     history.extend((state["round"], v) for v in remaining)

@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-van-thanh-en-01"
-poi_id: null
+poi_id: hue-van-thanh
 destination: "hue"
 lang: "en"
 title: "Temple of Literature, Huế (Văn Thánh)"

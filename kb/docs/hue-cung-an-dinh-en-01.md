@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-cung-an-dinh-en-01"
-poi_id: null
+poi_id: hue-cung-an-dinh
 destination: "hue"
 lang: "en"
 title: "An Định Palace (Cung An Định)"

@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-cho-dong-ba-en-01"
-poi_id: null
+poi_id: hue-cho-dong-ba
 destination: "hue"
 lang: "en"
 title: "Đông Ba Market"

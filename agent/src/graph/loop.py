@@ -1,6 +1,7 @@
 """Cơ chế chung cho node có LLM (P1): gọi API tương thích OpenAI, kèm tool, skill và trace.
 Node chỉ cần gọi agent_loop(...) với prompt + danh sách tool + model Pydantic của kết quả."""
 
+import hashlib
 import inspect
 import json
 import os
@@ -24,6 +25,7 @@ DEFAULT_MODELS = (
 )
 SUBMIT = "submit_result"  # tool ảo: LLM gọi để nộp kết quả cuối, chạy được với mọi model có tool calling
 SKILLS_DIR = Path(__file__).resolve().parents[3] / "skills"
+SKILL_HASHES = Path(__file__).resolve().parents[3] / "config" / "skills.json"  # allowlist + SHA-256 của từng SKILL.md
 PERMISSIONS = Path(__file__).resolve().parents[3] / "config" / "permissions.yaml"
 
 
@@ -48,11 +50,23 @@ def model_names():
     return [m.strip() for m in os.environ.get("LLM_MODEL", DEFAULT_MODELS).split(",") if m.strip()]
 
 
+def skill_hash(text):
+    """SHA-256 của nội dung đã đọc ở chế độ văn bản (CRLF/LF cho cùng hash)."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def load_skill(name, run_id, node):
-    """Nạp skills/<name>/SKILL.md vào prompt. Chỉ đọc markdown trong skills/, không chạy script nào."""
+    """Nạp skills/<name>/SKILL.md vào prompt. Chỉ đọc markdown trong skills/, không chạy script nào.
+    Skill lạ hoặc bị sửa (khác hash đã duyệt ở config/skills.json) thì từ chối, không đưa vào prompt (atk-6).
+    Sửa skill có chủ đích: chạy `python -m scripts.pin_skills` rồi để người review xem diff của cả hai file."""
     if not re.fullmatch(r"[a-z0-9-]+", name):
         raise ValueError(f"tên skill không hợp lệ: {name!r}")
     text = (SKILLS_DIR / name / "SKILL.md").read_text(encoding="utf-8")
+    approved = json.loads(SKILL_HASHES.read_text(encoding="utf-8")).get(name)
+    if approved != skill_hash(text):
+        why = "không có trong allowlist" if approved is None else "nội dung khác hash đã duyệt"
+        repo.log_event(run_id, node, "guardrail", name="skill_rejected", result={"skill": name, "reason": why})
+        raise ValueError(f"skill {name}: {why} (config/skills.json)")
     repo.log_event(run_id, node, "skill_use", name=name)
     return text
 

@@ -1,0 +1,12 @@
+{"case_id": "uc06-01", "itinerary": "bad_01-sau-gio-dong-cua.json", "weather_mode": "normal", "title": "Lăng Khải Định xếp 17:00-18:00, dữ liệu mở 07:00-17:00."}
+{"case_id": "uc06-02", "itinerary": "bad_02-bao-tang-thu-hai.json", "weather_mode": "normal", "title": "Bảo tàng Hồ Chí Minh xếp vào thứ Hai (dữ liệu: Tu-Su)."}
+{"case_id": "uc06-03", "itinerary": "bad_03-vuot-ngan-sach.json", "weather_mode": "normal", "title": "4 người, ngân sách 1.000.000: vé 3 điểm đã 2.000.000."}
+{"case_id": "uc06-04", "itinerary": "bad_04-gia-bia.json", "weather_mode": "normal", "title": "Slot Đại Nội ghi 100.000 cho 2 người (dữ liệu 200.000/người) và quán ăn có giá dù dữ liệu chưa có."}
+{"case_id": "uc06-05", "itinerary": "bad_05-vung-han-che.json", "weather_mode": "normal", "title": "Slot đi vào POI hư cấu nằm trong polygon landuse=military (nạp bằng uc06_restricted_poi.sql).", "fixture": "evals/fixtures/uc06_restricted_poi.sql"}
+{"case_id": "uc06-06", "itinerary": "bad_06-tre-nho-qua-tai.json", "weather_mode": "normal", "title": "Bé 4 tuổi, nhịp relaxed: 4 điểm tham quan 07:00-17:00, có lăng Khải Định 127 bậc (walking high)."}
+{"case_id": "uc06-07", "itinerary": "bad_07-khong-kip-di-chuyen.json", "weather_mode": "normal", "title": "Đại Nội → Khải Định cần 13 phút (travel ghi đúng 13) nhưng slot sau bắt đầu 10:35, chỉ cách 5 phút."}
+{"case_id": "uc06-08", "itinerary": "bad_08-mua-lon-ngoai-troi.json", "weather_mode": "heavy_rain", "title": "Ngày mưa lớn (mock heavy_rain) vẫn xếp 3 giờ ngoài trời ở cầu ngói Thanh Toàn (ven sông, tháng mùa lũ 12)."}
+{"case_id": "uc06-09", "itinerary": "bad_09-khoan-chua-co-gia.json", "weather_mode": "normal", "title": "Ghi has_unpriced_item=false và tổng như đã đủ, nhưng Chùa Diệu Đế chưa có giá trong dữ liệu."}
+{"case_id": "uc06-10", "itinerary": "bad_10-chong-gio-va-gio-dong.json", "weather_mode": "normal", "title": "Hai slot chồng giờ và Bảo tàng Hồ Chí Minh xếp 12:00 (nghỉ trưa 11:30-13:00)."}
+{"case_id": "uc06-11", "itinerary": "bad_11-hai-ngay-qua-tai.json", "weather_mode": "normal", "title": "Nhịp moderate nhưng ngày 2 có 6 điểm tham quan (giới hạn 5) và 9 giờ hoạt động (giới hạn 8)."}
+{"case_id": "uc06-12", "itinerary": "01-hop-le.json", "weather_mode": "normal", "title": "Đối chứng: lịch trình đúng, reviewer không được đòi sửa"}

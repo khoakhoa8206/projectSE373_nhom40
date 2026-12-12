@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-cung-an-dinh-vi-01"
-poi_id: null
+poi_id: hue-cung-an-dinh
 destination: "hue"
 lang: "vi"
 title: "Cung An Định"

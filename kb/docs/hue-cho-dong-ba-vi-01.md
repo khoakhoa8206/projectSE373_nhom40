@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-cho-dong-ba-vi-01"
-poi_id: null
+poi_id: hue-cho-dong-ba
 destination: "hue"
 lang: "vi"
 title: "Chợ Đông Ba"

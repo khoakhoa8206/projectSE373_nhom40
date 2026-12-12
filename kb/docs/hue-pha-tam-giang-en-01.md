@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-pha-tam-giang-en-01"
-poi_id: null
+poi_id: hue-pha-tam-giang
 destination: "hue"
 lang: "en"
 title: "Tam Giang Lagoon (Phá Tam Giang)"

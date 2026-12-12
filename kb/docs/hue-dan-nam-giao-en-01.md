@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-dan-nam-giao-en-01"
-poi_id: null
+poi_id: hue-dan-nam-giao
 destination: "hue"
 lang: "en"
 title: "Nam Giao Esplanade (Esplanade of Sacrifice to the Heaven and Earth)"

@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-kinh-thanh-en-01"
-poi_id: null
+poi_id: hue-kinh-thanh
 destination: "hue"
 lang: "en"
 title: "Huế Citadel (Kinh thành)"

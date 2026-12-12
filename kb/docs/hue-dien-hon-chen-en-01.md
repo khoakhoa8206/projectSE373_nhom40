@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-dien-hon-chen-en-01"
-poi_id: null
+poi_id: hue-dien-hon-chen
 destination: "hue"
 lang: "en"
 title: "Hòn Chén Temple (Điện Hòn Chén)"

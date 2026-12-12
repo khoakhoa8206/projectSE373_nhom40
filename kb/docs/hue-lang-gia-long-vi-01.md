@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-lang-gia-long-vi-01"
-poi_id: null
+poi_id: hue-lang-gia-long
 destination: "hue"
 lang: "vi"
 title: "Lăng Gia Long (Thiên Thọ Lăng)"

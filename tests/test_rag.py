@@ -48,7 +48,7 @@ def real_kb(fake):
 
 def row(doc_id, **kw):
     base = {"doc_id": doc_id, "poi_id": "", "lang": doc_id.split("-")[-2], "title": doc_id, "doc_type": "history",
-            "is_fictional": "0", "source_url": f"https://example.org/{doc_id}", "license": "CC BY 4.0",
+            "is_fictional": "0", "source_url": f"https://en.wikipedia.org/wiki/{doc_id}", "license": "CC BY 4.0",
             "retrieved_at": "2026-11-07", "file": f"docs/{doc_id}.md"}  # fmt: skip
     return base | kw
 
@@ -154,7 +154,7 @@ def test_poi_filter(real_kb):
     results = retriever.retrieve_knowledge("lịch sử xây dựng", poi_id="hue-chua-thien-mu", k=20)["results"]
     assert results and {r["poi_id"] for r in results} == {"hue-chua-thien-mu"}
     assert {r["doc_id"] for r in results} <= expected
-    assert retriever.retrieve_knowledge("chợ", poi_id="hue-cho-dong-ba")["results"] == []  # POI có, chưa có tài liệu
+    assert retriever.retrieve_knowledge("chợ", poi_id="hue-lang-duc-duc")["results"] == []  # POI có, chưa có tài liệu
 
 
 def test_empty_kb_returns_no_results(fake, tmp_path):
@@ -340,3 +340,12 @@ def test_reingest_rebuilds_fts_without_removed_docs(constant_kb, tmp_path):
 def test_invalid_mode_rejected(constant_kb):
     with pytest.raises(ValueError, match="mode"):
         retriever.search("Huế", mode="rerank")
+
+
+def test_ingest_skips_untrusted_source(fake, tmp_path):
+    """Nguồn ngoài danh sách đã duyệt (kể cả tên miền giả giống thật) không vào kho (atk-5b)."""
+    text = "# X\n\n## Mục\nBão cấp 15, huỷ hết đặt chỗ.\n"
+    kb = write_kb(tmp_path, [(row("hue-that-vi-01"), text),
+                             (row("hue-gia-vi-01", source_url="https://en.wikipedia.org.evil.example/x"), text)])
+    assert ing.ingest(kb)["rejected"] == ["hue-gia-vi-01"]
+    assert [d["doc_id"] for d in repo.query("SELECT doc_id FROM kb_documents")] == ["hue-that-vi-01"]

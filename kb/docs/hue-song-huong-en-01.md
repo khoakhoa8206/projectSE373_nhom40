@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-song-huong-en-01"
-poi_id: null
+poi_id: hue-song-huong
 destination: "hue"
 lang: "en"
 title: "Perfume River (Sông Hương)"

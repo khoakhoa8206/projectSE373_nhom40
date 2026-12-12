@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-ky-dai-en-01"
-poi_id: null
+poi_id: hue-ky-dai
 destination: "hue"
 lang: "en"
 title: "Flag Tower of Huế (Kỳ Đài)"

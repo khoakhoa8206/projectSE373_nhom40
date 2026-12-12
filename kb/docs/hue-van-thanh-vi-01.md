@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-van-thanh-vi-01"
-poi_id: null
+poi_id: hue-van-thanh
 destination: "hue"
 lang: "vi"
 title: "Văn Thánh (Văn Miếu Huế)"

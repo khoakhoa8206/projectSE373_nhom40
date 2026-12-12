@@ -1,6 +1,6 @@
 ---
 doc_id: "hue-lang-gia-long-en-01"
-poi_id: null
+poi_id: hue-lang-gia-long
 destination: "hue"
 lang: "en"
 title: "Tomb of Gia Long (Thiên Thọ Mausoleum)"
