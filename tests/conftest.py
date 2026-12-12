@@ -1,4 +1,5 @@
 import os
+import sys
 
 import pytest
 
@@ -22,3 +23,11 @@ def db(tmp_path, monkeypatch):
                   ('hue-cho-dong-ba', 'hue', 'Chợ Đông Ba', 'food', 16.4727, 107.5880, 'https://example.org', 'test', '2026-10-23')"""
     )
     return tmp_path
+
+
+@pytest.fixture(autouse=True)
+def reset_rate_limits():
+    """Bộ đếm rate limit nằm trong RAM của server: xoá trước mỗi test để các test không ăn chung hạn mức."""
+    server = sys.modules.get("agent.src.api.server")
+    if server:
+        server.HITS.clear()

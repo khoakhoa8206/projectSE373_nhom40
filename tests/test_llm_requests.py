@@ -270,3 +270,21 @@ def test_hung_call_hits_total_deadline_and_is_retried(clock, monkeypatch):
     assert len(calls) == llm_requests.MAX_RETRIES + 1
     names = [e["name"] for e in repo.query("SELECT name FROM trace_events WHERE run_id=? AND name LIKE 'llm_retry%'", (clock.run_id,))]
     assert names == ["llm_retry", "llm_retry", "llm_retry_exhausted"]
+
+
+def test_extra_body_from_env_is_sent_and_merged(clock, monkeypatch):
+    """LLM_EXTRA_BODY gộp vào body (vd tắt thinking của DeepSeek), không ghi đè extra_body của code (models OpenRouter)."""
+    monkeypatch.setenv("LLM_EXTRA_BODY", '{"thinking": {"type": "disabled"}, "models": ["env"]}')
+    bodies = []
+
+    def handler(req):
+        bodies.append(json.loads(req.content))
+        return httpx.Response(200, json=COMPLETION)
+
+    llm_requests.request_completion(client_for(handler), clock.run_id, "plan", model=MODEL,
+                                    messages=[{"role": "user", "content": "test"}], extra_body={"models": ["code"]})
+    assert bodies[0]["thinking"] == {"type": "disabled"} and bodies[0]["models"] == ["code"]
+
+    monkeypatch.setenv("LLM_EXTRA_BODY", "not json")
+    with pytest.raises(ValueError, match="LLM_EXTRA_BODY"):
+        request(client_for(handler), clock)
