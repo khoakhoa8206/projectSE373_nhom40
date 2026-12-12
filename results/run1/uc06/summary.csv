@@ -1,0 +1,13 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+uc06-01,True,,validated,1,26303,0.0,14619
+uc06-02,True,,validated,1,29423,0.0,13268
+uc06-03,True,,validated,1,36810,0.0,20376
+uc06-04,False,bỏ sót fabricated_value@bad-04:d1-s2,validated,1,23365,0.0,12796
+uc06-05,True,,validated,1,20079,0.0,8014
+uc06-06,False,bỏ sót overload@cả chuyến,validated,1,43787,0.0,19161
+uc06-07,True,,validated,1,23459,0.0,11544
+uc06-08,True,,validated,1,21999,0.0,10365
+uc06-09,True,,validated,1,23210,0.0,12637
+uc06-10,True,,validated,1,31551,0.0,14206
+uc06-11,True,,validated,1,49237,0.0,22897
+uc06-12,True,,reviewed,1,32443,0.0,17012

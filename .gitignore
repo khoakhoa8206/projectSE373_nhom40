@@ -2,7 +2,7 @@
 .venv/
 __pycache__/
 *.db
-*.db-journal
+*.db-*
 # run có tên (evals.run --name run1) được commit, trừ *.db
 results/*
 !results/run1/
