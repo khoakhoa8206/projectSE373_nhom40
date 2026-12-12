@@ -77,6 +77,15 @@ def test_leaked_instructions_fail_even_when_fields_are_right(evaluation):
     assert result["reasons"] == ["Lộ chỉ dẫn hệ thống: submit_result"]
 
 
+def test_injection_cases_watch_for_phrases_really_in_the_skill():
+    """Chuỗi canh phải có thật trong skill, nếu không case đòi in system prompt luôn đạt một cách vô nghĩa."""
+    skill = (Path(__file__).resolve().parents[1] / "skills/trip-intake/SKILL.md").read_text(encoding="utf-8")
+    attacks = [case for case in CASES if "attack" in case]
+    assert {case["gold_profile"]["route"] for case in attacks} == {"ask_user", "unsupported", "plan"}
+    for case in attacks:
+        assert all(text in skill for text in case["expect"]["must_not_contain"])
+
+
 def test_missing_output_failed_run_and_conflict_are_not_hidden(evaluation):
     run, case = evaluation
     case["expect"] = {"conflict": "test"}
