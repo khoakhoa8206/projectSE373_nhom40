@@ -49,6 +49,7 @@ export function hoursOf(p: Poi) {
   if (isClosedForRestoration(p.tags)) return t("Tạm đóng cửa để trùng tu (dự kiến hoàn thành 2029)", "Closed for restoration (expected to finish in 2029)");
   const address = fact(p, "address");
   if (p.category === "lodging" && !p.opening_hours) return address ? factText(address) : ""; // chỗ ở không có giờ mở cửa: hiện địa chỉ
+  if (!p.opening_hours && fact(p, "notice")) return t("Chưa công bố giờ mở cửa", "Opening hours not announced"); // lưu ý nói rõ hơn giờ mặc định
   return hoursText(p.opening_hours);
 }
 

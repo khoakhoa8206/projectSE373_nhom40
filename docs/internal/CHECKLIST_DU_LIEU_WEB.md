@@ -5,7 +5,7 @@
 
 ## 1. Đã làm ngày 12/12
 
-- 92/92 địa điểm có ảnh. Ảnh thật mới: Pilgrimage Village (Commons); 12 chỗ ở theo mục 3.
+- 92/92 địa điểm có ảnh. Ảnh thật mới: Pilgrimage Village (Commons); 14 chỗ ở theo mục 3.
 - Nơi chỉ có ảnh minh hoạ: web ghi rõ và có nút "Xem ảnh thật trên Google Maps". Không tải ảnh Google về.
 - `data/destinations/hue/poi_details.csv`: giới thiệu ngắn, địa chỉ, giá tham khảo, hạng sao, số phòng, website. Mỗi dòng có nguồn riêng.
   File này chỉ để hiển thị, agent và validator không đọc.
@@ -15,18 +15,18 @@
 ## 2. Nhóm đã chốt cho phần không có nguồn
 
 - ☑ Gỡ hẳn Di Nhiên Trà Thất (đã chuyển đi) và Quán Chay Thanh Liễu (OpenStreetMap gỡ ngày 22/11/2026).
-- ☑ Giờ mở cửa thiếu (10 nơi): web hiện "09:00-22:00 (giờ mặc định, chưa xác minh)". Trong `poi.csv` vẫn để trống, agent vẫn gắn nhãn chưa xác minh.
+- ☑ Giờ mở cửa thiếu (10 nơi): web hiện "09:00-22:00 (giờ mặc định, chưa xác minh)". Riêng Viện Cơ Mật hiện "Chưa công bố giờ mở cửa" kèm lưu ý có nguồn. Trong `poi.csv` vẫn để trống, agent vẫn gắn nhãn chưa xác minh.
   Gồm Cầu ngói Thanh Toàn, Viện Cơ Mật - Tam Toà, Nhà thờ Dòng Chúa Cứu Thế, Dì Gái Bún Bò Huế, Bún bò Huế Kim Đồng, Cà phê Chè nóng 5km/h, Hương Cơm Hến, Cơm hến 05 Hàn Mặc Tử, Quán Chay Tinh, My Chay.
 - ☑ Giá phòng: cả 20 chỗ ở ghi "Xem giá phòng tại trang của chỗ ở hoặc trang đặt phòng", kèm dòng web không có chức năng đặt phòng.
-- ☑ Giá món: quán có nguồn thì hiện giá tham khảo; 10 quán không có nguồn ghi "Xem giá trực tiếp tại quán".
+- ☑ Giá món: quán có nguồn thì hiện giá tham khảo; 9 quán không có nguồn ghi "Xem giá trực tiếp tại quán".
 - ☑ Số nhà: nơi không có nguồn (8) thì không hiện dòng địa chỉ.
 - ☑ Giới thiệu: nơi không có nguồn thì không hiện mục này.
 
 ## 3. Còn lại
 
 - ☐ Bảo tàng Hồ Chí Minh: lưu email cho phép dùng ảnh vào hồ sơ nhóm.
-- ☐ 12 ảnh chỗ ở (12/12/2026) do thành viên sưu tầm trên mạng, chưa rõ tác giả, chưa xin phép: xin phép chỗ ở hoặc thay bằng ảnh tự chụp. Trong `poi_images.csv` ghi `Unlicensed`, web ghi rõ dưới ảnh.
-- ☐ Còn 4 chỗ ở dùng ảnh minh hoạ: Ansora Homestay, Nhà Nghỉ Hoàng, Ibiza Guest House, Khách sạn Tre Xanh.
+- ☐ 14 ảnh chỗ ở (12–13/12/2026) do thành viên sưu tầm trên mạng, chưa rõ tác giả, chưa xin phép: xin phép chỗ ở hoặc thay bằng ảnh tự chụp. Trong `poi_images.csv` ghi `Unlicensed`, web ghi rõ dưới ảnh.
+- ☐ Còn 2 chỗ ở dùng ảnh minh hoạ: Nhà Nghỉ Hoàng, Ibiza Guest House.
 
 ## 4. Từng địa điểm
 
@@ -89,7 +89,7 @@
 | Sân Mây Huế | ◐ minh hoạ | ☑ | ☑ | ☑ | ☑ tham khảo |
 | Loving Hut | ◐ minh hoạ | ☑ | ◐ không hiện | ☑ | ☐ |
 | Quán chay Liên Hoa | ◐ minh hoạ | ☑ | ☑ | ☑ | ☑ tham khảo |
-| Spice Viet | ◐ minh hoạ | ☑ | ☑ | ☑ | ☐ |
+| Spice Viet | ◐ minh hoạ | ☑ | ☑ | ☑ | ☑ tham khảo |
 | Dì Gái Bún Bò Huế | ◐ minh hoạ | ◐ bài về món | ◐ không hiện | ☐ | ☐ |
 | Quán Cẩm - Bún Bò Huế | ◐ minh hoạ | ◐ bài về món | ☑ | ☑ | ☑ tham khảo |
 | Bún bò bà Nga | ◐ minh hoạ | ◐ bài về món | ☑ | ☑ | ☑ tham khảo |
@@ -123,13 +123,13 @@
 | Khách sạn Senna Huế | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Khách sạn Thai Binh 2 | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Khách sạn Hong Thien Ruby | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
-| Khách sạn Tre Xanh | ◐ minh hoạ | ☑ | ☑ | ☑ | — tự tra |
+| Khách sạn Tre Xanh | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | ☑ | — tự tra |
 | Khách sạn Tran Ly | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Hue Backpackers | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Amy Hostel Hue | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Ibiza Guest House | ◐ minh hoạ | ☑ | ☑ | ☑ | — tự tra |
 | MaiLy Hostel | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | ☑ | — tự tra |
-| Ansora Homestay | ◐ minh hoạ | ☐ | ◐ không hiện | — | — tự tra |
+| Ansora Homestay | ◐ ảnh thật, chưa xin phép | ☐ | ◐ không hiện | — | — tự tra |
 | Sahi Homestay Retreat | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Hajime Homestay Huế | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Pilgrimage Village | ☑ ảnh thật | ☑ | ☑ | — | — tự tra |
