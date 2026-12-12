@@ -136,3 +136,13 @@ def test_must_ask_fails_when_the_field_is_not_asked(evaluation):
     with closing(repo.get_conn()) as conn:
         result = scorer.score(case, conn, run)
     assert result["reasons"] == ["Không hỏi đủ field được yêu cầu"]
+
+
+def test_must_ask_passes_when_the_field_is_asked(evaluation):
+    run, case = evaluation
+    case["expect"] = {"must_ask": ["budget_total_vnd"]}
+    questions = [{"field": "budget_total_vnd", "text": "Ngân sách tổng cộng là bao nhiêu?"}]
+    record(run, TripProfile.model_validate(case["gold_profile"]), questions)
+    with closing(repo.get_conn()) as conn:
+        result = scorer.score(case, conn, run)
+    assert result["passed"]
