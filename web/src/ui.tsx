@@ -73,16 +73,22 @@ export function Photo({ poi, eager = false }: { poi: Poi; eager?: boolean }) {
   if (!poi.image || broken === poi.image.file) return <div className="no-photo">{t("Chưa có ảnh có giấy phép cho địa điểm này", "No licensed photo for this place yet")}</div>;
   const name = poiName(poi);
   const file = poi.image.file;
-  return <img src={file} alt={poi.image.illustrative ? t(`Ảnh minh hoạ cho ${name}`, `Illustrative photo for ${name}`) : name} loading={eager ? "eager" : "lazy"} onError={() => setBroken(file)} />;
+  return <img src={file} alt={poi.image.illustrative ? t(`Ảnh minh hoạ cho ${name}`, `Illustrative photo for ${name}`) : name} loading={eager ? "eager" : "lazy"} onError={() => setBroken(file)}
+    onLoad={(e) => e.currentTarget.classList.toggle("small", e.currentTarget.naturalWidth < 400)} />;
 }
 
 /** Ghi công ảnh (bắt buộc với CC BY / CC BY-SA): tác giả, giấy phép, link nguồn; ảnh minh hoạ ghi rõ. */
 export function PhotoCredit({ poi }: { poi: Poi }) {
   if (!poi.image) return null;
+  if (poi.image.license.startsWith("Unlicensed")) return (
+    <p className="muted tiny credit">
+      {t("Ảnh sưu tầm trên mạng, chưa xin phép, dùng tạm cho đồ án môn học", "Photo found online, permission not yet obtained, used temporarily for a course project")}{poi.image.author.startsWith("©") ? ` (${poi.image.author})` : ""}
+    </p>
+  );
   return (
     <p className="muted tiny credit">
       {poi.image.illustrative && `${illustrativeNote(poi)}. `}
-      {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, {poi.image.source_url.includes("flickr.com") ? "Flickr" : "Wikimedia Commons"}
+      {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, {poi.image.source_url.includes("wikimedia.org") ? "Wikimedia Commons" : new URL(poi.image.source_url).hostname}
     </p>
   );
 }

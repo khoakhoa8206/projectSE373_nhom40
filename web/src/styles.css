@@ -269,6 +269,7 @@ main > * { animation: page-in .35s var(--ease) both; }
 .crumbs { font-size: .88rem; color: var(--muted); }
 .poi-photo { aspect-ratio: 21 / 9; border-radius: 16px; overflow: hidden; background: var(--soft); margin-top: 12px; }
 .poi-photo img { width: 100%; height: 100%; object-fit: cover; }
+.poi-photo img.small { object-fit: contain; }
 .credit { margin-top: 6px; }
 .narrate-photo { margin: 4px 0 8px; }
 .narrate-photo img, .narrate-photo .no-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }

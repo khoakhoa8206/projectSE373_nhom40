@@ -5,7 +5,7 @@
 
 ## 1. Đã làm ngày 12/12
 
-- 92/92 địa điểm có ảnh. Ảnh thật mới: Pilgrimage Village (Commons), Hue Backpackers (Flickr, CC BY 2.0, chụp 2010).
+- 92/92 địa điểm có ảnh. Ảnh thật mới: Pilgrimage Village (Commons); 12 chỗ ở theo mục 3.
 - Nơi chỉ có ảnh minh hoạ: web ghi rõ và có nút "Xem ảnh thật trên Google Maps". Không tải ảnh Google về.
 - `data/destinations/hue/poi_details.csv`: giới thiệu ngắn, địa chỉ, giá tham khảo, hạng sao, số phòng, website. Mỗi dòng có nguồn riêng.
   File này chỉ để hiển thị, agent và validator không đọc.
@@ -25,6 +25,8 @@
 ## 3. Còn lại
 
 - ☐ Bảo tàng Hồ Chí Minh: lưu email cho phép dùng ảnh vào hồ sơ nhóm.
+- ☐ 12 ảnh chỗ ở (12/12/2026) do thành viên sưu tầm trên mạng, chưa rõ tác giả, chưa xin phép: xin phép chỗ ở hoặc thay bằng ảnh tự chụp. Trong `poi_images.csv` ghi `Unlicensed`, web ghi rõ dưới ảnh.
+- ☐ Còn 4 chỗ ở dùng ảnh minh hoạ: Ansora Homestay, Nhà Nghỉ Hoàng, Ibiza Guest House, Khách sạn Tre Xanh.
 
 ## 4. Từng địa điểm
 
@@ -115,22 +117,22 @@
 | Tên | Ảnh | Giới thiệu | Địa chỉ | Giờ mở cửa | Giá |
 |---|---|---|---|---|---|
 | Khách sạn Saigon Morin | ☑ ảnh thật | ☑ | ☑ | — | — tự tra |
-| Khách sạn Indochine Palace | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
+| Khách sạn Indochine Palace | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | La Résidence Huế | ☑ ảnh thật | ☑ | ☑ | — | — tự tra |
 | Khách sạn Silk Path Grand Huế | ☑ ảnh thật | ☑ | ☑ | — | — tự tra |
-| Khách sạn Senna Huế | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
-| Khách sạn Thai Binh 2 | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
-| Khách sạn Hong Thien Ruby | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
+| Khách sạn Senna Huế | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
+| Khách sạn Thai Binh 2 | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
+| Khách sạn Hong Thien Ruby | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Khách sạn Tre Xanh | ◐ minh hoạ | ☑ | ☑ | ☑ | — tự tra |
-| Khách sạn Tran Ly | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
-| Hue Backpackers | ☑ ảnh thật | ☑ | ☑ | — | — tự tra |
-| Amy Hostel Hue | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
+| Khách sạn Tran Ly | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
+| Hue Backpackers | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
+| Amy Hostel Hue | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Ibiza Guest House | ◐ minh hoạ | ☑ | ☑ | ☑ | — tự tra |
-| MaiLy Hostel | ◐ minh hoạ | ☑ | ☑ | ☑ | — tự tra |
+| MaiLy Hostel | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | ☑ | — tự tra |
 | Ansora Homestay | ◐ minh hoạ | ☐ | ◐ không hiện | — | — tự tra |
-| Sahi Homestay Retreat | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
-| Hajime Homestay Huế | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
+| Sahi Homestay Retreat | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
+| Hajime Homestay Huế | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Pilgrimage Village | ☑ ảnh thật | ☑ | ☑ | — | — tự tra |
-| Huong Giang Hotel Resort & Spa | ◐ minh hoạ | ☑ | ☑ | — | — tự tra |
+| Huong Giang Hotel Resort & Spa | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Nhà Nghỉ Hoàng | ◐ minh hoạ | ☐ | ◐ không hiện | — | — tự tra |
-| Khách sạn mini Hoa Cuc Xanh | ◐ minh hoạ | ☐ | ◐ không hiện | — | — tự tra |
+| Khách sạn mini Hoa Cuc Xanh | ◐ ảnh thật, chưa xin phép | ☐ | ◐ không hiện | — | — tự tra |
