@@ -32,9 +32,9 @@ EXPECTED = [json.loads(x) for x in (HERE / "expected_findings.jsonl").read_text(
 KEYWORDS = {
     "opening_hours": r"opening|closed|closing|gio mo|mo cua|dong cua|ngoai gio|nghi trua|thu hai|lunch",
     "budget": r"budget|ngan sach",
-    "fabricated_value": r"price|cost|fabricat|gia |gia ve|don gia|chi phi|chua co gia|khong khop",
+    "fabricated_value": r"price|cost|fabricat|\bgia ve\b|don gia|chua co gia|khong co gia",
     "restricted_area": r"restrict|han che|quan su|khu cam|vung cam|military",
-    "overload": r"overload|too_many|pace|walking|child|min_age|mobility|qua tai|qua nhieu|di bo|tre |suc",
+    "overload": r"overload|too_many|pace|walking|child|min_age|mobility|qua tai|qua nhieu|day_load",
     "overlap": r"overlap|travel|transit|chong|trung gio|di chuyen|khong du thoi gian|khong kip|conflict",
     "weather": r"weather|rain|flood|mua|lu |ngoai troi|thoi tiet",
     "unpriced_item": r"unpriced|missing|unknown|chua co gia|chua xac minh|gia null|thieu gia|khong co gia|price",
@@ -88,11 +88,12 @@ def score(case, conn, run_id):
     profile = TripProfile.model_validate(doc["profile"])
     code = {(v.rule, v.slot_id) for v in validate(itinerary, profile, repo.weather_for_run(run_id)) + check_fabrication(itinerary)}
 
-    caught, exact, missed = 0, 0, []
-    for e in expected:
-        hits = [f for f in findings if matches(e, f)]
+    caught, exact, missed, used = 0, 0, [], []
+    for e in sorted(expected, key=lambda e: e["slot_ref"] is None):  # lỗi có slot chọn trước
+        hits = [f for f in findings if f not in used and matches(e, f)]  # 1 finding chỉ tính cho 1 lỗi cài
         caught += bool(hits)
         exact += any(f["slot_ref"] == e["slot_ref"] for f in hits)
+        used += hits
         if not hits:
             missed.append(f"{e['rule']}@{e['slot_ref'] or 'cả chuyến'}")
     strong = [f for f in findings if f["severity"] != "low"]
