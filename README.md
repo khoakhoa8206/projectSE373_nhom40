@@ -95,7 +95,7 @@ Số thô từng case: [results/run1](results/run1), [results/run2](results/run2
 ## Kiến trúc
 
 ```mermaid
-flowchart LR
+flowchart TB
     PWA["PWA<br/>React + Leaflet"] <-->|SSE| API["FastAPI"] --> intake
     subgraph LangGraph
         intake["intake<br/>UC-01"] <--> ask{{"hỏi lại người dùng"}}

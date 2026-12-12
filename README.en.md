@@ -30,13 +30,13 @@ sourced tools. Anything without a source is labelled "unverified" instead of gue
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     PWA["PWA<br/>React + Leaflet"] <-->|SSE| API["FastAPI"] --> intake
     subgraph LangGraph
         intake["intake<br/>UC-01"] <--> ask{{"ask the user"}}
         intake --> plan["plan<br/>UC-02"] --> validate["validate<br/>plain code"]
         validate -->|"errors, max 4 rounds"| plan
-        validate --> review["3 reviewer<br/>UC-06"]
+        validate --> review["3 reviewers<br/>UC-06"]
         review -->|"max 2 rounds"| plan
         review --> verify["verify<br/>UC-11"] --> approve{{"user approval"}}
         approve -->|"change request"| plan
