@@ -16,14 +16,14 @@ Lập manifest: 09/11/2026.
 
 | File | Nguồn | Giấy phép/quyền sử dụng | Ngày lấy hoặc tính theo tài liệu hiện có | Số bản ghi | Script tạo |
 |---|---|---|---|---|---|
-| poi.csv | OSM, Wikivoyage; nguồn giá theo từng trường trong sources_licenses.csv | ODbL-1.0 và CC-BY-SA-4.0 theo từng dòng; giá là dữ kiện trích dẫn | 25/10/2026 theo data/README.md; verified_at 2026-10-25; 37 POI W12-P4-3 verified_at 2026-12-10 | 67 POI: 15 attraction, 32 food, 20 lodging | scripts/prepare_hue_data.py; bổ sung thủ công 3 giá, nguồn giá, tag riverside (Thiên Mụ) và tag culture (Ancient Hue) có nguồn sau đó |
+| poi.csv | OSM, Wikivoyage; nguồn giá theo từng trường trong sources_licenses.csv | ODbL-1.0 và CC-BY-SA-4.0 theo từng dòng; giá là dữ kiện trích dẫn | 25/10/2026 theo data/README.md; verified_at 2026-10-25; 37 POI W12-P4-3 verified_at 2026-12-10; 27 POI W12-P2-3 verified_at 2026-12-11 | 94 POI: 42 attraction, 32 food, 20 lodging | scripts/prepare_hue_data.py, scripts/add_attractions_w12.py; giờ, giá, tag nhập tay có nguồn bằng scripts/apply_verified_data_2811.py |
 | restricted_zones.geojson | Polygon OSM landuse=military | ODbL-1.0 | 25/10/2026 theo data/README.md; verified_at 2026-10-25 | 5 Feature | scripts/prepare_hue_data.py |
-| osm_snapshot.json | Trích xuất tuyển chọn từ Overpass/OSM | ODbL-1.0 | 25/10/2026 theo data/README.md; 37 element W12-P4-3 tải 10/12/2026 | 68 element: 63 POI OSM và 5 vùng | scripts/prepare_hue_data.py, từ dữ liệu Overpass tải trước |
-| travel_matrix.csv | OSRM, routing trên dữ liệu OSM | ODbL-1.0, dữ liệu dẫn xuất OSM | computed_at 2026-12-10T16:15:50+00:00 | 4489 cặp có hướng, mode drive | scripts/build_travel_matrix.py |
-| routing_provenance.json | Metadata lần lấy ma trận OSRM | Attribution OSM/OSRM; dữ liệu dẫn xuất OSM theo ODbL-1.0 | computed_at 2026-12-10T16:15:50+00:00 | 1 object; 67 sources, 67 destinations | scripts/build_travel_matrix.py |
-| poi_images.csv | Wikimedia Commons, tác giả và link từng ảnh | CC0, Public domain, CC BY, CC BY-SA theo từng dòng | retrieved_at 2026-11-09 | 25 dòng ảnh POI cho web/public/poi | P4 chọn thủ công, ảnh quán ăn ghi illustrative=1 |
+| osm_snapshot.json | Trích xuất tuyển chọn từ Overpass/OSM | ODbL-1.0 | 25/10/2026 theo data/README.md; 37 element W12-P4-3 tải 10/12/2026; 27 element W12-P2-3 tải 11/12/2026 | 95 element: 90 POI OSM và 5 vùng | scripts/prepare_hue_data.py, scripts/add_attractions_w12.py, từ dữ liệu Overpass tải trước |
+| travel_matrix.csv | OSRM, routing trên dữ liệu OSM | ODbL-1.0, dữ liệu dẫn xuất OSM | computed_at 2026-12-12T07:35:42+00:00 | 8836 cặp có hướng, mode drive | scripts/build_travel_matrix.py |
+| routing_provenance.json | Metadata lần lấy ma trận OSRM | Attribution OSM/OSRM; dữ liệu dẫn xuất OSM theo ODbL-1.0 | computed_at 2026-12-12T07:35:42+00:00 | 1 object; 94 sources, 94 destinations | scripts/build_travel_matrix.py |
+| poi_images.csv | Wikimedia Commons, tác giả và link từng ảnh | CC0, Public domain, CC BY, CC BY-SA theo từng dòng | retrieved_at từ 2026-11-09 đến 2026-12-11 theo từng dòng | 55 dòng ảnh POI cho web/public/poi | Chọn thủ công và scripts/fetch_attraction_images_w12.py; illustrative=1 là ảnh món minh hoạ cho 10 quán ăn; 12/12/2026 đã mở xem 19 ảnh điểm tham quan và đối chiếu tên, danh mục Commons |
 
-Thời điểm routing trên tương ứng 23:15:50 ngày 10/12/2026 tại Việt Nam (W12-P4-3 dựng lại cho 67 POI, 0 cặp thiếu).
+Thời điểm routing trên tương ứng 14:35:42 ngày 12/12/2026 tại Việt Nam (dựng lại cho 94 POI sau khi gộp, 0 cặp thiếu).
 Snapshot OSM có `timestamp_osm_base=2026-06-01T08:52:28Z` cho 31 element cũ; 37 element W12-P4-3 lấy từ
 `https://z.overpass-api.de/api/interpreter` với `timestamp_osm_base=2026-12-10T16:02:33Z` (file chỉ giữ một `osm3s`, là của lần cũ);
 không coi ngày tải là ngày bản đồ được cập nhật.
@@ -33,7 +33,7 @@ không coi ngày tải là ngày bản đồ được cập nhật.
 | File | SHA256 |
 |---|---|
 | osm_snapshot.json | 53a6d8710fa77b6ebd63b8a22a0da724df200669ed4609146748b309cca6875e |
-| poi_images.csv | a2f19e908608dcbda488b09b98844024a8f12846bc42839d9ed5df865d37d0e8 |
+| poi_images.csv | 5b571d784be69b516a23160dd36f17eebc7e6e86d9e61438189db29f3ef83e4a |
 | poi.csv | 6ad8ff21ffd59e5716b4de0789848fd4f644de1619b33495a579d83e710d3ba6 |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
 | routing_provenance.json | 71c4190bfd52768bc124a2bcfda2afe8d467f28c6c7ae03b73bf852560af827d |
@@ -62,11 +62,10 @@ nghĩa có quyền tái sử dụng toàn bài báo.
 
 ## Chất lượng và giới hạn
 
-- Checker hiện báo 67 POI hợp lệ; 49 POI chưa có giờ, 64 POI chưa có giá (37 POI W12-P4-3: giá để trống,
-  giờ chỉ khi OSM có `opening_hours`).
+- Checker hiện báo 94 POI hợp lệ; 41 POI chưa có giờ (7 điểm tham quan, 17 quán ăn, 17 chỗ ở), 55 POI chưa có giá
+  (3 điểm tham quan, 32 quán ăn, 20 chỗ ở).
 - Các giá chưa biết giữ NULL, không coi là miễn phí.
-- Ba giá đã có nguồn trích dẫn trong sources_licenses.csv;
-  ticket lập manifest này chưa kiểm chứng lại giá trực tuyến.
+- Mọi giờ, giá nhập tay có dòng nguồn trong sources_licenses.csv; không dùng số liệu từ Google Maps hay Foody.
 - Thiếu giá khiến tổng chi phí chuyến đi có thể chưa đầy đủ.
 - Vùng quân sự lấy từ OSM là policy loại khỏi gợi ý,
   không phải xác nhận hạn chế pháp lý chính thức.
@@ -82,7 +81,7 @@ hoạt động offline; điều này không có nghĩa toàn bộ app/LLM hoạt
 
 Không chạy lại script thu thập chỉ để kiểm thử manifest.
 prepare_hue_data.py hiện không tái tạo phần bổ sung thủ công:
-chạy lại sẽ mất 3 giá, các dòng nguồn giá và tag riverside bổ sung.
+chạy lại sẽ mất giờ, giá, nguồn theo trường và tag nhập tay.
 Nếu chủ động tái tạo, phải bảo toàn các bổ sung có nguồn,
 kiểm tra lại dữ liệu và cập nhật manifest/hash.
 

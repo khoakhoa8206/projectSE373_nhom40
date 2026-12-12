@@ -44,7 +44,7 @@ CC BY-SA 3.0); Chay Thanh Liễu → `Vegetarian Pho (5541416031).jpg` (Sistak, 
 | hue-bao-tang-ho-chi-minh | ticket_price_vnd | 0 | hue.gov.vn mục Hue Museums |
 | hue-chua-thien-mu | ticket_price_vnd | 0 → UI hiện "Miễn phí" | Lonely Planet |
 | hue-chua-thien-mu | opening_hours | `Mo-Su 08:00-18:00` | giao 7 nguồn du lịch (không có thông báo chính thức) |
-| hue-chua-dieu-de | opening_hours | `Mo-Su 08:00-18:00` | VinWonders 8h–18h, đối chiếu Google Maps 5h30–21h |
+| hue-chua-dieu-de | opening_hours | `Mo-Su 08:00-18:00` | VinWonders 8h–18h |
 | hue-bia-quoc-hoc | ticket_price_vnd | 0 | VTC News 31/08/2026 |
 | hue-lang-huong-thuy-xuan | ticket_price_vnd | 0 | VnExpress |
 | hue-chua-bao-quoc | ticket_price_vnd | 0 | vietnamtourism.com (hướng dẫn du lịch) |
@@ -131,6 +131,10 @@ git push -u origin feat/P2-phase3        # rồi mở PR trên GitHub, mô tả 
 - Giờ mở cửa Báo Quốc, cầu ngói, làng hương, Trường Quốc Học; giá và giờ quán/khách sạn: không có nguồn chính thức, giữ "chưa xác minh".
 
 ## 8. Quán ăn: giá ước tính + giờ (30/11/2026, Khang xem Google Maps tham khảo)
+
+> **Đã rút lại ngày 12/12/2026 khi gộp.** Mọi giá trị ở mục 8 và giá khách sạn, giờ xem từ Google Maps ở mục 9 đã xoá khỏi dữ liệu
+> và giao diện, vì điều khoản Google không cho trích và số chỉ là ước lượng. Giờ có nguồn khác: xem `report/ch_data.md` mục 4.2.
+
 - Giá lưu bằng tag `price_est:<thấp>-<cao>` (VND/người) — **ước tính bậc giá, KHÔNG phải giá niêm yết**, không ghi vào `ticket_price_vnd` nên validator ngân sách/`cost_vnd` không bị ảnh hưởng. UI hiện "Ước tính … mỗi người" (web/src/price.ts `priceEstimate`, ui.tsx `priceText`). Không thêm cột/schema nên không đụng P1; nếu P1 muốn cột riêng thì đổi tag → cột.
 - Nguồn trong sources_licenses.csv: `https://www.google.com/maps`, license "estimate (nhóm tự xem tham khảo, không sao chép dữ liệu Google)".
 - Giờ mới (Mo-Su): Chay Thanh Liễu 07:00-20:00, Lạc Thanh 07:00-22:00, Lạc Thiện 09:00-21:00, Quán Hạnh 10:00-21:00, Spice Viet 11:00-22:00; Sân Mây chia ca (T5 07:00-21:00).

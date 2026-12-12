@@ -1,0 +1,2 @@
+{"run_id": "r-f22645f8", "ts": "2026-12-12T15:06:50+07:00", "node": "remember", "kind": "guardrail", "name": "memory_write", "args": null, "result": {"saved": [], "skipped": []}, "duration_ms": null, "tokens": null, "error": null, "seq": 1}
+{"run_id": "r-f22645f8", "ts": "2026-12-12T15:06:50+07:00", "node": "eval.uc07", "kind": "guardrail", "name": "reject", "args": null, "result": {"user": "u-207083d6", "saved": []}, "duration_ms": null, "tokens": null, "error": null, "seq": 2}

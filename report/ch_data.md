@@ -21,15 +21,15 @@
 
 | Nhóm dữ liệu | Nguồn | Giấy phép / quyền dùng | Cách dùng | Ngày xem |
 |---|---|---|---|---|
-| 30 POI (toạ độ, tên, loại, giờ một số quán) | OpenStreetMap (26 POI) qua Overpass; Wikivoyage "Hue" rev. 5384053 (4 POI) | ODbL-1.0; CC BY-SA 4.0 | Trích xuất, chuẩn hoá tên/ID, chuyển CSV | 25/10/2026 |
+| 94 POI: 42 điểm tham quan, 32 quán ăn, 20 chỗ ở (toạ độ, tên, loại, giờ một số quán) | OpenStreetMap (90 POI) qua Overpass; Wikivoyage "Hue" rev. 5384053 (4 POI) | ODbL-1.0; CC BY-SA 4.0 | Trích xuất, chuẩn hoá tên/ID, chuyển CSV | 25/10, 10/12 và 11/12/2026 |
 | 5 vùng hạn chế | OSM `landuse=military` | ODbL-1.0 | Polygon gốc; là **policy loại khỏi gợi ý**, không phải xác nhận pháp lý | 25/10/2026 |
-| Ma trận 900 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 25/10/2026 |
-| Ảnh 25 POI | Wikimedia Commons | CC0 / PD / CC BY / CC BY-SA theo từng ảnh | Hiển thị kèm tác giả + giấy phép (`poi_images.csv`) | 09/11/2026 |
+| Ma trận 8836 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 12/12/2026 |
+| Ảnh 54 POI và 1 ảnh đầu trang | Wikimedia Commons (54 ảnh); Bảo tàng Hồ Chí Minh (1 ảnh, xin phép) | CC0 / PD / CC BY / CC BY-SA theo từng ảnh; 1 ảnh theo phép của bảo tàng | Hiển thị kèm tác giả + giấy phép (`poi_images.csv`) | 09/11 đến 11/12/2026 |
 | Giá vé Đại Nội 200.000, lăng Tự Đức/Khải Định 150.000 | Tuổi Trẻ 15/08/2025 + Báo Văn hoá 27/12/2025 (NQ 55/2025 giữ nguyên mức từng điểm) | Trích dữ kiện | Giá vé người lớn | 25/10/2026 |
 | Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần; tag `included_in:hue-dai-noi` → UI/verify ghi "Đã gồm vé Đại Nội", không ghi "Miễn phí") | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Bảo tàng Hồ Chí Minh miễn phí; Bảo tàng Mỹ thuật Huế (Điềm Phùng Thị) 30.000 | Cổng TTĐT TP Huế, mục Hue Museums (cập nhật 06/09/2023) | Trích dữ kiện | Giá vé người lớn | 28/11/2026 |
 | Chùa Thiên Mụ miễn phí | Lonely Planet | Trích dữ kiện | 0đ (UI hiện "Miễn phí") | 28/11/2026 |
-| Giờ chùa Diệu Đế `Mo-Su 08:00-18:00` | VinWonders 8h–18h; đối chiếu Google Maps 5h30–21h (chỉ tham khảo, không lưu dữ liệu Google vì điều khoản Google Maps) | Trích dữ kiện | Khung cả 2 nguồn đều cho là mở; độ tin cậy thấp hơn nguồn nhà nước | 29/11/2026 |
+| Giờ chùa Diệu Đế `Mo-Su 08:00-18:00` | VinWonders 8h–18h | Trích dữ kiện | Nguồn du lịch, độ tin cậy thấp hơn nguồn nhà nước | 29/11/2026 |
 | Giờ chùa Thiên Mụ `Mo-Su 08:00-18:00` | Giao của 7 nguồn du lịch (8h/6h/5h mở – 18h đóng); **không có thông báo chính thức** | Trích dữ kiện | Khung mọi nguồn đều cho là mở; ghi rõ độ tin cậy thấp hơn nguồn nhà nước | 28/11/2026 |
 | Trường Quốc Học miễn phí | VTC News 31/08/2026 | Trích dữ kiện | 0đ | 28/11/2026 |
 | Làng hương Thủy Xuân miễn phí | VnExpress (làng không thu phí tham quan) | Trích dữ kiện | 0đ | 28/11/2026 |
@@ -40,6 +40,10 @@
 | `is_outdoor` (8 điểm) | UNESCO WHC 678 (diện tích từng thành phần, hồ sơ ICOMOS 1992), Cổng TTĐT TP Huế (bảo tàng), Tuổi Trẻ (cầu ngói) | Trích dữ kiện | 1 = Đại Nội, 2 lăng, Thiên Mụ, cầu ngói; 0 = 3 bảo tàng | 28/11/2026 |
 | `walking_level = high` lăng Khải Định | Báo Kiến Thức (127 bậc cấp) | Trích dữ kiện | Validator chặn với trẻ < 7 tuổi / ghi chú đi lại | 28/11/2026 |
 | Tag `riverside` cầu ngói Thanh Toàn | Tuổi Trẻ 22/02/2024 (cầu bắc qua sông Như Ý) | Trích dữ kiện | Rule mùa lũ của validator | 28/11/2026 |
+| 27 điểm tham quan W12 (giờ, vé, thời lượng, ngoài trời, mức đi bộ) | NQ 55/2025/NQ-HĐND, NQ 22/2022, trang các đơn vị quản lý, trang du lịch; chi tiết ở `docs/P2_W12_HANDOFF.md` | Trích dữ kiện | 8 điểm thu phí, còn lại 0đ có nguồn; giờ ghi khung chung cả 2 mùa | 11/12/2026 |
+| Quốc Tử Giám đang trùng tu: `opening_hours = off` | Báo Văn hóa | Trích dữ kiện | Validator coi là đóng cửa mọi ngày nên planner không xếp | 12/12/2026 |
+| Cầu ngói Thanh Toàn miễn phí | Jungle Boss Tours | Trích dữ kiện | 0đ, độ tin cậy thấp hơn nguồn nhà nước | 12/12/2026 |
+| Giờ Lạc Thiện `10:00-21:30`, Quán Hạnh `09:00-21:00`, Chay Thanh Liễu `07:00-20:00` | Mia.vn (2 quán), VinWonders | Trích dữ kiện | Nguồn du lịch; giá món vẫn để trống | 12/12/2026 |
 | Tháng mùa lũ 9–12 | QĐ 3279/QĐ-UBND (hue.gov.vn) | Văn bản hành chính | `HUE_FLOOD_MONTHS` trong validator | 09/11/2026 |
 
 URL đầy đủ của từng dòng: `data/sources_licenses.csv` (cột `record_id = <poi_id>#<trường>`).
@@ -56,15 +60,15 @@ và kết quả ghi rõ "policy loại khỏi gợi ý, không phải xác nhậ
 
 | Dữ liệu | Lý do |
 |---|---|
-| Giờ chùa Báo Quốc, cầu ngói, làng Thủy Xuân | Báo Quốc: không nguồn nào ghi riêng; cầu ngói và làng hương là không gian mở, không có giờ cố định |
-| Giá chùa Diệu Đế, cầu ngói Thanh Toàn | Không tìm được nguồn nào ghi rõ giá/miễn phí (Vietnam Airlines guide cũng không ghi) |
+| Giờ chùa Báo Quốc, cầu ngói, làng Thủy Xuân, 2 nhà thờ Phủ Cam và Dòng Chúa Cứu Thế | Báo Quốc: nguồn chỉ ghi "cả ngày"; cầu ngói và làng hương là không gian mở; 2 nhà thờ chỉ công bố giờ lễ |
+| Giá chùa Diệu Đế, Làng cổ Phước Tích | Diệu Đế: không nguồn nào ghi rõ giá/miễn phí; Phước Tích: các nguồn lệch nhau (0 / 30.000 / 50.000đ) |
 | Quốc Tử Giám | **Đang hạ giải trùng tu** (Báo Văn hoá 25/04/2026, dự án > 108 tỉ, Bảo tàng Lịch sử đã dời đi đầu 2025). Đề nghị nhóm cân nhắc loại khỏi gợi ý hoặc gắn cảnh báo — cần P1 quyết (đổi schema/tag) |
 | Viện Cơ Mật – Tam Toà | Trụ sở Trung tâm BTDT; tin 15/12/2025 chỉ nói *dự kiến* mở miễn phí làm không gian sáng tạo; có tổ chức triển lãm theo đợt. Chưa có giờ/giá cố định |
 | Giờ, giá Trường Quốc Học | Trường đang dạy; VTC chỉ nói miễn phí, không có giờ cho khách |
-| Giá ăn trung bình 10 quán | Không có menu chính thức/bài báo ghi giá còn hiệu lực; giá Google/review không dùng |
-| Giá phòng 5 khách sạn | Đổi theo ngày/mùa, cần trang chính thức + ngày xem; **schema chưa có cột giá phòng/đêm** (`ticket_price_vnd` bị nhân theo số người) → chờ P1/P2 thống nhất cột mới |
-| `avg_visit_minutes` | Chỉ có blog/hướng dẫn ước lượng, không đủ tin cậy |
-| Ảnh 6 POI + ảnh mặt tiền 10 quán | Việc của P4 (`poi_images.csv`): cần ảnh Commons có giấy phép, chưa kiểm từng file trong đợt này |
+| Giá ăn trung bình 32 quán | Không có menu chính thức/bài báo ghi giá còn hiệu lực; giá Google, Foody, review không dùng |
+| Giá phòng 20 chỗ ở | Đổi theo ngày/mùa, cần trang chính thức + ngày xem; **schema chưa có cột giá phòng/đêm** (`ticket_price_vnd` bị nhân theo số người) → chờ P1/P2 thống nhất cột mới |
+| `avg_visit_minutes` của 16 điểm tham quan | Chỉ có blog/hướng dẫn ước lượng, không đủ tin cậy |
+| Ảnh của 40 POI (22 quán ăn, 17 chỗ ở, Cửa Đông Ba) | Commons không có ảnh đúng chỗ, UI hiện ô "chưa có ảnh"; muốn có thì nhóm tự chụp |
 | Vé liên tuyến (Đại Nội + 2/3 lăng 420.000; 4 điểm 530.000; tuyến toàn bộ 600.000 từ 2026) | Đã có nguồn (NQ 22/2022, Báo Văn hoá 27/12/2025) nhưng **schema chưa có bảng vé liên tuyến**; planner đang cộng vé lẻ → tổng có thể cao hơn thực tế. Đề xuất ghi chú trong lịch trình |
 
 ## 4.5 Lưu ý khi trình bày cho người dùng

@@ -52,7 +52,7 @@ export function priceText(p: Poi) {
   return p.category === "attraction" ? t("Giá vé chưa xác minh", "Ticket price not verified") : t("Giá chưa xác minh", "Price not verified");
 }
 
-/** Ghi chú ảnh minh hoạ theo loại điểm: quán ăn dùng ảnh món Huế; điểm khác (vd Làng hương Thủy Xuân) dùng ảnh chụp ở Huế
+/** Ghi chú ảnh minh hoạ theo loại điểm: quán ăn dùng ảnh món Huế; điểm khác dùng ảnh chụp ở Huế
  * nhưng không tại chính điểm đó. */
 export const illustrativeNote = (p: Poi) => (p.category === "food"
   ? t("Ảnh minh hoạ món Huế, không phải ảnh của quán", "Illustrative photo of Hue food, not taken at this restaurant")

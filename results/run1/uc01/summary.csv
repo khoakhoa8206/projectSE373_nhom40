@@ -1,0 +1,24 @@
+case_id,passed,reasons,status,rounds,tokens,cost,latency_ms
+I01,True,,succeeded,,2960,0.0,2144
+I02,True,,succeeded,,2861,0.0,1813
+I03,True,,succeeded,,2955,0.0,1706
+I04,True,,succeeded,,2880,0.0,1530
+I05,True,,succeeded,,2837,0.0,1870
+I06,True,,succeeded,,3093,0.0,2513
+I07,True,,succeeded,,3006,0.0,2338
+I08,True,,succeeded,,2858,0.0,1646
+I09,False,Sai trường hard_constraints,succeeded,,2998,0.0,1850
+I10,True,,succeeded,,2844,0.0,1984
+I11,True,,succeeded,,3038,0.0,1942
+I12,True,,succeeded,,2882,0.0,1540
+I13,True,,succeeded,,2829,0.0,1316
+I14,True,,succeeded,,2822,0.0,1259
+I15,True,,succeeded,,2833,0.0,1227
+I16,True,,succeeded,,2770,0.0,1407
+I17,True,,succeeded,,2736,0.0,1142
+I18,True,,succeeded,,2779,0.0,1156
+I19,True,,succeeded,,2893,0.0,1538
+I20,True,,succeeded,,2771,0.0,1188
+I21,True,,succeeded,,2744,0.0,1086
+I22,True,,succeeded,,5729,0.0,2989
+I23,True,,succeeded,,5902,0.0,2997

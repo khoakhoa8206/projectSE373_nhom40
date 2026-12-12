@@ -5,12 +5,12 @@
 ## Nội dung và nguồn
 | File | Nội dung | Quyền sử dụng / nguồn |
 |---|---|---|
-| `destinations/hue/poi.csv` | 67 POI: 15 attraction, 32 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 63 OSM; license theo từng dòng |
+| `destinations/hue/poi.csv` | 94 POI: 42 attraction, 32 food, 20 lodging; 17 cột theo POI | 4 bản ghi Wikivoyage, 90 OSM; license theo từng dòng |
 | `destinations/hue/restricted_zones.geojson` | 5 polygon gốc OSM `landuse=military` | © OpenStreetMap contributors, ODbL-1.0 |
 | `destinations/hue/osm_snapshot.json` | Trích xuất yếu tố nguồn dùng để tái tạo | © OpenStreetMap contributors, ODbL-1.0 |
-| `destinations/hue/travel_matrix.csv` | 4489 cặp có hướng, **drive**; gồm 67 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
+| `destinations/hue/travel_matrix.csv` | 8836 cặp có hướng, **drive**; gồm 94 cặp cùng điểm | OSRM, routing trên OSM; dữ liệu dẫn xuất ODbL |
 | `destinations/hue/routing_provenance.json` | Endpoint, thời điểm, profile, snap points, số cặp thiếu | Cùng nguồn ma trận |
-| `sources_licenses.csv` | 72 nguồn POI/vùng + 3 nguồn giá + 2 nguồn tag | Không thay thế điều khoản giấy phép gốc |
+| `sources_licenses.csv` | 271 dòng: nguồn của từng POI/vùng và từng trường nhập tay (`<poi_id>#<trường>`) | Không thay thế điều khoản giấy phép gốc |
 
 ### Attribution và license
 - **© OpenStreetMap contributors**, https://www.openstreetmap.org/copyright ; dữ liệu OSM/trích xuất/vùng
@@ -51,10 +51,10 @@ way["access"="no"](16.43,107.53,16.49,107.64);
 - W8-P2-2 bổ sung tag `riverside` cho Thiên Mụ từ mô tả Vietnam Tourism, nguồn theo trường trong
   `sources_licenses.csv`. Tháng mùa lũ chính vụ và phạm vi policy: xem `manifest.md`.
   `prepare_hue_data.py` không giữ phần bổ sung thủ công này.
-- Giá: chỉ 3 vé lẻ người lớn có nguồn (Đại Nội 200.000, lăng Tự Đức 150.000, lăng Khải Định 150.000 VND;
-  Tuổi Trẻ 15/08/2025, giá lẻ không đổi từ 2026 theo Báo Văn hóa), ghi theo trường trong `sources_licenses.csv`
-  (`<poi_id>#ticket_price_vnd`). Còn lại **NULL**. Chạy lại `prepare_hue_data.py` sẽ xoá các giá trị bổ sung tay: chạy tiếp `python -m scripts.apply_verified_data_2811`
-  để nhập lại (đợt 28/11/2026: 9 giờ mở cửa, 8 giá, 8 is_outdoor, 1 walking_level, 1 tag; bảng nguồn ở `report/ch_data.md`).
+- Giá: 39/42 điểm tham quan có giá hoặc miễn phí, mỗi giá trị có dòng nguồn riêng trong `sources_licenses.csv`
+  (`<poi_id>#ticket_price_vnd`). Ba điểm còn lại, mọi quán ăn và chỗ ở để **NULL** vì chưa có nguồn trích dẫn được.
+  Đợt 27 điểm W12-P2-3: xem `docs/P2_W12_HANDOFF.md`. Chạy lại `prepare_hue_data.py` sẽ xoá các giá trị bổ sung tay: chạy tiếp `python -m scripts.apply_verified_data_2811`
+  để nhập lại (đợt 28/11, 30/11 và 12/12/2026; bảng nguồn ở `report/ch_data.md`).
   Chỉ giữ opening_hours thật có trong nguồn; một số cú pháp chưa hỗ trợ sẽ trả unverified.
   Điện Thái Hoà là điểm con Đại Nội: không coi là vé độc lập hoặc đếm như một lần ghé riêng khi xếp lịch.
 
@@ -84,6 +84,13 @@ nwr["place"~"islet|island"]["name"](16.45,107.57,16.49,107.61);
   app trả "chưa xác minh".
 - Tag `culture` của `hue-ancient-hue-royal-cuisine`: nguồn theo trường `#tags` (trang chính thức, mục Phú Mộng
   Private & Royal Dining). Như tag riverside, `prepare_hue_data.py` không giữ phần nhập tay này.
+
+### Đợt gộp 12/12/2026
+- Gộp 27 điểm tham quan của W12-P2-3 với 37 quán ăn, chỗ ở của W12-P4-3: 94 POI, ma trận OSRM dựng lại (8836 cặp, 0 cặp thiếu).
+- **Bỏ mọi giá trị xem từ Google Maps và Foody** (giờ, giá, tag `price_est:*`): điều khoản của hai nguồn không cho trích dữ liệu,
+  và giá chỉ là ước lượng. `tests/test_data_sources.py` chặn hai nguồn này quay lại.
+- Thêm 5 giá trị có nguồn đã mở lại ngày 12/12: Quốc Tử Giám `off` (đang trùng tu, Báo Văn hóa) nên agent không xếp vào lịch;
+  cầu ngói Thanh Toàn miễn phí; giờ của Lạc Thiện, Quán Hạnh, Quán Chay Thanh Liễu.
 
 ## Vùng hạn chế
 5 way nguồn: `1033694882`, `1172668060`, `1332926251`, `1346325479`, `1493416350`.
