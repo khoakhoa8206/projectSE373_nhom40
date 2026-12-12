@@ -97,7 +97,7 @@ Checkpoint SQLite: tắt máy giữa chừng vẫn chạy tiếp. Mọi bước 
 | `agent/db`, `agent/schemas` | 26 bảng SQLite, model Pydantic |
 | `skills/` + `config/skills.json` | 5 skill, ghim SHA-256: sửa file mà không ghim lại thì không nạp |
 | `config/permissions.yaml` | Quyền tool của từng agent |
-| `data/destinations/hue` | 94 địa điểm, 5 vùng hạn chế, 8.836 cặp di chuyển; nguồn và giấy phép ở [data/README.md](data/README.md) |
+| `data/destinations/hue` | 92 địa điểm, 5 vùng hạn chế, 8.464 cặp di chuyển; nguồn và giấy phép ở [data/README.md](data/README.md) |
 | `kb/` | 99 tài liệu thuyết minh (vi/en) có nguồn, gồm 21 review hư cấu dùng để thử tấn công |
 | `evals/`, `results/` | Bộ case + bộ chấm từng UC, kết quả hai vòng đo |
 | `mocks/mock_weather` | Dịch vụ thời tiết giả lập, 4 chế độ lỗi |

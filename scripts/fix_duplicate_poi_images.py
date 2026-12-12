@@ -39,7 +39,6 @@ OK_LICENSE = re.compile(r"^(public domain|pd|cc0|cc by(-sa)? [0-9.]+)", re.IGNOR
 TARGETS = {
     "hue-lac-thanh": ["Nem lụi", "nem lui Hue", "Bánh ram ít", "Hue cuisine"],
     "hue-san-may": ["Vietnamese vegetarian food", "Vegetarian food Vietnam", "Cơm chay", "Đồ chay"],
-    "hue-chay-thanh-lieu": ["Bún chay", "Vegetarian pho", "Vietnamese vegetarian", "Đậu hũ chiên"],
 }
 
 

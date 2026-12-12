@@ -3,7 +3,7 @@ import type { Poi } from "../api";
 import { distanceM, formatDistance, inHue } from "../geo";
 import { getLang, poiName, t } from "../i18n";
 import type { Coords } from "../location";
-import { category, hoursText, Photo, priceText } from "../ui";
+import { category, hoursOf, Photo, priceText } from "../ui";
 
 /** Thẻ "điểm gần bạn nhất" (trang Lập lịch, trang Chuyến đi): ảnh, tên, loại, khoảng cách đường chim bay, giờ và giá theo
  * dữ liệu có nguồn (thiếu thì ghi chưa xác minh). Toạ độ chỉ dùng để tính trên máy này, không gửi đi. */
@@ -22,7 +22,7 @@ export function NearestPlace({ poi, here, title, extra, onClear }: {
           {here.accuracy_m ? <span className="muted"> · {t("sai số vị trí", "location accuracy")} ±{here.accuracy_m < 1000 ? `${here.accuracy_m} m` : formatDistance(here.accuracy_m, getLang())}</span> : null}
         </p>
         {extra}
-        <p className="muted tiny">{hoursText(poi.opening_hours)} · {priceText(poi)}</p>
+        <p className="muted tiny">{[hoursOf(poi), priceText(poi)].filter(Boolean).join(" · ")}</p>
         {far && <p className="warn tiny">{t("Bạn đang ở ngoài Huế nên khoảng cách chỉ để tham khảo.", "You are outside Hue, so the distance is only indicative.")}</p>}
         <button type="button" className="ghost" onClick={onClear}>{t("Tắt vị trí", "Turn off location")}</button>
       </div>

@@ -20,7 +20,6 @@ hue-madam-thu,https://www.openstreetmap.org/node/5243743124,ODbL-1.0,2026-10-25,
 hue-lac-thien,https://www.openstreetmap.org/node/4836391621,ODbL-1.0,2026-10-25,OpenStreetMap contributors
 hue-lac-thanh,https://www.openstreetmap.org/node/5380973122,ODbL-1.0,2026-10-25,OpenStreetMap contributors
 hue-com-hen-hoa-dong,https://www.openstreetmap.org/node/7223176485,ODbL-1.0,2026-10-25,OpenStreetMap contributors
-hue-chay-thanh-lieu,https://www.openstreetmap.org/node/4634514389,ODbL-1.0,2026-10-25,OpenStreetMap contributors
 hue-san-may,https://www.openstreetmap.org/node/6157857785,ODbL-1.0,2026-10-25,OpenStreetMap contributors
 hue-loving-hut,https://www.openstreetmap.org/node/7103878786,ODbL-1.0,2026-10-25,OpenStreetMap contributors
 hue-lien-hoa,https://www.openstreetmap.org/node/11914764769,ODbL-1.0,2026-10-25,OpenStreetMap contributors
@@ -244,7 +243,6 @@ hue-huong-com-hen,https://www.openstreetmap.org/node/12632050596,ODbL-1.0,2026-1
 hue-com-hen-han-mac-tu,https://www.openstreetmap.org/node/13412747802,ODbL-1.0,2026-12-10,OpenStreetMap contributors
 hue-cafe-muoi,https://www.openstreetmap.org/node/6305298885,ODbL-1.0,2026-12-10,OpenStreetMap contributors
 hue-ca-phe-muoi-dang-thai-than,https://www.openstreetmap.org/node/6403425082,ODbL-1.0,2026-12-10,OpenStreetMap contributors
-hue-di-nhien-tra-that,https://www.openstreetmap.org/node/9185956823,ODbL-1.0,2026-12-10,OpenStreetMap contributors
 hue-ancient-hue-royal-cuisine,https://www.openstreetmap.org/node/4388564794,ODbL-1.0,2026-12-10,OpenStreetMap contributors
 hue-ancient-hue-royal-cuisine#tags,https://www.ancienthue.com.vn/facilities/phu-mong-private-and-royal-dining,Dữ kiện trích dẫn; không sao chép bài/ảnh,2026-12-10,Ancient Hue (trang chính thức); nhãn culture từ mục Phú Mộng Private & Royal Dining (ẩm thực kiểu cung đình)
 hue-bep-thi,https://www.openstreetmap.org/node/11260371137,ODbL-1.0,2026-12-10,OpenStreetMap contributors
@@ -269,4 +267,17 @@ hue-quoc-tu-giam#opening_hours,https://baovanhoa.vn/van-hoa/ha-giai-de-tu-bo-di-
 hue-cau-thanh-toan#ticket_price_vnd,https://junglebosstours.com/vi/kham-pha/blog-du-lich/cau-ngoi-thanh-toan-hue,fact-cited (cẩm nang du lịch; KHÔNG phải thông báo của quán/ban quản lý),2026-12-12,"“Khu vực cầu ngói mở cửa hoàn toàn miễn phí cho du khách vào tham quan, chụp ảnh.” Nhà trưng bày nông cụ bên cạnh thu riêng."
 hue-lac-thien#opening_hours,https://mia.vn/cam-nang-du-lich/banh-khoai-lac-thien-vi-ngon-dac-biet-noi-tieng-khap-xu-hue-2585,fact-cited (cẩm nang du lịch; KHÔNG phải thông báo của quán/ban quản lý),2026-12-12,"“Giờ mở cửa: 10 giờ sáng – 21 giờ 30 tối”, 6 Đinh Tiên Hoàng."
 hue-quan-hanh#opening_hours,https://mia.vn/cam-nang-du-lich/ve-co-do-nho-ghe-quan-banh-khoai-hanh-de-thuong-thuc-huong-vi-xu-hue-khien-du-khach-xieu-long-2186,fact-cited (cẩm nang du lịch; KHÔNG phải thông báo của quán/ban quản lý),2026-12-12,"“Quán sẽ bắt đầu đón khách từ 9 giờ sáng và ngừng nhận lúc 21 giờ tối.”, 11-15 Phó Đức Chính."
-hue-chay-thanh-lieu#opening_hours,https://vinwonders.com/vi/bai-viet-du-lich/luu-ngay-21-quan-an-ngon-o-hue/,fact-cited (cẩm nang du lịch; KHÔNG phải thông báo của quán/ban quản lý),2026-12-12,"“Giờ mở cửa: 07h00 – 20h00”, 50 Nguyễn Công Trứ."
+hue-spice-viet#opening_hours,https://www.spiceviet.com/,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,"Trang chính thức Spice Viet, mục Spice Viet Hue: 11:00 AM - 10:00 PM"
+hue-banh-beo-ba-do#opening_hours,https://vinwonders.com/vi/wonderpedia/news/luu-ngay-21-quan-an-ngon-o-hue/,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,VinWonders ghi 08h00-20h00; bài của Bách Hóa Xanh ghi cùng giờ
+hue-nem-lui-ku-hue#opening_hours,https://vietnamcoracle.com/hue-food-guide,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,Vietnam Coracle 05/2022: Open 15:00-21:00; nguồn không ghi ngày nghỉ
+hue-bun-bo-ba-nga#opening_hours,https://vietnamcoracle.com/hue-food-guide,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,Vietnam Coracle 05/2022: Open 17:00-22:00; nguồn không ghi ngày nghỉ
+hue-banh-beo-o-thao#opening_hours,https://vietnamcoracle.com/hue-food-guide,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,Vietnam Coracle 05/2022: Open 14:00-18:00; nguồn không ghi ngày nghỉ
+hue-banh-canh-nam-pho-thuy#opening_hours,https://vietnamcoracle.com/hue-food-guide,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,"Ba nguồn lệch nhau: Vietnam Coracle 14:00-19:00, VinWonders 12h00-19h00 và 15h00-21h00. Ghi khung chung của cả ba"
+hue-lac-thanh#opening_hours,https://hue.aeonmall-vietnam.com/cam-nang-aeon-mall-hue/banh-khoai-hue.html,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,AEON Mall Huế (cập nhật 30/11/2026): 07:00-22:00; nguồn không ghi ngày nghỉ
+hue-che-cam#opening_hours,https://hue.aeonmall-vietnam.com/cam-nang-aeon-mall-hue/che-o-hue.html,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,AEON Mall Huế (10/2025): 16:00-22:00; nguồn không ghi ngày nghỉ
+hue-bun-bo-quan-cam#opening_hours,https://huesmiletravel.com.vn/blog/quan-bun-ngon-nhat-hue/,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,"Các nguồn lệch nhau: Huesmile 6h-10h, Khám phá Huế 6h-12h, ZaloPay 6h-11h và 15h-20h30; lấy khung chung 06:00-10:00"
+hue-nem-lui-ba-ty#opening_hours,https://kenhhomestay.com/nem-lui-hue/,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,Kênh Homestay và Tico Travel: 16:00-19:00; vietnammm ghi 14:00-19:00; lấy khung chung. Các nguồn viết tên là Bà Tý
+hue-lang-huong-thuy-xuan#opening_hours,https://danangbest.com/lang-huong-thuy-xuan-hue-lang-nghe-truyen-thong-giua-long-co-do.html,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,Da Nang Best: 7h-17h; AEON Mall Huế và tourhue.vn: 7h-19h; lấy khung chung 07:00-17:00
+hue-chua-bao-quoc#opening_hours,https://danangbest.com/chua-bao-quoc-hue-kham-pha-ngoi-chua-co-hang-tram-nam.html,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,Da Nang Best dẫn bảng thông báo tại chùa (10/2024): 6:00-18:00; KHÔNG có thông báo chính thức trên mạng
+hue-nha-tho-phu-cam#opening_hours,https://danangbest.com/nha-tho-phu-cam-giao-duong-doc-dao-nhu-troi-au.html,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,"Da Nang Best (cập nhật 03/2026): mở cửa 5h30-18h30 hằng ngày; nguồn du lịch, KHÔNG phải thông báo của giáo xứ"
+hue-bia-quoc-hoc#opening_hours,https://mia.vn/cam-nang-du-lich/truong-quoc-hoc-hue-18931,fact-cited (giờ mở cửa; chỉ lấy dữ kiện),2026-12-12,"MIA.vn: sáng 7h45-11h15, chiều 13h45-17h15, gợi ý đến chiều hoặc Chủ nhật; KHÔNG phải thông báo của trường"

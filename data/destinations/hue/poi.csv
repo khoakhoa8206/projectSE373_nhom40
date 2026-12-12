@@ -6,24 +6,23 @@ hue-lang-khai-dinh,hue,Lăng Khải Định,Tomb of Khai Dinh,attraction,16.3989
 hue-bao-tang-ho-chi-minh,hue,Bảo tàng Hồ Chí Minh,Ho Chi Minh Museum,attraction,16.45962495,107.58110825,"Tu-Su 08:00-11:30, 13:00-17:00",0,,0,,,"[""history""]",https://www.openstreetmap.org/way/240266284,ODbL-1.0,2026-10-25
 hue-bao-tang-co-vat,hue,Bảo tàng Cổ vật Cung đình Huế,Hue Royal Antiquities Museum,attraction,16.47130735,107.5819424,Mo-Su 07:00-17:00,50000,,0,,,"[""history""]",https://www.openstreetmap.org/way/695810710,ODbL-1.0,2026-10-25
 hue-diem-phung-thi,hue,Trung tâm Nghệ thuật Điềm Phùng Thị,Diem Phung Thi art foundation,attraction,16.46697155,107.5895601,"Tu-Su 07:30-11:30, 13:30-17:00",30000,,0,,,"[""history"", ""culture""]",https://www.openstreetmap.org/way/118540998,ODbL-1.0,2026-10-25
-hue-chua-bao-quoc,hue,Chùa Báo Quốc,Bao Quoc Pagoda,attraction,16.4542377,107.57968205,,0,,,,,"[""history""]",https://www.openstreetmap.org/way/1170979640,ODbL-1.0,2026-10-25
+hue-chua-bao-quoc,hue,Chùa Báo Quốc,Bao Quoc Pagoda,attraction,16.4542377,107.57968205,Mo-Su 06:00-18:00,0,,,,,"[""history""]",https://www.openstreetmap.org/way/1170979640,ODbL-1.0,2026-10-25
 hue-chua-dieu-de,hue,Chùa Diệu Đế,Dieu De National Pagoda,attraction,16.477855599999998,107.5874206,Mo-Su 08:00-18:00,,,,,,"[""history""]",https://www.openstreetmap.org/way/771244228,ODbL-1.0,2026-10-25
 hue-cau-thanh-toan,hue,Cầu ngói Thanh Toàn,Thanh Toan Bridge,attraction,16.4667921,107.6426953,,0,,1,,,"[""history"", ""riverside"", ""culture"", ""nature""]",https://www.openstreetmap.org/way/683524977,ODbL-1.0,2026-10-25
 hue-vien-co-mat,hue,Viện Cơ Mật - Tam Toà,Co Mat Institute - Tam Toa,attraction,16.47195935,107.583647,,0,,,,,"[""history""]",https://www.openstreetmap.org/way/695810698,ODbL-1.0,2026-10-25
-hue-lang-huong-thuy-xuan,hue,Làng hương Thủy Xuân,Thuy Xuan Incense Village,attraction,16.43399945,107.56268935,,0,,,,,"[""history"", ""culture"", ""shopping""]",https://www.openstreetmap.org/way/1473275556,ODbL-1.0,2026-10-25
-hue-bia-quoc-hoc,hue,Trường Quốc Học Huế,Quoc Hoc High School,attraction,16.4609446,107.5825343,,0,,,,,"[""history""]",https://www.openstreetmap.org/node/5299153429,ODbL-1.0,2026-10-25
+hue-lang-huong-thuy-xuan,hue,Làng hương Thủy Xuân,Thuy Xuan Incense Village,attraction,16.43399945,107.56268935,Mo-Su 07:00-17:00,0,,,,,"[""history"", ""culture"", ""shopping""]",https://www.openstreetmap.org/way/1473275556,ODbL-1.0,2026-10-25
+hue-bia-quoc-hoc,hue,Trường Quốc Học Huế,Quoc Hoc High School,attraction,16.4609446,107.5825343,"Mo-Su 07:45-11:15, 13:45-17:15",0,,,,,"[""history""]",https://www.openstreetmap.org/node/5299153429,ODbL-1.0,2026-10-25
 hue-quoc-tu-giam,hue,Quốc Tử Giám,Imperial Academy,attraction,16.47059775,107.58248660000001,off,,,,,,"[""history"", ""closed_restoration""]",https://www.openstreetmap.org/way/531031518,ODbL-1.0,2026-10-25
 hue-dien-thai-hoa,hue,Điện Thái Hòa,Thai Hoa Hall,attraction,16.468743449999998,107.5783867,Mo-Su 07:00-17:00,0,,,,,"[""history"", ""included_in:hue-dai-noi""]",https://www.openstreetmap.org/way/531031566,ODbL-1.0,2026-10-25
 hue-quan-hanh,hue,Quán Hạnh,Hanh Restaurant,food,16.4662679,107.5951097,Mo-Su 09:00-21:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/4693154298,ODbL-1.0,2026-10-25
 hue-madam-thu,hue,Madam Thu,Madam Thu,food,16.4698038,107.5957839,Mo-Su 08:00-22:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/5243743124,ODbL-1.0,2026-10-25
 hue-lac-thien,hue,Lạc Thiện,Lac Thien Restaurant,food,16.4687306,107.5851255,Mo-Su 10:00-21:30,,,,,,"[""food""]",https://www.openstreetmap.org/node/4836391621,ODbL-1.0,2026-10-25
-hue-lac-thanh,hue,Lạc Thanh,Lac Thanh Restaurant,food,16.4686511,107.5851849,,,,,,,"[""food""]",https://www.openstreetmap.org/node/5380973122,ODbL-1.0,2026-10-25
+hue-lac-thanh,hue,Lạc Thanh,Lac Thanh Restaurant,food,16.4686511,107.5851849,Mo-Su 07:00-22:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/5380973122,ODbL-1.0,2026-10-25
 hue-com-hen-hoa-dong,hue,Cơm hến Hoa Đông,Hoa Dong Clam Rice,food,16.47932,107.5935644,Mo-Su 07:00-21:30,,,,,,"[""food""]",https://www.openstreetmap.org/node/7223176485,ODbL-1.0,2026-10-25
-hue-chay-thanh-lieu,hue,Quán Chay Thanh Liễu,Quan Chay Thanh Lieu,food,16.4709827,107.5977764,Mo-Su 07:00-20:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/4634514389,ODbL-1.0,2026-10-25
 hue-san-may,hue,Sân Mây Huế,San May Hue,food,16.4825734,107.5970992,Mo-Su 07:00-21:00,,,,,,"[""food"", ""vegetarian""]",https://www.openstreetmap.org/node/6157857785,ODbL-1.0,2026-10-25
 hue-loving-hut,hue,Loving Hut,Loving Hut,food,16.4505499,107.6047746,Mo-Su 07:00-21:00,,,,,,"[""food"", ""vegetarian""]",https://www.openstreetmap.org/node/7103878786,ODbL-1.0,2026-10-25
 hue-lien-hoa,hue,Quán chay Liên Hoa,Lien Hoa Vegetarian Restaurant,food,16.4650438,107.5972517,Mo-Su 06:30-21:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/11914764769,ODbL-1.0,2026-10-25
-hue-spice-viet,hue,Spice Viet,Spice Viet,food,16.4608913,107.5915617,,,,,,,"[""food""]",https://www.openstreetmap.org/node/12412512101,ODbL-1.0,2026-10-25
+hue-spice-viet,hue,Spice Viet,Spice Viet,food,16.4608913,107.5915617,Mo-Su 11:00-22:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/12412512101,ODbL-1.0,2026-10-25
 hue-saigon-morin,hue,Khách sạn Saigon Morin,Hotel Saigon Morin,lodging,16.466576349999997,107.59029964999999,,,,,,,"[""lodging""]",https://www.openstreetmap.org/way/239566031,ODbL-1.0,2026-10-25
 hue-indochine-palace,hue,Khách sạn Indochine Palace,Indochine Palace,lodging,16.46140935,107.59816695,,,,,,,"[""lodging""]",https://www.openstreetmap.org/way/240131252,ODbL-1.0,2026-10-25
 hue-la-residence,hue,La Résidence Huế,La Residence Hue,lodging,16.459087750000002,107.5801224,,,,,,,"[""lodging""]",https://www.openstreetmap.org/way/240266283,ODbL-1.0,2026-10-25
@@ -43,7 +42,7 @@ hue-van-thanh,hue,Văn Thánh (Văn Miếu Huế),Temple of Literature (Van Than
 hue-ho-tinh-tam,hue,Hồ Tịnh Tâm,Tinh Tam Lake,attraction,16.4775558,107.5759527,24/7,0,60,1,,low,"[""history"", ""nature""]",https://www.openstreetmap.org/relation/1843591,ODbL-1.0,2026-12-11
 hue-chua-tu-hieu,hue,Chùa Từ Hiếu,Tu Hieu Pagoda,attraction,16.43891025,107.57198935,Mo-Su 06:00-18:00,0,60,1,,medium,"[""history"", ""nature""]",https://www.openstreetmap.org/way/519775822,ODbL-1.0,2026-12-11
 hue-chua-huyen-khong-son-thuong,hue,Chùa Huyền Không Sơn Thượng,Huyen Khong Son Thuong Pagoda,attraction,16.4508253,107.4938092,Mo-Su 06:00-18:00,0,105,1,,high,"[""nature"", ""culture""]",https://www.openstreetmap.org/node/5614454822,ODbL-1.0,2026-12-11
-hue-nha-tho-phu-cam,hue,Nhà thờ Phủ Cam,Phu Cam Cathedral,attraction,16.45264165,107.5877433,,0,40,0,,low,"[""history"", ""culture""]",https://www.openstreetmap.org/way/118792054,ODbL-1.0,2026-12-11
+hue-nha-tho-phu-cam,hue,Nhà thờ Phủ Cam,Phu Cam Cathedral,attraction,16.45264165,107.5877433,Mo-Su 05:30-18:30,0,40,0,,low,"[""history"", ""culture""]",https://www.openstreetmap.org/way/118792054,ODbL-1.0,2026-12-11
 hue-doi-vong-canh,hue,Đồi Vọng Cảnh,Vong Canh Hill,attraction,16.42832655,107.5640648,24/7,0,90,1,,medium,"[""nature"", ""riverside""]",https://www.openstreetmap.org/way/1075018793,ODbL-1.0,2026-12-11
 hue-pha-tam-giang,hue,Phá Tam Giang,Tam Giang Lagoon,attraction,16.589672,107.5600626,24/7,0,180,1,,low,"[""nature""]",https://www.openstreetmap.org/node/5285085021,ODbL-1.0,2026-12-11
 hue-lang-co-phuoc-tich,hue,Làng cổ Phước Tích,Phuoc Tich Ancient Village,attraction,16.6382356,107.3099399,Mo-Su 07:00-17:00,,150,1,,medium,"[""history"", ""culture""]",https://www.openstreetmap.org/node/9960123517,ODbL-1.0,2026-12-11
@@ -57,23 +56,22 @@ hue-pho-di-bo,hue,Phố đi bộ Nguyễn Đình Chiểu,Nguyen Dinh Chieu Walki
 hue-vuon-quoc-gia-bach-ma,hue,Vườn quốc gia Bạch Mã,Bach Ma National Park,attraction,16.2157265,107.8533926,Mo-Su 07:00-17:00,65000,480,1,,high,"[""nature""]",https://www.openstreetmap.org/node/4171968896,ODbL-1.0,2026-12-11
 hue-bien-thuan-an,hue,Dải bãi biển Thuận An – Phú Thuận,Thuan An – Phu Thuan beach,attraction,16.49752725,107.73668255,24/7,0,150,1,,low,"[""nature""]",https://www.openstreetmap.org/relation/21902122,ODbL-1.0,2026-12-11
 hue-bun-bo-di-gai,hue,Dì Gái Bún Bò Huế,Di Gai Hue Beef Noodle Soup,food,16.469715,107.595502,,,,,,,"[""food""]",https://www.openstreetmap.org/node/9850587987,ODbL-1.0,2026-12-10
-hue-bun-bo-quan-cam,hue,Quán Cẩm - Bún Bò Huế,Cam Hue Beef Noodle Soup,food,16.4699163,107.5932697,,,,,,,"[""food""]",https://www.openstreetmap.org/node/11127299205,ODbL-1.0,2026-12-10
-hue-bun-bo-ba-nga,hue,Bún bò bà Nga,Bun Bo Mrs Nga,food,16.4779185,107.5832122,,,,,,,"[""food""]",https://www.openstreetmap.org/node/4874131222,ODbL-1.0,2026-12-10
+hue-bun-bo-quan-cam,hue,Quán Cẩm - Bún Bò Huế,Cam Hue Beef Noodle Soup,food,16.4699163,107.5932697,Mo-Su 06:00-10:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/11127299205,ODbL-1.0,2026-12-10
+hue-bun-bo-ba-nga,hue,Bún bò bà Nga,Bun Bo Mrs Nga,food,16.4779185,107.5832122,Mo-Su 17:00-22:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/4874131222,ODbL-1.0,2026-12-10
 hue-bun-bo-kim-dong,hue,Bún bò Huế Kim Đồng,Kim Dong Hue Beef Noodle Soup,food,16.4608966,107.596775,,,,,,,"[""food""]",https://www.openstreetmap.org/node/4326317004,ODbL-1.0,2026-12-10
-hue-che-cam,hue,Chè Cầm,Che Cam Sweet Soup,food,16.4746333,107.5953934,,,,,,,"[""food""]",https://www.openstreetmap.org/node/12624712339,ODbL-1.0,2026-12-10
+hue-che-cam,hue,Chè Cầm,Che Cam Sweet Soup,food,16.4746333,107.5953934,Mo-Su 16:00-22:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/12624712339,ODbL-1.0,2026-12-10
 hue-che-thanh,hue,Chè Thanh,Che Thanh Sweet Soup,food,16.476711,107.582452,Mo-Su 16:00+,,,,,,"[""food""]",https://www.openstreetmap.org/node/12633494663,ODbL-1.0,2026-12-10
 hue-che-nong-5kmh,hue,Cà phê Chè nóng 5km/h,5km/h Hot Sweet Soup & Coffee,food,16.4559186,107.5809333,,,,,,,"[""food""]",https://www.openstreetmap.org/node/12620728401,ODbL-1.0,2026-12-10
-hue-banh-beo-ba-do,hue,Bánh Bèo Nậm Lọc Bà Đỏ,Ba Do Banh Beo Nam Loc,food,16.4823051,107.5892512,,,,,,,"[""food""]",https://www.openstreetmap.org/node/2628520035,ODbL-1.0,2026-12-10
-hue-banh-beo-o-thao,hue,Bánh Bèo O Thảo,O Thao Banh Beo,food,16.4764913,107.581178,,,,,,,"[""food""]",https://www.openstreetmap.org/node/12622681012,ODbL-1.0,2026-12-10
-hue-banh-canh-nam-pho-thuy,hue,Bánh canh Nam Phổ Thúy,Thuy Nam Pho Noodle Soup,food,16.4649762,107.5891501,,,,,,,"[""food""]",https://www.openstreetmap.org/node/10304457911,ODbL-1.0,2026-12-10
+hue-banh-beo-ba-do,hue,Bánh Bèo Nậm Lọc Bà Đỏ,Ba Do Banh Beo Nam Loc,food,16.4823051,107.5892512,Mo-Su 08:00-20:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/2628520035,ODbL-1.0,2026-12-10
+hue-banh-beo-o-thao,hue,Bánh Bèo O Thảo,O Thao Banh Beo,food,16.4764913,107.581178,Mo-Su 14:00-18:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/12622681012,ODbL-1.0,2026-12-10
+hue-banh-canh-nam-pho-thuy,hue,Bánh canh Nam Phổ Thúy,Thuy Nam Pho Noodle Soup,food,16.4649762,107.5891501,Mo-Su 15:00-19:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/10304457911,ODbL-1.0,2026-12-10
 hue-banh-canh-a-tai,hue,Bánh canh cá lóc A Tài,A Tai Snakehead Fish Noodle Soup,food,16.4662838,107.5954754,Mo-Su 15:00-21:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/14026565802,ODbL-1.0,2026-12-10
-hue-nem-lui-ku-hue,hue,Nem lụi Ku Huế,Ku Hue Lemongrass Pork Skewers,food,16.4756153,107.5822085,,,,,,,"[""food""]",https://www.openstreetmap.org/node/12622692062,ODbL-1.0,2026-12-10
-hue-nem-lui-ba-ty,hue,Nem lụi Ba Ty,Ba Ty Lemongrass Pork Skewers,food,16.4802402,107.5831313,,,,,,,"[""food""]",https://www.openstreetmap.org/node/6766081687,ODbL-1.0,2026-12-10
+hue-nem-lui-ku-hue,hue,Nem lụi Ku Huế,Ku Hue Lemongrass Pork Skewers,food,16.4756153,107.5822085,Mo-Su 15:00-21:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/12622692062,ODbL-1.0,2026-12-10
+hue-nem-lui-ba-ty,hue,Nem lụi Ba Ty,Ba Ty Lemongrass Pork Skewers,food,16.4802402,107.5831313,Mo-Su 16:00-19:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/6766081687,ODbL-1.0,2026-12-10
 hue-huong-com-hen,hue,Hương Cơm Hến,Huong Clam Rice,food,16.4748117,107.5954102,,,,,,,"[""food""]",https://www.openstreetmap.org/node/12632050596,ODbL-1.0,2026-12-10
 hue-com-hen-han-mac-tu,hue,Cơm hến 05 Hàn Mặc Tử,Clam Rice 05 Han Mac Tu,food,16.4743228,107.5957707,,,,,,,"[""food""]",https://www.openstreetmap.org/node/13412747802,ODbL-1.0,2026-12-10
 hue-cafe-muoi,hue,Cafe Muối,Salted coffee,food,16.462752,107.5988923,"Mo-Su 06:30-11:15, 14:00-22:00",,,,,,"[""food""]",https://www.openstreetmap.org/node/6305298885,ODbL-1.0,2026-12-10
 hue-ca-phe-muoi-dang-thai-than,hue,Cà phê muối,Salt coffee cafe,food,16.471122,107.5729027,Mo-Su 06:30-22:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/6403425082,ODbL-1.0,2026-12-10
-hue-di-nhien-tra-that,hue,Di Nhiên Trà Thất,Di Nhien Tea House,food,16.4660617,107.5720949,Mo-Su 09:00-21:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/9185956823,ODbL-1.0,2026-12-10
 hue-ancient-hue-royal-cuisine,hue,Ancient Hue Royal Gellery Cuisine,Ancient Hue Royal Gellery Cuisine,food,16.4627169,107.5627879,Mo-Su 08:00-23:00,,,,,,"[""food"", ""culture""]",https://www.openstreetmap.org/node/4388564794,ODbL-1.0,2026-12-10
 hue-bep-thi,hue,Bếp Thị,Thi's Kitchen,food,16.4692812,107.5956716,Su-Sa 10:00-23:00,,,,,,"[""food""]",https://www.openstreetmap.org/node/11260371137,ODbL-1.0,2026-12-10
 hue-quan-chay-tinh,hue,Quán Chay Tinh,Tinh Vegetarian Restaurant,food,16.4686656,107.5969034,,,,,,,"[""food"", ""vegetarian""]",https://www.openstreetmap.org/node/6168926335,ODbL-1.0,2026-12-10

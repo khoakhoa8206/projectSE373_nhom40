@@ -31,6 +31,9 @@ if not HAS_LLM:
     server.REVIEW = False  # 3 reviewer UC-06 cần LLM thật, planner giả không review được
 
 IMAGES = Path(__file__).resolve().parents[1] / "data/destinations/hue/poi_images.csv"
+DETAILS = IMAGES.with_name("poi_details.csv")  # địa chỉ, giá tham khảo, giới thiệu ngắn: chỉ để hiển thị, mỗi dòng 1 nguồn
+# Quán ăn không có bài KB riêng: giới thiệu món chính theo tên quán (bài món ăn trong KB có poi_id rỗng)
+DISH_DOCS = (("bún bò", "hue-bun-bo-hue"), ("hến", "hue-com-hen"), ("bánh bèo", "hue-banh-beo"))
 VERIFY_LOCK = threading.Lock()
 
 
@@ -43,6 +46,15 @@ def poi_images() -> dict:
         return {}
     with IMAGES.open(encoding="utf-8", newline="") as f:
         return {r["poi_id"]: r | {"illustrative": r["illustrative"] == "1"} for r in csv.DictReader(f)}
+
+
+def poi_details() -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    if DETAILS.exists():
+        with DETAILS.open(encoding="utf-8", newline="") as f:
+            for r in csv.DictReader(f):
+                out.setdefault(r.pop("poi_id"), []).append(r)
+    return out
 
 
 def _launch(profile: TripProfile, text: str, user_id: str):
@@ -138,11 +150,12 @@ def logout(request: Request):
 
 @app.get("/api/ui/catalog")
 def catalog():
-    images = poi_images()
+    images, details = poi_images(), poi_details()
     kb = {r["poi_id"] for r in repo.query(
         "SELECT DISTINCT poi_id FROM kb_documents WHERE poi_id IS NOT NULL AND is_fictional = 0 AND doc_type <> 'review'")}  # fmt: skip
     rows = repo.query("SELECT * FROM pois WHERE destination_id = 'hue' ORDER BY poi_id")
-    return [r | {"tags": json.loads(r["tags"]), "image": images.get(r["poi_id"]), "has_story": r["poi_id"] in kb} for r in rows]
+    return [r | {"tags": json.loads(r["tags"]), "image": images.get(r["poi_id"]), "has_story": r["poi_id"] in kb,
+                 "details": details.get(r["poi_id"], [])} for r in rows]  # fmt: skip
 
 
 @app.get("/api/ui/pois/{poi_id}")
@@ -155,12 +168,20 @@ def poi(poi_id: str):
            WHERE d.poi_id = ? AND d.is_fictional = 0 AND d.doc_type <> 'review' ORDER BY d.doc_id, c.chunk_index""",
         (poi_id,),
     )
+    dish = next((d for key, d in DISH_DOCS if key in rows[0]["name_vi"].lower()), None)
+    if not about and rows[0]["category"] == "food" and dish:
+        about = repo.query(
+            """SELECT d.lang, d.title, c.section, c.text, d.doc_id, d.source_url, d.license FROM kb_chunks c JOIN kb_documents d USING (doc_id)
+               WHERE d.doc_id LIKE ? AND d.is_fictional = 0 ORDER BY d.doc_id, c.chunk_index""",
+            (dish + "-%",),
+        )
     nearby = repo.query(
         """SELECT p.poi_id, p.name_vi, p.name_en, p.category, t.minutes FROM travel_matrix t JOIN pois p ON p.poi_id = t.to_poi_id
            WHERE t.from_poi_id = ? AND t.mode = 'drive' AND t.to_poi_id <> ? AND p.category = 'attraction' ORDER BY t.minutes LIMIT 6""",
         (poi_id, poi_id),
     )
-    return rows[0] | {"tags": json.loads(rows[0]["tags"]), "image": poi_images().get(poi_id), "about": about, "nearby": nearby}
+    return rows[0] | {"tags": json.loads(rows[0]["tags"]), "image": poi_images().get(poi_id), "about": about, "nearby": nearby,
+                      "details": poi_details().get(poi_id, [])}  # fmt: skip
 
 
 @app.post("/api/ui/start-form")

@@ -266,8 +266,9 @@ def save_hue_pois(pois: list[POI]) -> int:
         return _upsert_hue_pois(conn, pois)
 
 
-def save_hue_destination(pois: list[POI], zones: list[dict], matrix: list[dict]) -> dict:
-    """Nạp bundle đã kiểm tra nguyên tử; không xoá POI cũ hoặc dữ liệu chuyến đi."""
+def save_hue_destination(pois: list[POI], zones: list[dict], matrix: list[dict], prune: bool = False) -> dict:
+    """Nạp bundle đã kiểm tra nguyên tử. prune=True: xoá POI không còn trong bundle (quán đã đóng cửa), trừ POI đang
+    được chuyến đi cũ dùng để không mất dữ liệu người dùng."""
     with closing(get_conn()) as conn, conn:
         count = _upsert_hue_pois(conn, pois)
         for zone in zones:
@@ -291,6 +292,17 @@ def save_hue_destination(pois: list[POI], zones: list[dict], matrix: list[dict])
                ON CONFLICT(from_poi_id, to_poi_id, mode) DO UPDATE SET minutes=excluded.minutes,
                    distance_m=excluded.distance_m, provider=excluded.provider, computed_at=excluded.computed_at""", matrix,
         )
+        if prune:
+            keep = {p.poi_id for p in pois}
+            old = [r[0] for r in conn.execute("SELECT poi_id FROM pois WHERE destination_id = 'hue'") if r[0] not in keep]
+            for poi_id in old:
+                conn.execute("SAVEPOINT prune_poi")
+                try:
+                    conn.execute("DELETE FROM travel_matrix WHERE ? IN (from_poi_id, to_poi_id)", (poi_id,))
+                    conn.execute("DELETE FROM pois WHERE poi_id = ?", (poi_id,))
+                except sqlite3.IntegrityError:  # chuyến đi cũ còn trỏ tới POI này
+                    conn.execute("ROLLBACK TO prune_poi")
+                conn.execute("RELEASE prune_poi")
     return {"pois": count, "zones": len(zones), "travel_pairs": len(matrix)}
 
 

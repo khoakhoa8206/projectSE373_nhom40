@@ -246,7 +246,7 @@
    "occurred_at": "2026-11-27T12:30:00+07:00",
    "day_index": 4,
    "event_type": "expense",
-   "poi_id": "hue-chay-thanh-lieu",
+   "poi_id": "hue-lien-hoa",
    "amount_vnd": 120000,
    "payload": {
     "category": "food",

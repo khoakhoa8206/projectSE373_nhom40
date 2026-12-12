@@ -36,4 +36,4 @@ def test_every_image_has_license_and_source():
         if r["license"].startswith("Permission"):  # ảnh do cơ quan cho phép: nguồn là trang của họ, không phải Commons
             assert r["source_url"].startswith("https://"), r["poi_id"]
         else:
-            assert r["source_url"].startswith("https://commons.wikimedia.org/"), r["poi_id"]
+            assert r["source_url"].startswith(("https://commons.wikimedia.org/", "https://www.flickr.com/photos/")), r["poi_id"]
