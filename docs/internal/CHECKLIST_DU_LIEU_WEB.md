@@ -5,7 +5,7 @@
 
 ## 1. Đã làm ngày 12/12
 
-- 92/92 địa điểm có ảnh. Ảnh thật mới: Pilgrimage Village (Commons); 14 chỗ ở theo mục 3.
+- 92/92 địa điểm có ảnh. Ảnh thật mới: Pilgrimage Village (Commons); 15 chỗ ở theo mục 3.
 - Nơi chỉ có ảnh minh hoạ: web ghi rõ và có nút "Xem ảnh thật trên Google Maps". Không tải ảnh Google về.
 - `data/destinations/hue/poi_details.csv`: giới thiệu ngắn, địa chỉ, giá tham khảo, hạng sao, số phòng, website. Mỗi dòng có nguồn riêng.
   File này chỉ để hiển thị, agent và validator không đọc.
@@ -25,8 +25,8 @@
 ## 3. Còn lại
 
 - ☐ Bảo tàng Hồ Chí Minh: lưu email cho phép dùng ảnh vào hồ sơ nhóm.
-- ☐ 14 ảnh chỗ ở (12–13/12/2026) do thành viên sưu tầm trên mạng, chưa rõ tác giả, chưa xin phép: xin phép chỗ ở hoặc thay bằng ảnh tự chụp. Trong `poi_images.csv` ghi `Unlicensed`, web ghi rõ dưới ảnh.
-- ☐ Còn 2 chỗ ở dùng ảnh minh hoạ: Nhà Nghỉ Hoàng, Ibiza Guest House.
+- ☐ 15 ảnh chỗ ở (12–13/12/2026) do thành viên sưu tầm trên mạng, chưa rõ tác giả, chưa xin phép: xin phép chỗ ở hoặc thay bằng ảnh tự chụp. Trong `poi_images.csv` ghi `Unlicensed`, web ghi rõ dưới ảnh.
+- ☐ Còn 1 chỗ ở dùng ảnh minh hoạ: Nhà Nghỉ Hoàng.
 
 ## 4. Từng địa điểm
 
@@ -127,7 +127,7 @@
 | Khách sạn Tran Ly | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Hue Backpackers | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
 | Amy Hostel Hue | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |
-| Ibiza Guest House | ◐ minh hoạ | ☑ | ☑ | ☑ | — tự tra |
+| Ibiza Guest House | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | ☑ | — tự tra |
 | MaiLy Hostel | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | ☑ | — tự tra |
 | Ansora Homestay | ◐ ảnh thật, chưa xin phép | ☐ | ◐ không hiện | — | — tự tra |
 | Sahi Homestay Retreat | ◐ ảnh thật, chưa xin phép | ☑ | ☑ | — | — tự tra |

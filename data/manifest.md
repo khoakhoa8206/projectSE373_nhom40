@@ -21,7 +21,7 @@ Lập manifest: 09/11/2026.
 | osm_snapshot.json | Trích xuất tuyển chọn từ Overpass/OSM | ODbL-1.0 | 25/10/2026 theo data/README.md; 37 element W12-P4-3 tải 10/12/2026; 27 element W12-P2-3 tải 11/12/2026 | 95 element: 90 POI OSM và 5 vùng | scripts/prepare_hue_data.py, scripts/add_attractions_w12.py, từ dữ liệu Overpass tải trước |
 | travel_matrix.csv | OSRM, routing trên dữ liệu OSM | ODbL-1.0, dữ liệu dẫn xuất OSM | computed_at 2026-12-12T07:35:42+00:00 | 8464 cặp có hướng, mode drive | scripts/build_travel_matrix.py |
 | routing_provenance.json | Metadata lần lấy ma trận OSRM | Attribution OSM/OSRM; dữ liệu dẫn xuất OSM theo ODbL-1.0 | computed_at 2026-12-12T07:35:42+00:00 | 1 object; 92 sources, 92 destinations | scripts/build_travel_matrix.py |
-| poi_images.csv | Wikimedia Commons, tác giả và link từng ảnh; 14 ảnh chỗ ở do thành viên sưu tầm trên mạng (12–13/12/2026) | CC0, Public domain, CC BY, CC BY-SA theo từng dòng; 14 ảnh chỗ ở ghi `Unlicensed`: chưa xin phép, dùng tạm cho đồ án | retrieved_at từ 2026-11-09 đến 2026-12-12 theo từng dòng | 93 dòng ảnh POI cho web/public/poi | Chọn thủ công và scripts/fetch_attraction_images_w12.py; illustrative=1 là ảnh minh hoạ, không chụp tại chính nơi đó (30 quán ăn, 15 chỗ ở, Kinh thành), giao diện ghi rõ; 12/12/2026 chọn tay thêm 40 ảnh và đã mở xem 19 ảnh điểm tham quan và đối chiếu tên, danh mục Commons |
+| poi_images.csv | Wikimedia Commons, tác giả và link từng ảnh; 15 ảnh chỗ ở do thành viên sưu tầm trên mạng (12–13/12/2026) | CC0, Public domain, CC BY, CC BY-SA theo từng dòng; 15 ảnh chỗ ở ghi `Unlicensed`: chưa xin phép, dùng tạm cho đồ án | retrieved_at từ 2026-11-09 đến 2026-12-12 theo từng dòng | 93 dòng ảnh POI cho web/public/poi | Chọn thủ công và scripts/fetch_attraction_images_w12.py; illustrative=1 là ảnh minh hoạ, không chụp tại chính nơi đó (30 quán ăn, 15 chỗ ở, Kinh thành), giao diện ghi rõ; 12/12/2026 chọn tay thêm 40 ảnh và đã mở xem 19 ảnh điểm tham quan và đối chiếu tên, danh mục Commons |
 | poi_details.csv | OSM, trang chính thức của quán/khách sạn, Vietnam Coracle, VinWonders, AEON Mall Huế, Vietnam Booking và các trang du lịch, Wikipedia tiếng Việt/Anh; nguồn theo từng dòng | Chỉ lấy dữ kiện, nhóm tự viết lại; dòng từ Wikipedia theo CC BY-SA 4.0, dòng từ OSM theo ODbL-1.0 | retrieved_at 2026-12-12 | 141 dòng: giới thiệu ngắn, địa chỉ, giá tham khảo, hạng sao, số phòng, website, lưu ý | Nhập tay; chỉ để hiển thị trên web, agent và validator không đọc |
 
 Thời điểm routing trên tương ứng 14:35:42 ngày 12/12/2026 tại Việt Nam (dựng lại cho 94 POI sau khi gộp, 0 cặp thiếu).
@@ -36,7 +36,7 @@ không coi ngày tải là ngày bản đồ được cập nhật.
 |---|---|
 | osm_snapshot.json | 53a6d8710fa77b6ebd63b8a22a0da724df200669ed4609146748b309cca6875e |
 | poi_details.csv | fb147ce1a288226ea0b4124bce7811b318bef5c9a64e5eade2e1b75e5b07ac91 |
-| poi_images.csv | b88da6e3b2109f7cc6783b2e3a58f6f38663a7ca76468c1ead732a4f979afaca |
+| poi_images.csv | 680d0cd1b9a69a0f7dafa6204c1974799f2d8cce7292b4e188344fdad9d909fa |
 | poi.csv | 4be86eae67bc2d8348066d3fa8b250bcf91586d8faa6ff961e81fe9737d7594a |
 | restricted_zones.geojson | 80f84305249443df8e5c6ff7214a210db87e6360973d1be457b1e64300be5cbe |
 | routing_provenance.json | 9c38a987971c75a9b9810a5e262d08b5e1498a8d0557371df1046c65ed12d327 |
