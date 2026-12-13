@@ -287,7 +287,12 @@ INVITE = {
     "vi": "Nếu bạn muốn mình lên lịch trình, cho mình biết ngày đi, ngày về, số người và ngân sách nhé.",
     "en": "If you'd like an itinerary, tell me your dates, group size and budget.",
 }
+KEPT = {"vi": "Hồ sơ chuyến đi của bạn vẫn giữ nguyên, muốn đổi gì thì nhắn mình.",
+        "en": "Your trip details are unchanged; tell me if you want to change anything."}
 LEAD = {"vi": "Để lên lịch trình, mình cần thêm:", "en": "To plan your trip I still need:"}
+READY = {"vi": "Đủ thông tin rồi, mình bắt đầu lập lịch trình.", "en": "That's everything I need. Planning your itinerary now."}
+NOTED = {"vi": "Mình đã ghi: ", "en": "Noted so far: "}
+REASONS = {"vi": "Mình chưa dùng được vì:", "en": "I can't use this yet because:"}
 
 
 def answer_question(run_id, question, lang, client, usage) -> str:
@@ -305,19 +310,32 @@ def answer_question(run_id, question, lang, client, usage) -> str:
 
 def intake_node(state, client, usage):
     """UC-01 (node intake của P2): hội thoại → TripProfile; thiếu/mâu thuẫn thì hỏi lại, ngoài Huế thì dừng.
-    Tin nhắn cuối là câu hỏi thông tin → trả lời có nguồn trước; chưa có dữ kiện chuyến nào thì chỉ mời, không hỏi dồn."""
+    Câu hỏi thông tin → trả lời có nguồn; chào hỏi/lạc đề → câu soạn sẵn (uc01.REPLIES). Sau đó: chưa có dữ kiện chuyến nào
+    thì chỉ mời, đang hỏi dở thì nhắc phần còn thiếu, hồ sơ đã đủ mà tin nhắn không sửa gì thì không lập lịch lại."""
     result = uc01.intake(state, client, usage)
     out = {k: result[k] for k in ("route", "questions", "conflicts", "message")}
     profile = result.get("profile")
     lang = "en" if getattr(profile, "language", None) == "en" else "vi"
-    answer = result.get("question") and answer_question(state["run_id"], result["question"], lang, client, usage)
-    if answer and out["route"] == "ask_user" and all(getattr(profile, f, None) is None for f in TRIP_FIELDS):
-        out.update(route="answered", questions=[], message=f"{answer}\n\n{INVITE[lang]}")  # → END, chờ tin nhắn sau
+    reply = uc01.REPLIES[result["chat"]][lang == "en"] if result.get("chat") else ""
+    if result.get("question"):
+        answer = answer_question(state["run_id"], result["question"], lang, client, usage)
+        reply = "\n\n".join(filter(None, (answer, reply)))
+    empty = all(getattr(profile, f, None) is None for f in TRIP_FIELDS) and not out["conflicts"]
+    if reply and out["route"] == "ask_user" and empty:
+        out.update(route="answered", questions=[], message=f"{reply}\n\n{INVITE[lang]}")  # → END, chờ tin nhắn sau
+    elif reply and out["route"] == "plan" and not result.get("trip_update", True):
+        out.update(route="answered", message=f"{reply}\n\n{KEPT[lang]}")
+    noted = NOTED[lang] + result["noted"] + "." if result.get("noted") else ""
     if out["route"] == "ask_user":
         asks = "\n".join(f"• {q['text']}" for q in out["questions"])
-        text = (f"{answer}\n\n" if answer else "") + f"{LEAD[lang]}\n{asks}"
-    else:
+        reasons = "\n".join(f"• {r}" for r in result.get("reasons", []))
+        text = "\n\n".join(filter(None, (reply, noted, reasons and f"{REASONS[lang]}\n{reasons}", f"{LEAD[lang]}\n{asks}")))  # fmt: skip
+    elif out["route"] == "answered":
         text = out["message"]
+    elif out["route"] == "plan":  # luôn lưu 1 câu trả lời: tin nhắn sau không bị gộp vào yêu cầu đã xử lý
+        text = "\n\n".join(filter(None, (reply, noted, READY[lang])))
+    else:
+        text = "\n\n".join(filter(None, (reply, out["message"])))
     if text:  # lưu câu agent nói để lượt intake sau có đủ ngữ cảnh hội thoại
         repo.add_message(state["trip_id"], state["user_id"], "assistant", text, run_id=state["run_id"])
     return {"intake": out}

@@ -8,6 +8,7 @@ from agent.db.init import init_db
 
 os.environ.setdefault("ALLOW_FICTIONAL_LOGIN", "1")  # test vào thẳng người dùng hư cấu qua POST /api/session
 os.environ.setdefault("REVIEW_AGENTS", "0")  # test API cũ dùng LLM giả của planner; UC-06 có test riêng (test_uc06_review)
+os.environ.setdefault("APP_TODAY", "2026-11-09")  # hồ sơ mẫu dùng ngày cố định 11–12/2026, không để test đỏ dần theo lịch thật
 
 
 @pytest.fixture

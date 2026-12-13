@@ -19,7 +19,7 @@ from pydantic import BaseModel, Field
 from agent.db import repo
 from agent.schemas import Child, Itinerary, TripProfile
 from agent.src.api import server
-from agent.src.api.server import app, current_user, own_trip, plan_trip
+from agent.src.api.server import app, check_upcoming, current_user, own_trip, plan_trip
 from agent.src.graph import app as graph
 from agent.src.graph.checkpoint import open_checkpointer
 from agent.src.nodes.verify import extract_regex, verify_and_fix, verify_itinerary
@@ -61,6 +61,7 @@ def poi_details() -> dict[str, list[dict]]:
 
 def _launch(profile: TripProfile, text: str, user_id: str):
     """Tạo chuyến rồi gọi đúng route lập lịch thật của P1, chạy nền để PWA mở SSE."""
+    check_upcoming(profile)
     trip_id = repo.create_trip(user_id)
     repo.add_message(trip_id, user_id, "user", text)
     repo.save_profile(trip_id, profile.model_copy(update={"route": "plan", "missing_info": []}))

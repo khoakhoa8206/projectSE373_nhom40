@@ -108,3 +108,42 @@ def test_new_chat_run_cancels_stale_pending_requests(db, monkeypatch):
     assert decisions[old["interrupt"]["approval_id"]] == "rejected"
     assert len(app.pending_approvals(trip_id)) == 1
     assert json.loads(repo.query("SELECT payload FROM approvals WHERE decision = 'pending'")[0]["payload"])["kind"] == "ask_user"
+
+
+def chat_turn(monkeypatch, **result):
+    """1 lượt intake_node với kết quả trích giả; trả (route, câu agent trả lời)."""
+    monkeypatch.setattr(app.uc01, "intake", lambda state, client, usage: {
+        "route": "ask_user", "questions": QUESTIONS, "conflicts": [], "message": "", "profile": TripProfile()} | result)
+    trip_id = repo.create_trip("u-ha")
+    run_id = repo.create_run("UC-01", trip_id, "u-ha")
+    out = app.intake_node({"trip_id": trip_id, "user_id": "u-ha", "run_id": run_id}, None, {})["intake"]
+    return out["route"], repo.query("SELECT content FROM messages WHERE trip_id = ?", (trip_id,))[0]["content"]
+
+
+def test_off_topic_is_declined_without_losing_the_trip(db, monkeypatch):
+    decline = app.uc01.REPLIES["off_topic"][0]
+    assert chat_turn(monkeypatch, chat="off_topic") == ("answered", f"{decline}\n\n{app.INVITE['vi']}")
+    # đang hỏi dở: từ chối rồi nhắc lại phần đã ghi và phần còn thiếu
+    route, text = chat_turn(monkeypatch, chat="off_topic", profile=TripProfile(adults=2), noted="2 người lớn")
+    assert route == "ask_user" and text.startswith(decline) and "Mình đã ghi: 2 người lớn." in text and "• Bạn khởi hành" in text
+    # hồ sơ đã đủ: không lập lịch lại chỉ vì 1 câu lạc đề
+    assert chat_turn(monkeypatch, chat="off_topic", route="plan", trip_update=False, profile=TripProfile(**PROFILE)) == (
+        "answered", f"{decline}\n\n{app.KEPT['vi']}")
+
+
+def test_reasons_are_shown_before_asking_again(db, monkeypatch):
+    route, text = chat_turn(monkeypatch, conflicts=["start_date: x"], reasons=["Ngày 01/02/2000 đã qua rồi"])
+    assert route == "ask_user" and "Mình chưa dùng được vì:\n• Ngày 01/02/2000 đã qua rồi" in text
+
+
+def test_past_dates_and_parallel_messages_are_rejected_by_api(db):
+    c = TestClient(server.app)
+    c.post("/api/session", json={"user_id": "u-ha"})
+    past = PROFILE | {"start_date": "2000-02-01", "end_date": "2000-02-04"}
+    assert c.post("/api/trips", json=past).status_code == 422
+    trip_id = repo.create_trip("u-ha")  # chuyến cũ lưu từ trước khi có chặn ở form
+    repo.save_profile(trip_id, TripProfile(**past))
+    assert c.post(f"/api/trips/{trip_id}/plan").status_code == 422
+    repo.create_run("UC-01", trip_id, "u-ha")  # agent đang chạy
+    assert c.post(f"/api/trips/{trip_id}/messages", json={"text": "thêm 1 bé"}).status_code == 409
+    assert repo.query("SELECT * FROM messages WHERE trip_id = ?", (trip_id,)) == []

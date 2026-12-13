@@ -11,7 +11,7 @@ compress(messages, budget_tokens, keep_last=6, summarize=..., profile=None, run_
   tokens_after, số tin trước/sau.
 llm_summarizer(): cách gọi LLM tóm tắt giống journal.py (agent_loop không tool, nộp theo schema, GENERATE_TURNS lượt).
 Ngưỡng mặc định CONTEXT_BUDGET_TOKENS = 500 token ước lượng (khoảng 1500 ký tự hội thoại): 30 case eval UC-01 có tối
-đa 2 lượt người dùng, lớn nhất 142 token kể cả khi trợ lý hỏi lại 3 câu dài nhất → không bị nén; 3 hội thoại 25 lượt
+đa 2 lượt người dùng, lớn nhất 140 token kể cả khi trợ lý hỏi lại 3 câu dài nhất → không bị nén; 3 hội thoại 25 lượt
 của evals/context: 523–712 token → có nén."""
 
 import json

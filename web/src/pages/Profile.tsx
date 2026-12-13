@@ -3,6 +3,7 @@ import { api, ApiError, watchRun, type ApprovalAnswer, type ApprovalCardProps, t
 import ApprovalAdapter from "../components/ApprovalAdapter";
 import { Icon, Plane } from "../icons";
 import { t } from "../i18n";
+import { MERGE_WAIT_MS, mergeQueue } from "../outbox";
 import { Skeleton, Ticker } from "../ui";
 import ItineraryPage from "./Itinerary";
 
@@ -40,6 +41,7 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
   const [pending, setPending] = useState<ApprovalRequest | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
+  const [queue, setQueue] = useState<string[]>([]); // ponytail: tin chờ gộp nằm trong RAM, đóng trang trong lúc chờ là mất
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<Failure | null>(null);
   const error = failure?.message ?? "";
@@ -50,9 +52,20 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
   const input = useRef<HTMLTextAreaElement>(null);
   // Câu hỏi ask_user được trả lời ngay trong ô chat (server coi tin nhắn là câu trả lời), không cần form riêng.
   const asking = pending?.kind === "ask_user";
-  const canSend = !busy && (!pending || asking) && (!activeRun || asking);
+  const canType = !pending || asking; // agent đang trả lời vẫn gõ tiếp được, tin vào hàng chờ
+  const canSend = !busy && canType && (!activeRun || asking);
 
-  useEffect(() => { logEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, busy]);
+  useEffect(() => { logEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages, busy, queue]);
+  useEffect(() => { // ngừng gõ MERGE_WAIT_MS mới gửi; gõ hoặc gửi thêm câu thì đếm lại
+    if (!queue.length || !canSend) return;
+    const timer = setTimeout(() => void flush(), MERGE_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [queue, text, canSend]);
+  useEffect(() => { // agent dừng ở bước duyệt: trả tin chưa gửi về ô nhập, không tự coi là ý kiến duyệt
+    if (canType || !queue.length) return;
+    setText((old) => [...queue, old].filter(Boolean).join("\n"));
+    setQueue([]);
+  }, [canType, queue]);
   useEffect(() => { // ô nhập tự cao theo nội dung, tối đa ~8 dòng
     const box = input.current;
     if (box) { box.style.height = "auto"; box.style.height = `${Math.min(box.scrollHeight, 200)}px`; }
@@ -91,6 +104,7 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
     if (!activeRun) return;
     setBusy(true);
     return watchRun(activeRun.id, {
+      onPlanning: () => void loadMessages(), // hiện ngay câu "đã ghi…, bắt đầu lập lịch", không đợi lập xong
       onInterrupt: (request) => {
         setPending(request);
         setBusy(false);
@@ -116,26 +130,33 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       : failure.message);
   }
 
-  async function send(event?: FormEvent, preset?: string) {
+  function send(event?: FormEvent, preset?: string) {
     event?.preventDefault();
     const content = (preset ?? text).trim();
-    if (!content || !canSend) return;
-    setBusy(true); setError(""); setFlying(true);
-    setMessages((old) => [...old, { role: "user", text: content }]);
+    if (!content || !canType) return;
+    setError(""); setFlying(true);
+    setQueue((old) => [...old, content]);
     setText("");
+  }
+
+  async function flush() {
+    const { text: content, count } = mergeQueue(queue);
+    setBusy(true);
+    setQueue((old) => old.slice(count));
+    setMessages((old) => [...old, { role: "user", text: content }]);
     try {
       const trip = tripId ?? (await api<{ trip_id: string }>("/trips", { json: {} })).trip_id;
       setTripId(trip);
       const result = await api<{ run_id: string }>(`/trips/${encodeURIComponent(trip)}/messages`, { json: { text: content } });
       setPending(null); setActiveRun({ id: result.run_id });
     } catch (cause) {
-      setBusy(false); setText(content); setMessages((old) => old.slice(0, -1)); showError(cause);
+      setBusy(false); setText((old) => [content, old].filter(Boolean).join("\n")); setMessages((old) => old.slice(0, -1)); showError(cause);
     }
   }
 
   function onKey(event: KeyboardEvent<HTMLTextAreaElement>) {
     // Enter gửi, Shift+Enter xuống dòng; bỏ qua khi đang gõ dấu tiếng Việt (IME chưa chốt chữ)
-    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) void send(event);
+    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) send(event);
   }
 
   const suggestions = [
@@ -166,10 +187,10 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       </header>
       <div role="log" aria-label={t("Hội thoại chuyến đi", "Trip chat")} aria-live="polite" className="chat-log">
         {loadingTrip && <Skeleton rows={3} />}
-        {!loadingTrip && messages.length === 0 && !busy && <div className="chat-empty">
+        {!loadingTrip && messages.length === 0 && !queue.length && !busy && <div className="chat-empty">
           <p>{t("Xin chào! Bạn muốn biết gì về Huế?", "Hi! What would you like to know about Hue?")}</p>
           <div className="chat-suggest">
-            {suggestions.map((s) => <button key={s} type="button" disabled={!canSend} onClick={() => void send(undefined, s)}>{s}</button>)}
+            {suggestions.map((s) => <button key={s} type="button" disabled={!canSend} onClick={() => send(undefined, s)}>{s}</button>)}
           </div>
         </div>}
         {messages.map((message, index) => <div key={index} className={`msg ${message.role}`}>
@@ -182,6 +203,9 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
             <Ticker lines={[t("Đang đọc câu hỏi…", "Reading your message…"), t("Đang tra tư liệu về Huế…", "Looking up Hue sources…"),
               t("Đang đối chiếu nguồn trích dẫn…", "Checking citations…"), t("Đang soạn câu trả lời…", "Writing the reply…")]} /></p>
         </div>}
+        {queue.map((message, index) => <div key={`q${index}`} className="msg user queued">
+          <p className="bubble"><span className="sr-only">{t("Bạn (chờ gửi): ", "You (waiting to send): ")}</span>{message}</p>
+        </div>)}
         <div ref={logEnd} />
       </div>
       {failure?.kind === "api_down" && <div className="error" role="alert">
@@ -200,14 +224,14 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       {pending && !asking && <ApprovalCard key={pending.approval_id} request={pending} busy={busy} onAnswer={resume} />}
       <form className="composer" onSubmit={send}>
         <label className="sr-only" htmlFor="chat-input">{t("Tin nhắn", "Message")}</label>
-        <textarea id="chat-input" ref={input} rows={1} maxLength={2000} value={text} disabled={!canSend}
+        <textarea id="chat-input" ref={input} rows={1} maxLength={2000} value={text} disabled={!canType}
           placeholder={asking ? t("Trả lời agent…", "Reply to the agent…") : t("Nhắn cho Cố Đô Guide…", "Message Co Do Guide…")}
           onChange={(event) => setText(event.target.value)} onKeyDown={onKey} />
-        <button type="submit" className="send" disabled={!canSend || !text.trim()} aria-label={t("Gửi", "Send")}>
+        <button type="submit" className="send" disabled={!canType || !text.trim()} aria-label={t("Gửi", "Send")}>
           <span className={flying ? "send-ico fly" : "send-ico"} onAnimationEnd={() => setFlying(false)}><Icon name="send" /></span>
         </button>
       </form>
-      <p className="muted tiny chat-hint">{t("Enter để gửi · Shift+Enter xuống dòng · Chỉ hỗ trợ Huế", "Enter to send · Shift+Enter for a new line · Hue only")}</p>
+      <p className="muted tiny chat-hint">{t("Enter để gửi · Shift+Enter xuống dòng · Nhắn liền mấy câu cũng được, mình đọc gộp · Chỉ hỗ trợ Huế", "Enter to send · Shift+Enter for a new line · Messages sent in a row are read together · Hue only")}</p>
     </section>
     {itinerary && <ItineraryPage itinerary={itinerary} claims={claims} />}
   </main>;

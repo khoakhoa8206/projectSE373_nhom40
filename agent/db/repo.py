@@ -6,7 +6,7 @@ import os
 import sqlite3
 import uuid
 from contextlib import closing
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from pydantic_core import to_jsonable_python
 
@@ -18,6 +18,11 @@ VN = timezone(timedelta(hours=7))  # Việt Nam không có giờ mùa hè
 
 def now():
     return datetime.now(VN).isoformat(timespec="seconds")
+
+
+def today():
+    """Ngày hôm nay theo giờ Việt Nam (máy chủ deploy chạy UTC). Test/eval ghim bằng APP_TODAY vì case dùng ngày cố định."""
+    return date.fromisoformat(os.environ["APP_TODAY"]) if os.environ.get("APP_TODAY") else datetime.now(VN).date()
 
 
 def new_id(prefix):

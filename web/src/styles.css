@@ -468,6 +468,7 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .msg.user { justify-content: flex-end; }
 .msg .bubble { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
 .msg.user .bubble { max-width: 78%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: var(--brand); color: #fff; }
+.msg.queued .bubble { opacity: .65; }
 .msg.assistant .bubble { max-width: calc(100% - 42px); padding: 4px 0; background: none; color: var(--ink); }
 .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--brand), var(--gold)); }
 /* Agent đang nghĩ: avatar "thở" + quầng sáng, máy bay nhỏ bay vòng quanh, dòng trạng thái đổi dần */

@@ -128,8 +128,12 @@ export function watchRun(runId: string, handlers: {
   onInterrupt: (request: ApprovalRequest) => void;
   onDone: (data: { message?: string; status?: string }) => void;
   onError: (message: string) => void;
+  onPlanning?: () => void; // hồ sơ đã đủ, agent bắt đầu lập lịch (1–2 phút)
 }): () => void {
   const source = new EventSource(`/api/runs/${encodeURIComponent(runId)}/stream`);
+  source.addEventListener("node_start", (event) => {
+    if (JSON.parse((event as MessageEvent).data).node === "load_profile") handlers.onPlanning?.();
+  });
   source.addEventListener("interrupt", (event) => {
     try {
       const request = JSON.parse((event as MessageEvent).data) as ApprovalRequest;

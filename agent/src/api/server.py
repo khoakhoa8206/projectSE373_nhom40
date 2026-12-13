@@ -269,9 +269,16 @@ def fictional_session(body: SessionIn, request: Request):
     return {"user_id": body.user_id}
 
 
+def check_upcoming(profile: TripProfile | None):
+    """Không lập lịch cho ngày đã qua. Chat tự hỏi lại ở intake; đây là chặn cho form và gọi API thẳng."""
+    if profile and any(day and day < repo.today() for day in (profile.start_date, profile.end_date)):
+        raise HTTPException(422, f"Ngày đi đã qua (hôm nay là {repo.today():%d/%m/%Y}), hãy chọn ngày từ hôm nay trở đi")
+
+
 @app.post("/api/trips")
 def create_trip(profile: TripProfile, user_id: str = Depends(current_user)):
     """Nhận form hồ sơ → tạo trip + trip_profiles v1 (route = plan)."""
+    check_upcoming(profile)
     trip_id = repo.create_trip(user_id)
     profile_id = repo.save_profile(trip_id, profile.model_copy(update={"route": "plan", "missing_info": []}))
     return {"trip_id": trip_id, "profile_id": profile_id}
@@ -283,6 +290,7 @@ def plan_trip(trip_id: str, background: bool = False, user_id: str = Depends(cur
     qua /resume. Mặc định đồng bộ (1–2 phút); `?background=true` trả ngay {run_id} để PWA mở
     GET /api/runs/{run_id}/stream. Lỗi → 500 kèm run_id để xem trace."""
     own_trip(trip_id, user_id)
+    check_upcoming(repo.latest_profile(trip_id)[1])
     repo.query("UPDATE trips SET status = 'planning', updated_at = ? WHERE trip_id = ?", (repo.now(), trip_id))
     if background:
         run_id = repo.create_run("UC-02", trip_id, user_id)
@@ -369,6 +377,8 @@ def post_message(trip_id: str, body: MessageIn, user_id: str = Depends(current_u
             raise HTTPException(409, "Câu hỏi vừa được trả lời ở nơi khác, hãy tải lại")
         start(graph.resume_claimed, run_id, trip_id, "approved", body.text)  # node ask_user lưu tin nhắn
     else:
+        if repo.query("SELECT 1 FROM runs WHERE trip_id = ? AND status = 'running'", (trip_id,)):
+            raise HTTPException(409, "Agent đang trả lời tin trước, chờ xong rồi gửi tiếp")  # lượt mới sẽ xoá checkpoint đang chạy
         repo.add_message(trip_id, user_id, "user", body.text)
         run_id = repo.create_run("UC-01", trip_id, user_id)
         start(graph.run_uc01, trip_id, user_id, run_id=run_id, review=REVIEW)
