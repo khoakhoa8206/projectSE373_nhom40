@@ -60,6 +60,9 @@ try:
         repo.query("""CREATE TABLE IF NOT EXISTS credentials (
             user_id TEXT PRIMARY KEY REFERENCES users(user_id) ON DELETE CASCADE,
             email TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL, created_at TEXT NOT NULL)""")
+        repo.query("""CREATE TABLE IF NOT EXISTS trip_memory_choice (  -- W12-P1-16: DB đang chạy trên Railway chưa có
+            trip_id TEXT PRIMARY KEY REFERENCES trips(trip_id) ON DELETE CASCADE,
+            memory_ids TEXT NOT NULL CHECK (json_valid(memory_ids)))""")
     # Nạp lại mỗi lần chạy: cả hai bước đều upsert, không đụng chuyến đi/tài khoản. Trước đây chỉ nạp khi DB chưa có,
     # nên máy đã từng chạy vẫn hiện bộ 30 địa điểm cũ sau khi pull dữ liệu mới.
     from scripts import load_destination

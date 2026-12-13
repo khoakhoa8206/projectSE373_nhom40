@@ -22,6 +22,7 @@ from agent.db import repo
 from agent.schemas import Itinerary, TripProfile, Violation
 from agent.src.graph.checkpoint import config, open_checkpointer
 from agent.src.graph.loop import AgentLoopLimitError, make_client, ms
+from agent.src.memory import store
 from agent.src.nodes import intake as uc01
 from agent.src.nodes import memory
 from agent.src.nodes.plan import plan
@@ -114,8 +115,11 @@ def load_profile(state):
     if profile is None or profile.route != "plan":
         raise ValueError("chuyến đi chưa có hồ sơ với route = plan")
     user_id = repo.query("SELECT user_id FROM trips WHERE trip_id = ?", (state["trip_id"],))[0]["user_id"]
+    used = memory.memory_context(user_id, state["run_id"], state["trip_id"])
+    if store.trip_choice(state["trip_id"]) is not None:  # người dùng tự tick trong chat: áp vào hồ sơ, không chỉ gợi ý
+        profile = memory.with_memory(profile, used)
     return {"profile_id": profile_id, "profile": profile, "round": 0, "violations": [], "history": [],
-            "user_id": user_id, "memory": memory.memory_context(user_id, state["run_id"])}  # fmt: skip
+            "user_id": user_id, "memory": used}  # fmt: skip
 
 
 def check(state):
@@ -292,6 +296,9 @@ KEPT = {"vi": "Hồ sơ chuyến đi của bạn vẫn giữ nguyên, muốn đ�
 LEAD = {"vi": "Để lên lịch trình, mình cần thêm:", "en": "To plan your trip I still need:"}
 READY = {"vi": "Đủ thông tin rồi, mình bắt đầu lập lịch trình.", "en": "That's everything I need. Planning your itinerary now."}
 NOTED = {"vi": "Mình đã ghi: ", "en": "Noted so far: "}
+# Chỉ nói số mục: giá trị (có thể nhạy cảm) không chép vào messages, người dùng xem tên mục ở ô "Bộ nhớ" trong chat
+REMEMBERED = {"vi": "Mình áp dụng {n} mục bộ nhớ bạn đã chọn cho chuyến này.",
+              "en": "I'm applying {n} saved preference(s) you picked for this trip."}
 REASONS = {"vi": "Mình chưa dùng được vì:", "en": "I can't use this yet because:"}
 
 
@@ -333,7 +340,9 @@ def intake_node(state, client, usage):
     elif out["route"] == "answered":
         text = out["message"]
     elif out["route"] == "plan":  # luôn lưu 1 câu trả lời: tin nhắn sau không bị gộp vào yêu cầu đã xử lý
-        text = "\n\n".join(filter(None, (reply, noted, READY[lang])))
+        picked = store.trip_choice(state["trip_id"]) and memory.items_for_trip(state["user_id"], state["trip_id"])
+        remembered = REMEMBERED[lang].format(n=len(picked)) if picked else ""
+        text = "\n\n".join(filter(None, (reply, noted, remembered, READY[lang])))
     else:
         text = "\n\n".join(filter(None, (reply, out["message"])))
     if text:  # lưu câu agent nói để lượt intake sau có đủ ngữ cảnh hội thoại

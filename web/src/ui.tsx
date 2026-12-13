@@ -29,6 +29,13 @@ const INTEREST: Record<string, [string, string]> = {
 /** Nhãn sở thích/nhịp độ; giá trị lạ (người dùng tự gõ) trả nguyên văn. */
 export const interest = (x: string) => (INTEREST[x] ? t(...INTEREST[x]) : x);
 
+const MEMORY_KIND: Record<string, [string, string]> = {
+  food_like: ["Món thích", "Favourite food"], food_dislike: ["Món không ăn", "Food to avoid"], allergy: ["Dị ứng", "Allergy"],
+  dietary: ["Chế độ ăn", "Diet"], pace: ["Nhịp đi", "Pace"], interest: ["Sở thích", "Interest"], visited_city: ["Đã đi", "Visited"], other: ["Khác", "Other"],
+};
+/** Nhãn loại mục bộ nhớ (UC-07). */
+export const memoryKind = (k: string) => (MEMORY_KIND[k] ? t(...MEMORY_KIND[k]) : k);
+
 const DAY: Record<string, [string, string]> = {
   Mo: ["T2", "Mon"], Tu: ["T3", "Tue"], We: ["T4", "Wed"], Th: ["T5", "Thu"], Fr: ["T6", "Fri"], Sa: ["T7", "Sat"], Su: ["CN", "Sun"],
 };

@@ -499,6 +499,15 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .composer .send:hover:not(:disabled) { background: var(--brand-dark); }
 .composer .send:disabled { background: var(--line); border-color: var(--line); color: var(--muted); opacity: 1; }
 .chat-hint { text-align: center; margin: 6px 0 10px; }
+.memory-pick { margin: 0 16px 8px; padding: 0 4px; font-size: .9rem; }
+.memory-pick summary { cursor: pointer; padding: 6px 0; }
+.memory-pick p { margin: 4px 0 8px; }
+.memory-chips { display: flex; flex-wrap: wrap; gap: 8px; max-height: 160px; overflow-y: auto; }
+.memory-chips label { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; }
+.memory-chips label:has(:checked) { border-color: var(--brand); }
+.memory-chips input { width: auto; margin: 0; }
+.memory-tools { display: flex; align-items: center; gap: 12px; }
+.memory-tools button { padding: 4px 10px; font-size: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 480px) { .chat-card { height: calc(100vh - 110px); } .msg.user .bubble { max-width: 88%; } .chat-log { padding: 14px; } }
 .approval { margin-top: 16px; }

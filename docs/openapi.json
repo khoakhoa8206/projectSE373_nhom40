@@ -1113,6 +1113,21 @@
             "maxLength": 2000,
             "minLength": 1,
             "title": "Text"
+          },
+          "memory_ids": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 200
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Memory Ids"
           }
         },
         "type": "object",

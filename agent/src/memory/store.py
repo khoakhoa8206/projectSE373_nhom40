@@ -7,6 +7,7 @@ Quy tắc (docs/uc-07.md):
 - Hết hạn (mặc định 180 ngày) thì không đọc ra nữa và bị xoá cứng; xoá do người dùng là xoá mềm.
 """
 
+import json
 import re
 from datetime import datetime, timedelta
 
@@ -102,6 +103,18 @@ def memory_read(user_id, kinds=None):
     rows = repo.query(f"SELECT {COLUMNS} FROM memory_items WHERE user_id = ? AND deleted_at IS NULL ORDER BY created_at DESC",
                       (user_id,))  # fmt: skip
     return [r for r in rows if kinds is None or r["kind"] in kinds]
+
+
+def choose_for_trip(trip_id, memory_ids):
+    """Người dùng tick mục nào trong chat thì chuyến này chỉ dùng mục đó; [] = không dùng bộ nhớ."""
+    repo.query("INSERT INTO trip_memory_choice (trip_id, memory_ids) VALUES (?, ?)"
+               " ON CONFLICT (trip_id) DO UPDATE SET memory_ids = excluded.memory_ids", (trip_id, json.dumps(memory_ids)))
+
+
+def trip_choice(trip_id):
+    """Các memory_id đã chọn cho chuyến, None nếu người dùng chưa chọn."""
+    rows = repo.query("SELECT memory_ids FROM trip_memory_choice WHERE trip_id = ?", (trip_id,))
+    return json.loads(rows[0]["memory_ids"]) if rows else None
 
 
 def memory_update(user_id, memory_id, value):

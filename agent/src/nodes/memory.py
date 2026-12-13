@@ -65,9 +65,31 @@ def save_selected(user_id, trip_id, items, response):
     return {"saved": saved, "skipped": skipped}
 
 
-def memory_context(user_id, run_id):
+def items_for_trip(user_id, trip_id):
+    """Mục dùng cho chuyến này: các mục người dùng tick trong chat, chưa chọn thì mọi mục. Lọc trên bộ nhớ của chính
+    user_id nên gửi memory_id của người khác, mục đã xoá hay hết hạn đều không có tác dụng."""
+    items, chosen = store.memory_read(user_id), store.trip_choice(trip_id)
+    return items if chosen is None else [m for m in items if m["memory_id"] in chosen]
+
+
+def with_memory(profile: TripProfile, items):
+    """Ghép mục người dùng đã tick vào hồ sơ để ảnh hưởng thật tới lọc điểm, nhịp đi, validator và reviewer, không chỉ
+    là gợi ý trong prompt. Điều người dùng nói trong chuyến này vẫn thắng: nhịp đi chỉ điền khi còn trống."""
+    def values(*kinds):
+        return [m["value"] for m in items if m["kind"] in kinds]
+
+    pace = next((v for v in values("pace") if v in ("relaxed", "moderate", "packed")), None)  # giá trị có thể đã bị sửa tay
+    rules = values("dietary", "allergy", "food_dislike", "other")
+    return profile.model_copy(update={
+        "interests": list(dict.fromkeys([*profile.interests, *values("interest")])),
+        "hard_constraints": list(dict.fromkeys([*profile.hard_constraints, *rules])),
+        "pace": profile.pace or pace,
+    })
+
+
+def memory_context(user_id, run_id, trip_id=None):
     """Bộ nhớ đưa vào plan của chuyến sau; trace chỉ ghi mục nào được dùng (id + loại), không ghi giá trị."""
-    items = store.memory_read(user_id)
+    items = items_for_trip(user_id, trip_id)
     repo.log_event(run_id, "load_profile", "tool_call", name="memory_read",
                    result={"used": [{"memory_id": m["memory_id"], "kind": m["kind"]} for m in items]})  # fmt: skip
     return [{"kind": m["kind"], "value": m["value"]} for m in items]

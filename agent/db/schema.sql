@@ -246,6 +246,12 @@ CREATE TABLE memory_items (
 );
 CREATE INDEX idx_memory_user ON memory_items(user_id, deleted_at);
 
+-- Mục bộ nhớ người dùng chọn dùng cho 1 chuyến (ô "Bộ nhớ" trong chat). Không có dòng = chưa chọn, dùng mọi mục như cũ.
+CREATE TABLE IF NOT EXISTS trip_memory_choice (
+    trip_id     TEXT PRIMARY KEY REFERENCES trips(trip_id) ON DELETE CASCADE,
+    memory_ids  TEXT NOT NULL CHECK (json_valid(memory_ids))   -- ["mem-..."]; [] = chuyến này không dùng bộ nhớ
+);
+
 -- ---------------------------------------------------------------------
 -- F. HỘI THOẠI & BƯỚC NGƯỜI DUYỆT  (owner: P1)  · Phase 1 (messages) / Phase 2 (approvals)
 -- ---------------------------------------------------------------------

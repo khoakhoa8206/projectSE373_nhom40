@@ -363,6 +363,8 @@ def _revise(trip_id, user_id, run_id, previous, note):
 
 class MessageIn(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
+    # UC-07: mục bộ nhớ dùng cho chuyến này; [] = không dùng, bỏ trống = giữ lựa chọn trước
+    memory_ids: list[str] | None = Field(None, max_length=200)
 
 
 @app.post("/api/trips/{trip_id}/messages")
@@ -370,6 +372,8 @@ def post_message(trip_id: str, body: MessageIn, user_id: str = Depends(current_u
     """UC-01 hội thoại, chạy nền: trả {run_id} ngay, theo dõi bằng GET /api/runs/{run_id}/stream.
     Đang có câu hỏi ask_user thì tin nhắn là câu trả lời (resume); không thì bắt đầu lượt UC-01 mới."""
     own_trip(trip_id, user_id)
+    if body.memory_ids is not None:
+        store.choose_for_trip(trip_id, body.memory_ids)
     asking = [p for p in graph.pending_approvals(trip_id) if p["kind"] == "ask_user"]
     if asking:
         run_id = graph.claim(trip_id, asking[0]["approval_id"], "approved", body.text)

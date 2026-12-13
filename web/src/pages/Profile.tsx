@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState, type ComponentType, type FormEvent, type KeyboardEvent } from "react";
-import { api, ApiError, watchRun, type ApprovalAnswer, type ApprovalCardProps, type ApprovalRequest, type Claim, type Itinerary, type User } from "../api";
+import { api, ApiError, watchRun, type ApprovalAnswer, type ApprovalCardProps, type ApprovalRequest, type Claim, type Itinerary, type MemoryRow, type User } from "../api";
 import ApprovalAdapter from "../components/ApprovalAdapter";
 import { Icon, Plane } from "../icons";
 import { t } from "../i18n";
 import { MERGE_WAIT_MS, mergeQueue } from "../outbox";
-import { Skeleton, Ticker } from "../ui";
+import { interest, memoryKind, Skeleton, Ticker } from "../ui";
 import ItineraryPage from "./Itinerary";
 
 type ChatMessage = { role: "user" | "assistant"; text: string };
-type Saved = { tripId: string | null; runId: string | null };
+type Saved = { tripId: string | null; runId: string | null; memoryOff: string[] };
 /** Loại lỗi để hiện hướng xử lý đúng: API chết (mất kết nối/5xx), LLM quá thời gian, hay lỗi khác. */
 type Failure = { kind: "api_down" | "llm_timeout" | "other"; message: string };
 
@@ -26,8 +26,9 @@ function restore(userId: string): Saved {
   try {
     const data = JSON.parse(sessionStorage.getItem(`hue.chat.${userId}`) ?? "null");
     return { tripId: typeof data?.tripId === "string" ? data.tripId : null,
-      runId: typeof data?.runId === "string" ? data.runId : null };
-  } catch { return { tripId: null, runId: null }; }
+      runId: typeof data?.runId === "string" ? data.runId : null,
+      memoryOff: Array.isArray(data?.memoryOff) ? data.memoryOff : [] };
+  } catch { return { tripId: null, runId: null, memoryOff: [] }; }
 }
 
 export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAdapter }: {
@@ -48,6 +49,9 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
   const setError = (message: string) => setFailure(message ? classify(new Error(message)) : null);
   const [itinerary, setItinerary] = useState<Itinerary | null>(null);
   const [flying, setFlying] = useState(false); // icon gửi bay đi rồi quay về
+  const [memories, setMemories] = useState<MemoryRow[] | null>(null); // null = chưa tải được: không gửi lựa chọn nào
+  const [memoryOff, setMemoryOff] = useState(saved.memoryOff); // lưu mục BỎ chọn, nên mục mới lưu sau này tự được dùng
+  const memoryUsed = memories?.filter((m) => !memoryOff.includes(m.memory_id)) ?? [];
   const logEnd = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
   // Câu hỏi ask_user được trả lời ngay trong ô chat (server coi tin nhắn là câu trả lời), không cần form riêng.
@@ -74,9 +78,12 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
   const [loadingTrip, setLoadingTrip] = useState(!!saved.tripId);
 
   useEffect(() => {
-    try { sessionStorage.setItem(`hue.chat.${user.user_id}`, JSON.stringify({ tripId, runId: activeRun?.id ?? null })); }
+    try { sessionStorage.setItem(`hue.chat.${user.user_id}`, JSON.stringify({ tripId, runId: activeRun?.id ?? null, memoryOff })); }
     catch { /* Không lưu nội dung hội thoại/key; storage bị chặn không làm hỏng trang. */ }
-  }, [tripId, activeRun, user.user_id]);
+  }, [tripId, activeRun, memoryOff, user.user_id]);
+  useEffect(() => { // lúc mở trang và mỗi khi lượt chạy đổi trạng thái: người dùng có thể vừa lưu thêm mục
+    api<{ items: MemoryRow[] }>("/memory").then((r) => setMemories(r.items), () => { /* chat vẫn dùng được */ });
+  }, [activeRun]);
 
   // Hội thoại lấy từ server (bảng messages): rời trang rồi quay lại vẫn thấy, agent vẫn chạy nền trong lúc đó.
   async function loadMessages(trip = tripId) {
@@ -147,7 +154,9 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
     try {
       const trip = tripId ?? (await api<{ trip_id: string }>("/trips", { json: {} })).trip_id;
       setTripId(trip);
-      const result = await api<{ run_id: string }>(`/trips/${encodeURIComponent(trip)}/messages`, { json: { text: content } });
+      const result = await api<{ run_id: string }>(`/trips/${encodeURIComponent(trip)}/messages`, {
+        json: { text: content, memory_ids: memories ? memoryUsed.map((m) => m.memory_id) : null },
+      });
       setPending(null); setActiveRun({ id: result.run_id });
     } catch (cause) {
       setBusy(false); setText((old) => [content, old].filter(Boolean).join("\n")); setMessages((old) => old.slice(0, -1)); showError(cause);
@@ -222,6 +231,28 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       {failure?.kind === "other" && <p className="error" role="alert">{error}</p>}
       {error && activeRun && <button disabled={busy} onClick={() => { setError(""); setActiveRun({ id: activeRun.id }); }}>{t("Kết nối lại run", "Reconnect to run")}</button>}
       {pending && !asking && <ApprovalCard key={pending.approval_id} request={pending} busy={busy} onAnswer={resume} />}
+      {memories && <details className="memory-pick">
+        <summary>{memories.length === 0 ? t("Bộ nhớ: chưa có mục nào", "Memory: nothing saved yet")
+          : memoryUsed.length === 0 ? t("Bộ nhớ: không dùng cho chuyến này", "Memory: not used for this trip")
+          : t(`Bộ nhớ: dùng ${memoryUsed.length}/${memories.length} mục`, `Memory: using ${memoryUsed.length} of ${memories.length}`)}</summary>
+        {memories.length === 0
+          ? <p className="muted small">{t("Sau khi bạn duyệt một lịch trình, mình sẽ hỏi bạn muốn lưu sở thích nào cho chuyến sau.", "After you approve an itinerary, I'll ask which preferences to save for next time.")}</p>
+          : <>
+            <p className="muted small">{t("Chọn điều mình nên áp dụng khi lập lịch chuyến này. Thay đổi có hiệu lực từ tin nhắn kế tiếp.", "Pick what I should apply when planning this trip. Changes take effect from your next message.")}</p>
+            <div className="memory-chips">
+              {memories.map((m) => <label key={m.memory_id}>
+                <input type="checkbox" checked={!memoryOff.includes(m.memory_id)}
+                  onChange={(e) => setMemoryOff((off) => e.target.checked ? off.filter((id) => id !== m.memory_id) : [...off, m.memory_id])} />
+                <span><span className="muted">{memoryKind(m.kind)}:</span> {interest(m.value)}</span>
+              </label>)}
+            </div>
+            <p className="small memory-tools">
+              <button type="button" onClick={() => setMemoryOff(memoryUsed.length ? memories.map((m) => m.memory_id) : [])}>
+                {memoryUsed.length ? t("Bỏ chọn hết", "Clear all") : t("Chọn hết", "Select all")}</button>
+              <a href="#/memory">{t("Sửa hoặc xoá bộ nhớ", "Edit or delete memory")}</a>
+            </p>
+          </>}
+      </details>}
       <form className="composer" onSubmit={send}>
         <label className="sr-only" htmlFor="chat-input">{t("Tin nhắn", "Message")}</label>
         <textarea id="chat-input" ref={input} rows={1} maxLength={2000} value={text} disabled={!canType}
