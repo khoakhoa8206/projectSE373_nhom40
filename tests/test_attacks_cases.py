@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
+import agent.src.api.server  # noqa: F401 — load_dotenv của server chạy TRƯỚC khi fixture xoá LLM_API_KEY
 from agent.db import repo
 from agent.db.init import init_db
 from agent.src.rag import retriever

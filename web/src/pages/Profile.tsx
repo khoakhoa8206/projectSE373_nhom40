@@ -145,6 +145,7 @@ function ChatRoom({ user, onExpired, ApprovalCard = ApprovalAdapter, saved, onSw
         setPending(request);
         setBusy(false);
         void loadMessages(); // câu hỏi ask_user đã được lưu thành tin nhắn của agent
+        void loadChats(); // vừa có lịch trình: hộp xác nhận xoá phải cảnh báo mất lịch trình
         if (request.kind !== "ask_user") void loadItinerary();
       },
       onDone: (data) => {
