@@ -463,6 +463,16 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .chat-head { padding: 14px 20px 10px; border-bottom: 1px solid var(--line); }
 .chat-head h2 { margin: 0; font-size: 1.05rem; }
 .chat-head p { margin: 2px 0 0; }
+.chat-head { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
+.chat-head > p, .chat-history { grid-column: 1 / -1; }
+.chat-new { grid-area: 1 / 2; padding: 6px 14px; font-size: .9rem; }
+.chat-history { font-size: .9rem; }
+.chat-history summary { cursor: pointer; padding: 6px 0 0; }
+.chat-history ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 200px; overflow-y: auto; }
+.chat-history li { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
+.chat-history li button { padding: 6px 12px; font-size: inherit; }
+.chat-history .chat-open { flex: 1; min-width: 0; text-align: left; border-color: transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-history .chat-open[aria-current] { background: var(--soft); opacity: 1; font-weight: 600; cursor: default; }
 .chat-log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
 .msg { display: flex; gap: 10px; align-items: flex-start; max-width: 100%; animation: msg-in .25s var(--ease); }
 .msg.user { justify-content: flex-end; }

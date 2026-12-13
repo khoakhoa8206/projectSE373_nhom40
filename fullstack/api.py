@@ -285,6 +285,25 @@ def activity(user_id: str = Depends(current_user)):
     )
 
 
+@app.get("/api/ui/chats")
+def my_chats(user_id: str = Depends(current_user)):
+    """Các hội thoại của người dùng (mới nhắn nhất trước), kể cả khi chưa đủ thông tin lập lịch. run_id: lượt đang chạy
+    hoặc đang chờ người dùng, để trang chat mở lại đúng câu hỏi / bước duyệt."""
+    return repo.query(
+        """SELECT t.trip_id, MAX(m.created_at) AS last_at,
+               (SELECT substr(content, 1, 120) FROM messages f WHERE f.trip_id = t.trip_id AND f.role = 'user'
+                ORDER BY f.created_at, f.rowid LIMIT 1) AS title,
+               EXISTS (SELECT 1 FROM itineraries i WHERE i.trip_id = t.trip_id) AS has_itinerary,
+               COALESCE((SELECT a.run_id FROM approvals a WHERE a.trip_id = t.trip_id AND a.decision = 'pending'
+                         ORDER BY a.created_at LIMIT 1),
+                        (SELECT r.run_id FROM runs r WHERE r.trip_id = t.trip_id AND r.uc IN ('UC-01', 'UC-02')
+                         AND r.status = 'running' ORDER BY r.started_at DESC, r.rowid DESC LIMIT 1)) AS run_id
+           FROM trips t JOIN messages m ON m.trip_id = t.trip_id AND m.role = 'user'
+           WHERE t.user_id = ? GROUP BY t.trip_id ORDER BY last_at DESC, t.rowid DESC""",
+        (user_id,),
+    )
+
+
 @app.get("/api/ui/trips/{trip_id}/messages")
 def trip_messages(trip_id: str, user_id: str = Depends(current_user)):
     """Hội thoại UC-01 của chuyến: trang chat mở lại vẫn thấy, không lưu nội dung trong trình duyệt."""
@@ -317,6 +336,8 @@ def trip_detail(trip_id: str, user_id: str = Depends(current_user)):
 @app.delete("/api/ui/trips/{trip_id}")
 def delete_trip(trip_id: str, user_id: str = Depends(current_user)):
     own_trip(trip_id, user_id)
+    if repo.query("SELECT 1 FROM runs WHERE trip_id = ? AND status = 'running'", (trip_id,)):
+        raise HTTPException(409, "Agent đang chạy cho chuyến này, chờ xong rồi xoá")  # xoá giữa chừng thì lượt chạy không đóng được
     repo.query("DELETE FROM claims WHERE run_id IN (SELECT run_id FROM runs WHERE trip_id = ?)", (trip_id,))
     repo.query("DELETE FROM trips WHERE trip_id = ?", (trip_id,))
     with open_checkpointer() as saver:

@@ -74,6 +74,29 @@ def test_form_goes_through_real_graph_and_is_private(client):
     assert not repo.query("SELECT 1 FROM trips WHERE trip_id = ?", (trip,))
 
 
+def test_chats_list_reopen_and_delete(client):
+    """Nhiều hội thoại song song: chưa có hồ sơ vẫn thấy trong danh sách, xoá được, đang chạy thì chặn xoá."""
+    login(client, "u-ha")
+    old, new = repo.create_trip("u-ha"), repo.create_trip("u-ha")
+    repo.create_trip("u-ha")  # chưa nhắn gì: không phải hội thoại
+    for trip, text in ((old, "Đi Huế mùa nào đẹp?"), (old, "Còn tháng 3?"), (new, "Bún bò Huế có gì đặc biệt?")):
+        repo.add_message(trip, "u-ha", "user", text)
+    run = repo.create_run("UC-01", old, "u-ha")
+    chats = {c["trip_id"]: c for c in client.get("/api/ui/chats").json()}
+    assert set(chats) == {old, new}
+    assert chats[old]["title"] == "Đi Huế mùa nào đẹp?" and chats[old]["run_id"] == run
+    assert chats[new]["run_id"] is None and not chats[new]["has_itinerary"]
+
+    assert client.delete(f"/api/ui/trips/{old}").status_code == 409
+    repo.finish_run(run, "succeeded", 0, 0, 0, 0)
+    login(client, "u-emma")
+    assert client.get("/api/ui/chats").json() == [] and client.delete(f"/api/ui/trips/{old}").status_code == 404
+    login(client, "u-ha")
+    assert client.delete(f"/api/ui/trips/{old}").status_code == 200
+    assert [c["trip_id"] for c in client.get("/api/ui/chats").json()] == [new]
+    assert not repo.query("SELECT 1 FROM messages WHERE trip_id = ?", (old,))
+
+
 def test_text_entry_never_guesses(client):
     login(client, "u-minh")
     missing = client.post("/api/ui/start-text", json={"text": "Cuối tháng 11 đi Huế"})

@@ -8,6 +8,7 @@ import { interest, memoryKind, Skeleton, Ticker } from "../ui";
 import ItineraryPage from "./Itinerary";
 
 type ChatMessage = { role: "user" | "assistant"; text: string };
+type Chat = { trip_id: string; last_at: string; title: string; has_itinerary: number; run_id: string | null };
 type Saved = { tripId: string | null; runId: string | null; memoryOff: string[] };
 /** Loại lỗi để hiện hướng xử lý đúng: API chết (mất kết nối/5xx), LLM quá thời gian, hay lỗi khác. */
 type Failure = { kind: "api_down" | "llm_timeout" | "other"; message: string };
@@ -31,14 +32,21 @@ function restore(userId: string): Saved {
   } catch { return { tripId: null, runId: null, memoryOff: [] }; }
 }
 
-export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAdapter }: {
-  user: User;
-  onExpired: () => void;
-  ApprovalCard?: ComponentType<ApprovalCardProps>;
+type Props = { user: User; onExpired: () => void; ApprovalCard?: ComponentType<ApprovalCardProps> };
+
+/** Đổi hội thoại = dựng lại ChatRoom bằng key mới: tin nhắn, câu hỏi đang chờ, stream của hội thoại cũ không lẫn sang. */
+export default function ProfilePage(props: Props) {
+  const [room, setRoom] = useState(() => ({ key: 0, saved: restore(props.user.user_id) }));
+  return <ChatRoom key={room.key} {...props} saved={room.saved} onSwitch={(saved) => setRoom((old) => ({ key: old.key + 1, saved }))} />;
+}
+
+function ChatRoom({ user, onExpired, ApprovalCard = ApprovalAdapter, saved, onSwitch }: Props & {
+  saved: Saved;
+  onSwitch: (next: Saved) => void;
 }) {
-  const [saved] = useState(() => restore(user.user_id));
   const [tripId, setTripId] = useState<string | null>(saved.tripId);
   const [activeRun, setActiveRun] = useState<{ id: string } | null>(saved.runId ? { id: saved.runId } : null);
+  const [chats, setChats] = useState<Chat[]>([]);
   const [pending, setPending] = useState<ApprovalRequest | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [text, setText] = useState("");
@@ -83,7 +91,27 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
   }, [tripId, activeRun, memoryOff, user.user_id]);
   useEffect(() => { // lúc mở trang và mỗi khi lượt chạy đổi trạng thái: người dùng có thể vừa lưu thêm mục
     api<{ items: MemoryRow[] }>("/memory").then((r) => setMemories(r.items), () => { /* chat vẫn dùng được */ });
+    void loadChats();
   }, [activeRun]);
+
+  async function loadChats() {
+    try { setChats(await api<Chat[]>("/ui/chats")); } catch { /* chat vẫn dùng được */ }
+  }
+  function open(chat: Chat | null) { // null = cuộc trò chuyện mới; agent của hội thoại cũ vẫn chạy nền ở server
+    if (queue.length && !confirm(t("Tin nhắn đang chờ gửi sẽ bị bỏ. Chuyển hội thoại?", "Messages waiting to be sent will be dropped. Switch chats?"))) return;
+    onSwitch({ tripId: chat?.trip_id ?? null, runId: chat?.run_id ?? null, memoryOff });
+  }
+  async function remove(chat: Chat) {
+    if (!confirm(chat.has_itinerary
+      ? t(`Xoá hội thoại "${chat.title}"? Lịch trình và nhật ký của chuyến này cũng bị xoá, không khôi phục được.`,
+        `Delete the chat "${chat.title}"? Its itinerary and journal are deleted too and cannot be recovered.`)
+      : t(`Xoá hội thoại "${chat.title}"? Không khôi phục được.`, `Delete the chat "${chat.title}"? This cannot be undone.`))) return;
+    setError("");
+    try { await api(`/ui/trips/${encodeURIComponent(chat.trip_id)}`, { method: "DELETE" }); }
+    catch (cause) { if ((cause as ApiError).status !== 404) { showError(cause); return; } } // 404: đã xoá ở tab khác
+    if (chat.trip_id === tripId) onSwitch({ tripId: null, runId: null, memoryOff });
+    else void loadChats();
+  }
 
   // Hội thoại lấy từ server (bảng messages): rời trang rồi quay lại vẫn thấy, agent vẫn chạy nền trong lúc đó.
   async function loadMessages(trip = tripId) {
@@ -92,11 +120,12 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       const rows = await api<{ role: ChatMessage["role"]; content: string }[]>(`/ui/trips/${encodeURIComponent(trip)}/messages`);
       setMessages(rows.map((r) => ({ role: r.role, text: r.content })));
     } catch (cause) {
+      if ((cause as ApiError).status === 404) { onSwitch({ tripId: null, runId: null, memoryOff }); return; } // chuyến đã bị xoá ở trang khác
       if ((cause as ApiError).status === 0 || (cause as ApiError).status >= 500) setFailure(classify(cause));
       /* lỗi khác: giữ nội dung đang hiện */
     } finally { setLoadingTrip(false); }
   }
-  useEffect(() => { void loadMessages(); }, []);
+  useEffect(() => { void loadMessages(); void loadItinerary(); }, []);
 
   async function loadItinerary() {
     if (!tripId) return;
@@ -120,7 +149,9 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
       },
       onDone: (data) => {
         setBusy(false);
-        setActiveRun(null);
+        setActiveRun(null); // lượt lỗi cũng đã kết thúc: phải nhắn tiếp được
+        if (data.status === "failed") setFailure(classify(new Error(t(`Agent gặp lỗi, bạn nhắn lại giúp mình nhé. Chi tiết: ${data.message ?? "không rõ"}`,
+          `The agent hit an error, please send your message again. Details: ${data.message ?? "unknown"}`))));
         void loadMessages();
         void loadItinerary();
       },
@@ -193,6 +224,19 @@ export default function ProfilePage({ user, onExpired, ApprovalCard = ApprovalAd
         <h2>{t("Cố Đô Guide", "Co Do Guide")}</h2>
         <p className="muted tiny">{t("Hỏi gì về Huế cũng được, hoặc kể chuyến đi để mình lên lịch. Câu trả lời có trích nguồn.",
           "Ask anything about Hue, or describe your trip and I'll plan it. Answers cite their sources.")}</p>
+        <button type="button" className="chat-new" disabled={!tripId && !messages.length} onClick={() => open(null)}>{t("Cuộc trò chuyện mới", "New chat")}</button>
+        {chats.length > 0 && <details className="chat-history">
+          <summary>{t(`Hội thoại đã lưu (${chats.length})`, `Saved chats (${chats.length})`)}</summary>
+          <ul>
+            {chats.map((chat) => <li key={chat.trip_id}>
+              <button type="button" className="chat-open" title={chat.title} aria-current={chat.trip_id === tripId ? "true" : undefined}
+                disabled={chat.trip_id === tripId} onClick={() => open(chat)}>{chat.title}</button>
+              <span className="muted tiny">{new Date(chat.last_at).toLocaleDateString("vi-VN")}</span>
+              <button type="button" className="ghost" aria-label={t(`Xoá hội thoại: ${chat.title}`, `Delete chat: ${chat.title}`)}
+                onClick={() => void remove(chat)}>{t("Xoá", "Delete")}</button>
+            </li>)}
+          </ul>
+        </details>}
       </header>
       <div role="log" aria-label={t("Hội thoại chuyến đi", "Trip chat")} aria-live="polite" className="chat-log">
         {loadingTrip && <Skeleton rows={3} />}

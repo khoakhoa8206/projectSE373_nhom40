@@ -131,6 +131,7 @@ export function watchRun(runId: string, handlers: {
   onPlanning?: () => void; // hồ sơ đã đủ, agent bắt đầu lập lịch (1–2 phút)
 }): () => void {
   const source = new EventSource(`/api/runs/${encodeURIComponent(runId)}/stream`);
+  let stepError: string | undefined; // lỗi 1 bước do server gửi: chưa phải kết thúc, luôn còn `done` theo sau
   source.addEventListener("node_start", (event) => {
     if (JSON.parse((event as MessageEvent).data).node === "load_profile") handlers.onPlanning?.();
   });
@@ -156,19 +157,20 @@ export function watchRun(runId: string, handlers: {
   });
   source.addEventListener("done", (event) => {
     try {
-      handlers.onDone(JSON.parse((event as MessageEvent).data));
+      handlers.onDone({ message: stepError, ...JSON.parse((event as MessageEvent).data) });
     } catch {
       handlers.onError("Không đọc được trạng thái kết thúc.");
     }
     source.close();
   });
   source.addEventListener("error", (event) => {
-    let message = "Mất kết nối SSE. Chưa thể xác nhận run đã xong; hãy kết nối lại, không gửi lại yêu cầu lập lịch.";
-    if (event instanceof MessageEvent) {
-      try { message = JSON.parse(event.data).message ?? message; } catch { /* giữ lỗi mạng */ }
+    const data = (event as MessageEvent).data; // có data = sự kiện `error` trong trace; không có = trình duyệt báo mất mạng
+    if (data) {
+      try { stepError = JSON.parse(data).error ?? stepError; } catch { /* chờ `done` */ }
+      return;
     }
     source.close();
-    handlers.onError(message);
+    handlers.onError("Mất kết nối SSE. Chưa thể xác nhận run đã xong; hãy kết nối lại, không gửi lại yêu cầu lập lịch.");
   });
   return () => source.close();
 }
