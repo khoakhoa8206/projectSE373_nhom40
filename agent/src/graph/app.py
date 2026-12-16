@@ -64,6 +64,7 @@ class State(TypedDict, total=False):
     review_round: int  # số vòng review đã chạy (≤ 2)
     review_findings: list[dict]  # findings medium/high của vòng review gần nhất, planner sửa theo
     review_again: bool
+    lang: str  # UC-01: ngôn ngữ giao diện khi gửi tin nhắn, ghi đè profile.language
 
 
 def default_tools():
@@ -476,11 +477,11 @@ def run_uc02(trip_id, user_id, eval_case_id=None, client=None, tools=None, run_i
     return summarize(run_id, *drive("UC-02", run_id, trip_id, state, client, tools))
 
 
-def run_uc01(trip_id, user_id, client=None, tools=None, run_id=None, review=False):
+def run_uc01(trip_id, user_id, client=None, tools=None, run_id=None, review=False, lang=None):
     """Lượt hội thoại UC-01 (tin nhắn đã lưu trong messages): intake → hỏi lại → lập lịch → duyệt → lưu bộ nhớ."""
     run_id = run_id or repo.create_run("UC-01", trip_id, user_id)
     state = {"run_id": run_id, "trip_id": trip_id, "user_id": user_id, "itinerary_id": repo.new_id("it"), "approval": True,
-             "review": review}  # fmt: skip
+             "review": review, "lang": lang}  # fmt: skip
     return summarize(run_id, *drive("UC-01", run_id, trip_id, state, client, tools))
 
 

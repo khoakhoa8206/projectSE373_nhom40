@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ComponentType, type FormEvent, type K
 import { api, ApiError, watchRun, type ApprovalAnswer, type ApprovalCardProps, type ApprovalRequest, type Claim, type Itinerary, type MemoryRow, type User } from "../api";
 import ApprovalAdapter from "../components/ApprovalAdapter";
 import { Icon, Plane } from "../icons";
-import { t } from "../i18n";
+import { getLang, t } from "../i18n";
 import { MERGE_WAIT_MS, mergeQueue } from "../outbox";
 import { interest, memoryKind, Skeleton, Ticker } from "../ui";
 import ItineraryPage from "./Itinerary";
@@ -187,7 +187,7 @@ function ChatRoom({ user, onExpired, ApprovalCard = ApprovalAdapter, saved, onSw
       const trip = tripId ?? (await api<{ trip_id: string }>("/trips", { json: {} })).trip_id;
       setTripId(trip);
       const result = await api<{ run_id: string }>(`/trips/${encodeURIComponent(trip)}/messages`, {
-        json: { text: content, memory_ids: memories ? memoryUsed.map((m) => m.memory_id) : null },
+        json: { text: content, memory_ids: memories ? memoryUsed.map((m) => m.memory_id) : null, lang: getLang() },
       });
       setPending(null); setActiveRun({ id: result.run_id });
     } catch (cause) {

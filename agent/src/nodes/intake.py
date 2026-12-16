@@ -201,7 +201,7 @@ def route_intake(result: IntakeResult) -> dict:
             "reasons": [readable(c, bool(language)) for c in result.conflicts], **extra}
 
 
-def extract_intake(messages, client, run_id, usage) -> dict:
+def extract_intake(messages, client, run_id, usage, lang=None) -> dict:
     """Một lần đầu + tối đa hai lần sửa schema; input chỉ là hội thoại, không nhận gold/eval."""
     skill = f"{load_skill('trip-intake', run_id, 'intake')}\n\n{clock()}"
     try:
@@ -209,6 +209,8 @@ def extract_intake(messages, client, run_id, usage) -> dict:
                             run_id, "intake", usage, max_turns=3)
     except AgentLoopLimitError as error:
         raise ValueError("UC-01: schema vẫn sai sau 3 lượt (tối đa 2 lần sửa); không lập lịch.") from error
+    if lang:  # ngôn ngữ giao diện người dùng đang chọn thắng ngôn ngữ LLM đoán từ tin nhắn
+        result.profile.language = lang
     return route_intake(result)
 
 
@@ -227,7 +229,7 @@ def intake(state, client, usage) -> dict:
     _, current = repo.latest_profile(state["trip_id"])  # ràng buộc đã chốt: chép nguyên vào tin tóm tắt nếu phải nén
     messages = compress(messages, context_budget(), summarize=llm_summarizer(client, state["run_id"], usage),
                         profile=current.model_dump(mode="json") if current else None, run_id=state["run_id"])
-    result = extract_intake(messages, client, state["run_id"], usage)
+    result = extract_intake(messages, client, state["run_id"], usage, state.get("lang"))
     repo.log_event(state["run_id"], "intake", "guardrail", name="intake_result",
                    result={**result, "profile": result["profile"].model_dump(mode="json")})
     if result["route"] == "plan" and result["trip_update"]:  # chỉ hỏi thêm/tán gẫu thì hồ sơ cũ giữ nguyên

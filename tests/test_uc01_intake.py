@@ -64,6 +64,11 @@ def test_missing_information_is_asked_not_invented(run, changes, field):
     assert not repo.query("SELECT * FROM trip_profiles")
 
 
+def test_ui_language_overrides_guessed_language(run):
+    result = extract_intake([], IntakeLLM([payload(language="vi")]), run["run_id"], usage(), lang="en")
+    assert result["profile"].language == "en"
+
+
 @pytest.mark.parametrize("changes,field", [
     ({"end_date": "2026-11-26"}, "end_date"), ({"end_date": "2026-12-05"}, "end_date"),
     ({"children": [{"age": 18}]}, "children"), ({"budget_total_vnd": 0}, "budget_total_vnd"),

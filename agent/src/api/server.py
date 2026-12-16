@@ -365,6 +365,7 @@ class MessageIn(BaseModel):
     text: str = Field(min_length=1, max_length=2000)
     # UC-07: mục bộ nhớ dùng cho chuyến này; [] = không dùng, bỏ trống = giữ lựa chọn trước
     memory_ids: list[str] | None = Field(None, max_length=200)
+    lang: Literal["vi", "en"] | None = None  # ngôn ngữ giao diện: lịch trình viết theo ngôn ngữ này
 
 
 @app.post("/api/trips/{trip_id}/messages")
@@ -385,7 +386,7 @@ def post_message(trip_id: str, body: MessageIn, user_id: str = Depends(current_u
             raise HTTPException(409, "Agent đang trả lời tin trước, chờ xong rồi gửi tiếp")  # lượt mới sẽ xoá checkpoint đang chạy
         repo.add_message(trip_id, user_id, "user", body.text)
         run_id = repo.create_run("UC-01", trip_id, user_id)
-        start(graph.run_uc01, trip_id, user_id, run_id=run_id, review=REVIEW)
+        start(graph.run_uc01, trip_id, user_id, run_id=run_id, review=REVIEW, lang=body.lang)
     return {"run_id": run_id, "status": "running"}
 
 
