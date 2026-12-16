@@ -57,7 +57,19 @@ slot cũ: sửa đúng slot được nêu theo suggestion nếu dữ liệu cho 
 trong note. Finding an toàn (vùng hạn chế, thời tiết, trẻ em) luôn ưu tiên hơn sở thích.
 12. note viết cho du khách, tối đa 2 câu: vì sao chọn điểm và điều cần lưu ý (trẻ nhỏ, đi bộ, mưa, dữ liệu nào còn thiếu).
 Không chép lại giờ mở cửa, giá, số phút di chuyển, số mm mưa: giao diện đã hiện các số đó kèm nguồn. Không nhắc tên trường,
-tên tool hay chữ "OSM", "null"."""
+tên tool hay chữ "OSM", "null".
+13. activity và note viết bằng ngôn ngữ profile.language (en → tiếng Anh, vi → tiếng Việt), kể cả ở vòng sửa khi
+previous_itinerary/user_feedback viết bằng ngôn ngữ khác."""
+
+# Ghi chú do code gắn thêm vào slot, theo profile.language
+NOTES = {
+    "no_travel": {"vi": "chưa có thời gian di chuyển; cần đổi/giảm điểm, không tự ước tính",
+                  "en": "no verified travel time; change or drop a stop, do not estimate"},
+    "no_forecast": {"vi": "không có dự báo: chưa thể xác nhận điều kiện thời tiết",
+                    "en": "no forecast: weather conditions cannot be confirmed"},
+    "no_price": {"vi": "chưa có giá: chưa thể xác nhận toàn bộ ngân sách",
+                 "en": "no price: the full budget cannot be confirmed"},
+}
 
 
 def previous_facts(state, by_name):
@@ -166,7 +178,7 @@ def prepare_context(state, tools):
     return context
 
 
-def fill_facts(slots, people, facts):
+def fill_facts(slots, people, facts, lang="vi"):
     """Điền số liệu từ dữ liệu thay vì tin LLM chép/nhân: giá × số người, hours_status, travel chặng cùng ngày.
     slots đã sắp theo (ngày, giờ). POI không có trong dữ liệu giữ nguyên để fabrication/finalize xử lý."""
     travel = {(r["from_poi_id"], r["to_poi_id"]): r["minutes"] for r in facts["matrix"] if r["mode"] == "drive"}
@@ -182,7 +194,7 @@ def fill_facts(slots, people, facts):
             prev = last.get(s.day_index)
             s.travel_minutes_from_prev = None if prev is None else travel.get((prev, s.poi_id))
             if prev is not None and (prev, s.poi_id) not in travel:
-                warning = "chưa có thời gian di chuyển; cần đổi/giảm điểm, không tự ước tính"
+                warning = NOTES["no_travel"][lang]
                 s.note = "; ".join(filter(None, (s.note, warning)))
             last[s.day_index] = s.poi_id
         changed += before != (s.cost_vnd, s.cost_source, s.hours_status, s.travel_minutes_from_prev)
@@ -211,16 +223,17 @@ def plan(state, client, tools, usage):
 
     # slot_id do code gán theo thứ tự trong ngày: '<itinerary_id>:d1-s2'
     slots = sorted(draft.slots, key=lambda s: (s.day_index, s.start_time))
-    changed = fill_facts(slots, context["party_size"], repo.destination_facts())
+    lang = state["profile"].language
+    changed = fill_facts(slots, context["party_size"], repo.destination_facts(), lang)
     repo.log_event(state["run_id"], "plan", "guardrail", name="fill_facts", result={"round": round_, "changed_slots": changed})
     no_forecast = {f.get("forecast_date", f.get("date")) for f in context["forecasts"]
                    if f.get("status") in ("no_forecast", "anomalous")}
     for slot in slots:
         notes = [slot.note] if slot.note else []
         if slot.slot_date.isoformat() in no_forecast:
-            notes.append("không có dự báo: chưa thể xác nhận điều kiện thời tiết")
+            notes.append(NOTES["no_forecast"][lang])
         if slot.poi_id and slot.cost_vnd is None:
-            notes.append("chưa có giá: chưa thể xác nhận toàn bộ ngân sách")
+            notes.append(NOTES["no_price"][lang])
         slot.note = "; ".join(notes) or None
     for day, group in groupby(slots, key=lambda s: s.day_index):
         for i, s in enumerate(group, 1):

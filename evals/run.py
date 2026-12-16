@@ -133,6 +133,7 @@ def plugins():
 
 def main():
     load_dotenv()
+    os.environ.setdefault("APP_TODAY", "2026-11-09")  # gold dùng ngày cố định 11/2026 trở đi; intake từ chối ngày đã qua
     ap = argparse.ArgumentParser()
     ap.add_argument("--uc", action="append", default=[], help="vd UC-02; lặp lại để chạy nhiều UC")
     ap.add_argument("--all", action="store_true", help="chạy mọi UC đã có plug-in trong evals/")

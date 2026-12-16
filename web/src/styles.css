@@ -269,6 +269,7 @@ main > * { animation: page-in .35s var(--ease) both; }
 .crumbs { font-size: .88rem; color: var(--muted); }
 .poi-photo { aspect-ratio: 21 / 9; border-radius: 16px; overflow: hidden; background: var(--soft); margin-top: 12px; }
 .poi-photo img { width: 100%; height: 100%; object-fit: cover; }
+.poi-photo img.small { object-fit: contain; }
 .credit { margin-top: 6px; }
 .narrate-photo { margin: 4px 0 8px; }
 .narrate-photo img, .narrate-photo .no-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; display: block; }
@@ -462,11 +463,22 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .chat-head { padding: 14px 20px 10px; border-bottom: 1px solid var(--line); }
 .chat-head h2 { margin: 0; font-size: 1.05rem; }
 .chat-head p { margin: 2px 0 0; }
+.chat-head { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: center; }
+.chat-head > p, .chat-history { grid-column: 1 / -1; }
+.chat-new { grid-area: 1 / 2; padding: 6px 14px; font-size: .9rem; }
+.chat-history { font-size: .9rem; }
+.chat-history summary { cursor: pointer; padding: 6px 0 0; }
+.chat-history ul { list-style: none; margin: 6px 0 0; padding: 0; max-height: 200px; overflow-y: auto; }
+.chat-history li { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
+.chat-history li button { padding: 6px 12px; font-size: inherit; }
+.chat-history .chat-open { flex: 1; min-width: 0; text-align: left; border-color: transparent; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat-history .chat-open[aria-current] { background: var(--soft); opacity: 1; font-weight: 600; cursor: default; }
 .chat-log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
 .msg { display: flex; gap: 10px; align-items: flex-start; max-width: 100%; animation: msg-in .25s var(--ease); }
 .msg.user { justify-content: flex-end; }
 .msg .bubble { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
 .msg.user .bubble { max-width: 78%; padding: 10px 14px; border-radius: 18px 18px 4px 18px; background: var(--brand); color: #fff; }
+.msg.queued .bubble { opacity: .65; }
 .msg.assistant .bubble { max-width: calc(100% - 42px); padding: 4px 0; background: none; color: var(--ink); }
 .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: .7rem; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--brand), var(--gold)); }
 /* Agent đang nghĩ: avatar "thở" + quầng sáng, máy bay nhỏ bay vòng quanh, dòng trạng thái đổi dần */
@@ -497,6 +509,15 @@ textarea { width: 100%; min-height: 88px; padding: 10px; font: inherit; border: 
 .composer .send:hover:not(:disabled) { background: var(--brand-dark); }
 .composer .send:disabled { background: var(--line); border-color: var(--line); color: var(--muted); opacity: 1; }
 .chat-hint { text-align: center; margin: 6px 0 10px; }
+.memory-pick { margin: 0 16px 8px; padding: 0 4px; font-size: .9rem; }
+.memory-pick summary { cursor: pointer; padding: 6px 0; }
+.memory-pick p { margin: 4px 0 8px; }
+.memory-chips { display: flex; flex-wrap: wrap; gap: 8px; max-height: 160px; overflow-y: auto; }
+.memory-chips label { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); cursor: pointer; }
+.memory-chips label:has(:checked) { border-color: var(--brand); }
+.memory-chips input { width: auto; margin: 0; }
+.memory-tools { display: flex; align-items: center; gap: 12px; }
+.memory-tools button { padding: 4px 10px; font-size: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 @media (max-width: 480px) { .chat-card { height: calc(100vh - 110px); } .msg.user .bubble { max-width: 88%; } .chat-log { padding: 14px; } }
 .approval { margin-top: 16px; }

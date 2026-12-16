@@ -77,9 +77,23 @@ test("Mất SSE không coi run đã hoàn thành; cleanup đóng source", () => 
   try {
     const close = watchRun("mock", { onInterrupt: () => assert.fail(), onDone: () => assert.fail(),
       onError: (message) => errors.push(message) });
-    FakeSource.last.emit("error", {});
+    FakeSource.last.emit("error"); // trình duyệt báo mất mạng: không có data
     assert.equal(errors.length, 1);
     assert.ok(FakeSource.last.closed);
     close();
+  } finally { globalThis.EventSource = original; }
+});
+
+test("Lỗi 1 bước chưa phải kết thúc: chờ done rồi mới báo, không nhầm là mất mạng", () => {
+  const original = globalThis.EventSource;
+  globalThis.EventSource = FakeSource;
+  const done = [];
+  try {
+    watchRun("mock", { onInterrupt: () => assert.fail(), onDone: (data) => done.push(data), onError: () => assert.fail() });
+    FakeSource.last.emit("error", { kind: "error", error: "ReadTimeout: LLM" });
+    assert.ok(!FakeSource.last.closed && done.length === 0);
+    FakeSource.last.emit("done", { run_id: "mock", status: "failed" });
+    assert.deepEqual(done, [{ message: "ReadTimeout: LLM", run_id: "mock", status: "failed" }]);
+    assert.ok(FakeSource.last.closed);
   } finally { globalThis.EventSource = original; }
 });

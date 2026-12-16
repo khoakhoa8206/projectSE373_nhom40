@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.venv
+.runtime
+.fastembed
+**/__pycache__
+**/*.db
+**/node_modules
+web/dist
+kb/index
+docs
+report
+tests
+traces

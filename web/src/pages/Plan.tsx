@@ -95,7 +95,7 @@ export function PlanPage({ shell, preset }: { shell: Shell; preset: string }) {
         <fieldset disabled={busy} className="form-grid">
           <label>
             {t("Ngày đi", "Start date")}
-            <input type="date" required value={form.start_date} onChange={(e) => set("start_date", e.target.value)} />
+            <input type="date" required min={today} value={form.start_date} onChange={(e) => set("start_date", e.target.value)} />
           </label>
           <label>
             <span>{t("Ngày về", "End date")} <small>({t("tối đa 5 ngày", "up to 5 days")}{length ? t(`, đang chọn ${length}`, `, ${length} selected`) : ""})</small></span>

@@ -22,6 +22,7 @@ from agent.db import repo
 from agent.schemas import Itinerary, TripProfile, Violation
 from agent.src.graph.checkpoint import config, open_checkpointer
 from agent.src.graph.loop import AgentLoopLimitError, make_client, ms
+from agent.src.memory import store
 from agent.src.nodes import intake as uc01
 from agent.src.nodes import memory
 from agent.src.nodes.plan import plan
@@ -63,6 +64,7 @@ class State(TypedDict, total=False):
     review_round: int  # số vòng review đã chạy (≤ 2)
     review_findings: list[dict]  # findings medium/high của vòng review gần nhất, planner sửa theo
     review_again: bool
+    lang: str  # UC-01: ngôn ngữ giao diện khi gửi tin nhắn, ghi đè profile.language
 
 
 def default_tools():
@@ -114,8 +116,11 @@ def load_profile(state):
     if profile is None or profile.route != "plan":
         raise ValueError("chuyến đi chưa có hồ sơ với route = plan")
     user_id = repo.query("SELECT user_id FROM trips WHERE trip_id = ?", (state["trip_id"],))[0]["user_id"]
+    used = memory.memory_context(user_id, state["run_id"], state["trip_id"])
+    if store.trip_choice(state["trip_id"]) is not None:  # người dùng tự tick trong chat: áp vào hồ sơ, không chỉ gợi ý
+        profile = memory.with_memory(profile, used)
     return {"profile_id": profile_id, "profile": profile, "round": 0, "violations": [], "history": [],
-            "user_id": user_id, "memory": memory.memory_context(user_id, state["run_id"])}  # fmt: skip
+            "user_id": user_id, "memory": used}  # fmt: skip
 
 
 def check(state):
@@ -287,7 +292,15 @@ INVITE = {
     "vi": "Nếu bạn muốn mình lên lịch trình, cho mình biết ngày đi, ngày về, số người và ngân sách nhé.",
     "en": "If you'd like an itinerary, tell me your dates, group size and budget.",
 }
+KEPT = {"vi": "Hồ sơ chuyến đi của bạn vẫn giữ nguyên, muốn đổi gì thì nhắn mình.",
+        "en": "Your trip details are unchanged; tell me if you want to change anything."}
 LEAD = {"vi": "Để lên lịch trình, mình cần thêm:", "en": "To plan your trip I still need:"}
+READY = {"vi": "Đủ thông tin rồi, mình bắt đầu lập lịch trình.", "en": "That's everything I need. Planning your itinerary now."}
+NOTED = {"vi": "Mình đã ghi: ", "en": "Noted so far: "}
+# Chỉ nói số mục: giá trị (có thể nhạy cảm) không chép vào messages, người dùng xem tên mục ở ô "Bộ nhớ" trong chat
+REMEMBERED = {"vi": "Mình áp dụng {n} mục bộ nhớ bạn đã chọn cho chuyến này.",
+              "en": "I'm applying {n} saved preference(s) you picked for this trip."}
+REASONS = {"vi": "Mình chưa dùng được vì:", "en": "I can't use this yet because:"}
 
 
 def answer_question(run_id, question, lang, client, usage) -> str:
@@ -305,19 +318,34 @@ def answer_question(run_id, question, lang, client, usage) -> str:
 
 def intake_node(state, client, usage):
     """UC-01 (node intake của P2): hội thoại → TripProfile; thiếu/mâu thuẫn thì hỏi lại, ngoài Huế thì dừng.
-    Tin nhắn cuối là câu hỏi thông tin → trả lời có nguồn trước; chưa có dữ kiện chuyến nào thì chỉ mời, không hỏi dồn."""
+    Câu hỏi thông tin → trả lời có nguồn; chào hỏi/lạc đề → câu soạn sẵn (uc01.REPLIES). Sau đó: chưa có dữ kiện chuyến nào
+    thì chỉ mời, đang hỏi dở thì nhắc phần còn thiếu, hồ sơ đã đủ mà tin nhắn không sửa gì thì không lập lịch lại."""
     result = uc01.intake(state, client, usage)
     out = {k: result[k] for k in ("route", "questions", "conflicts", "message")}
     profile = result.get("profile")
     lang = "en" if getattr(profile, "language", None) == "en" else "vi"
-    answer = result.get("question") and answer_question(state["run_id"], result["question"], lang, client, usage)
-    if answer and out["route"] == "ask_user" and all(getattr(profile, f, None) is None for f in TRIP_FIELDS):
-        out.update(route="answered", questions=[], message=f"{answer}\n\n{INVITE[lang]}")  # → END, chờ tin nhắn sau
+    reply = uc01.REPLIES[result["chat"]][lang == "en"] if result.get("chat") else ""
+    if result.get("question"):
+        answer = answer_question(state["run_id"], result["question"], lang, client, usage)
+        reply = "\n\n".join(filter(None, (answer, reply)))
+    empty = all(getattr(profile, f, None) is None for f in TRIP_FIELDS) and not out["conflicts"]
+    if reply and out["route"] == "ask_user" and empty:
+        out.update(route="answered", questions=[], message=f"{reply}\n\n{INVITE[lang]}")  # → END, chờ tin nhắn sau
+    elif reply and out["route"] == "plan" and not result.get("trip_update", True):
+        out.update(route="answered", message=f"{reply}\n\n{KEPT[lang]}")
+    noted = NOTED[lang] + result["noted"] + "." if result.get("noted") else ""
     if out["route"] == "ask_user":
         asks = "\n".join(f"• {q['text']}" for q in out["questions"])
-        text = (f"{answer}\n\n" if answer else "") + f"{LEAD[lang]}\n{asks}"
-    else:
+        reasons = "\n".join(f"• {r}" for r in result.get("reasons", []))
+        text = "\n\n".join(filter(None, (reply, noted, reasons and f"{REASONS[lang]}\n{reasons}", f"{LEAD[lang]}\n{asks}")))  # fmt: skip
+    elif out["route"] == "answered":
         text = out["message"]
+    elif out["route"] == "plan":  # luôn lưu 1 câu trả lời: tin nhắn sau không bị gộp vào yêu cầu đã xử lý
+        picked = store.trip_choice(state["trip_id"]) and memory.items_for_trip(state["user_id"], state["trip_id"])
+        remembered = REMEMBERED[lang].format(n=len(picked)) if picked else ""
+        text = "\n\n".join(filter(None, (reply, noted, remembered, READY[lang])))
+    else:
+        text = "\n\n".join(filter(None, (reply, out["message"])))
     if text:  # lưu câu agent nói để lượt intake sau có đủ ngữ cảnh hội thoại
         repo.add_message(state["trip_id"], state["user_id"], "assistant", text, run_id=state["run_id"])
     return {"intake": out}
@@ -449,11 +477,11 @@ def run_uc02(trip_id, user_id, eval_case_id=None, client=None, tools=None, run_i
     return summarize(run_id, *drive("UC-02", run_id, trip_id, state, client, tools))
 
 
-def run_uc01(trip_id, user_id, client=None, tools=None, run_id=None, review=False):
+def run_uc01(trip_id, user_id, client=None, tools=None, run_id=None, review=False, lang=None):
     """Lượt hội thoại UC-01 (tin nhắn đã lưu trong messages): intake → hỏi lại → lập lịch → duyệt → lưu bộ nhớ."""
     run_id = run_id or repo.create_run("UC-01", trip_id, user_id)
     state = {"run_id": run_id, "trip_id": trip_id, "user_id": user_id, "itinerary_id": repo.new_id("it"), "approval": True,
-             "review": review}  # fmt: skip
+             "review": review, "lang": lang}  # fmt: skip
     return summarize(run_id, *drive("UC-01", run_id, trip_id, state, client, tools))
 
 

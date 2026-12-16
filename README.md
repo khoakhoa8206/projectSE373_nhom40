@@ -6,7 +6,7 @@
 ![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C)
 ![React 19](https://img.shields.io/badge/React-19-087EA4)
 
-[English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
+**[Dùng thử](https://hue-tourguide-agent-production.up.railway.app)** · [English](README.en.md) · Đồ án SE373, đề tài 08, nhóm 40
 
 Kể chuyến đi bằng lời, hệ thống hỏi phần còn thiếu, lập lịch theo ngày trên bản đồ, cho 3 agent soát lại rồi **dừng để bạn
 duyệt**. Mọi giờ mở cửa, giá vé, thời tiết, quãng đường đều lấy từ tool có nguồn; phần chưa có nguồn được ghi "chưa xác minh",
@@ -57,11 +57,22 @@ lịch trình do planner giả tạo, thuyết minh và nhật ký báo cần ke
 ngày và ngân sách → xem lịch, tab *Review*, *Kiểm chứng*, *Trace* → *Duyệt*. Thời tiết giả lập có dữ liệu 01/11–31/12/2026.
 Tắt `run.py` lúc lịch đang chờ duyệt rồi bật lại: vẫn duyệt tiếp được từ đúng chỗ dừng.
 
+## Deploy
+
+Một container, một cổng; cần máy từ 1 GB RAM (đo 685 MB lúc lập lịch) và một ổ đĩa gắn vào `/data`.
+
+```bash
+docker build -t codo-guide .
+docker run -d --restart unless-stopped -p 8000:8000 -v codo-data:/data --env-file .env codo-guide
+```
+
+Chi tiết và biến môi trường: [docs/deploy.md](docs/deploy.md).
+
 ## Kiểm thử và đo
 
 | Lệnh | Việc |
 |---|---|
-| `ruff check . && pytest -q` | Lint + 1077 test Python (không cần key, không cần mạng) |
+| `ruff check . && pytest -q` | Lint + 1079 test Python (không cần key, không cần mạng) |
 | `cd web && npm run build && npm test` | Kiểm kiểu, build PWA, 26 test |
 | `python -m evals.run --all --name thu1` | Đo mọi UC bằng model thật (cần key) → `results/thu1/`; một UC: `--uc UC-02` |
 | `python scripts/scan_coords.py` | Tìm toạ độ chính xác lọt vào trace, log, kết quả (phải là 0) |
@@ -86,7 +97,7 @@ Windows in tiếng Việt lỗi thì đặt `PYTHONUTF8=1`.
 | Nén hội thoại | 3 | 2 | **3** | 25 lượt còn 7 tin, giữ đủ 27/27 ràng buộc |
 | **Tổng** | 146 → 148 | **134** | **140** | Token cả bộ đo 2,27 triệu → 1,62 triệu |
 
-Hai vòng trên đo với bản 94 địa điểm; bản hiện tại còn 92 sau khi gỡ 2 quán đã đóng hoặc chuyển đi, chưa đo lại toàn bộ. Sau vòng 2 có thêm
+Hai vòng trên đo với bản 94 địa điểm; bản hiện tại còn 88 sau khi gỡ 6 quán đã đóng, chuyển đi hoặc không xác minh được, chưa đo lại toàn bộ. Sau vòng 2 có thêm
 7 case tấn công UC-01, chạy riêng 3 lượt đạt 21/21 ([docs/uc-01.md](docs/uc-01.md) mục 12).
 
 Số thô từng case: [results/run1](results/run1), [results/run2](results/run2); so sánh và giải thích ca hỏng:
@@ -120,7 +131,7 @@ Mọi bước ghi `trace_events`, toạ độ được làm thô trước khi gh
 | `agent/db`, `agent/schemas` | 26 bảng SQLite, model Pydantic |
 | `skills/` + `config/skills.json` | 5 skill, ghim SHA-256: sửa file mà không ghim lại thì không nạp |
 | `config/permissions.yaml` | Quyền tool của từng agent |
-| `data/destinations/hue` | 92 địa điểm, 5 vùng hạn chế, 8.464 cặp di chuyển; nguồn và giấy phép ở [data/README.md](data/README.md) |
+| `data/destinations/hue` | 88 địa điểm, 5 vùng hạn chế, 7.744 cặp di chuyển; nguồn và giấy phép ở [data/README.md](data/README.md) |
 | `kb/` | 99 tài liệu thuyết minh (vi/en) có nguồn, gồm 21 review hư cấu dùng để thử tấn công |
 | `evals/`, `results/` | Bộ case + bộ chấm từng UC, kết quả hai vòng đo |
 | `mocks/mock_weather` | Dịch vụ thời tiết giả lập, 4 chế độ lỗi |

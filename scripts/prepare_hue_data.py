@@ -36,7 +36,6 @@ OSM_POIS = [
     ("node", 5380973122, "hue-lac-thanh", "food"),
     ("node", 7223176485, "hue-com-hen-hoa-dong", "food"),
     ("node", 6157857785, "hue-san-may", "food"),
-    ("node", 7103878786, "hue-loving-hut", "food"),
     ("node", 11914764769, "hue-lien-hoa", "food"),
     ("node", 12412512101, "hue-spice-viet", "food"),
     ("way", 239566031, "hue-saigon-morin", "lodging"),
@@ -77,7 +76,6 @@ OSM_POIS = [
 VERIFIED_W12 = "2026-12-10"
 OSM_POIS_W12 = [
     # bún bò Huế, chè
-    ("node", 9850587987, "hue-bun-bo-di-gai", "food"),
     ("node", 11127299205, "hue-bun-bo-quan-cam", "food"),
     ("node", 4874131222, "hue-bun-bo-ba-nga", "food"),
     ("node", 4326317004, "hue-bun-bo-kim-dong", "food"),
@@ -91,14 +89,12 @@ OSM_POIS_W12 = [
     ("node", 14026565802, "hue-banh-canh-a-tai", "food"),
     ("node", 12622692062, "hue-nem-lui-ku-hue", "food"),
     ("node", 6766081687, "hue-nem-lui-ba-ty", "food"),
-    ("node", 12632050596, "hue-huong-com-hen", "food"),
     ("node", 13412747802, "hue-com-hen-han-mac-tu", "food"),
     ("node", 6305298885, "hue-cafe-muoi", "food"),
     ("node", 6403425082, "hue-ca-phe-muoi-dang-thai-than", "food"),
     ("node", 4388564794, "hue-ancient-hue-royal-cuisine", "food"),
     ("node", 11260371137, "hue-bep-thi", "food"),
     ("node", 6168926335, "hue-quan-chay-tinh", "food"),
-    ("node", 7114211887, "hue-my-chay", "food"),
     # chỗ ở tầm trung, hostel/guesthouse, homestay, resort, gần ga Huế
     ("node", 4196392989, "hue-thai-binh-2", "lodging"),
     ("node", 6315935944, "hue-hong-thien-ruby", "lodging"),
@@ -118,7 +114,7 @@ OSM_POIS_W12 = [
 ]
 ZONE_IDS = [1033694882, 1172668060, 1332926251, 1346325479, 1493416350]
 # Tên hiển thị (vi, en) khi OSM chỉ có tên Latin không dấu, thiếu name:en hoặc name:vi bất nhất. Chỉ thêm dấu/dịch tên,
-# không phải dữ kiện mới; tên gốc vẫn giữ trong osm_snapshot.json. Tên thương hiệu (Madam Thu, Loving Hut...) giữ nguyên.
+# không phải dữ kiện mới; tên gốc vẫn giữ trong osm_snapshot.json. Tên thương hiệu (Madam Thu...) giữ nguyên.
 NAMES = {
     "hue-chua-bao-quoc": ("Chùa Báo Quốc", "Bao Quoc Pagoda"),
     "hue-chua-dieu-de": ("Chùa Diệu Đế", "Dieu De National Pagoda"),
@@ -130,14 +126,12 @@ NAMES = {
     "hue-lac-thanh": ("Lạc Thanh", "Lac Thanh Restaurant"),
     "hue-com-hen-hoa-dong": ("Cơm hến Hoa Đông", "Hoa Dong Clam Rice"),
     "hue-san-may": ("Sân Mây Huế", "San May Hue"),
-    "hue-loving-hut": ("Loving Hut", "Loving Hut"),
     "hue-lien-hoa": ("Quán chay Liên Hoa", "Lien Hoa Vegetarian Restaurant"),
     "hue-spice-viet": ("Spice Viet", "Spice Viet"),
     "hue-saigon-morin": ("Khách sạn Saigon Morin", "Hotel Saigon Morin"),
     "hue-la-residence": ("La Résidence Huế", "La Residence Hue"),
     "hue-silk-path": ("Khách sạn Silk Path Grand Huế", "Silk Path Grand Hue Hotel"),
     "hue-senna": ("Khách sạn Senna Huế", "Senna Hue Hotel"),
-    "hue-bun-bo-di-gai": ("Dì Gái Bún Bò Huế", "Di Gai Hue Beef Noodle Soup"),
     "hue-bun-bo-quan-cam": ("Quán Cẩm - Bún Bò Huế", "Cam Hue Beef Noodle Soup"),
     "hue-bun-bo-ba-nga": ("Bún bò bà Nga", "Bun Bo Mrs Nga"),
     "hue-bun-bo-kim-dong": ("Bún bò Huế Kim Đồng", "Kim Dong Hue Beef Noodle Soup"),
@@ -150,14 +144,12 @@ NAMES = {
     "hue-banh-canh-a-tai": ("Bánh canh cá lóc A Tài", "A Tai Snakehead Fish Noodle Soup"),
     "hue-nem-lui-ku-hue": ("Nem lụi Ku Huế", "Ku Hue Lemongrass Pork Skewers"),
     "hue-nem-lui-ba-ty": ("Nem lụi Ba Ty", "Ba Ty Lemongrass Pork Skewers"),
-    "hue-huong-com-hen": ("Hương Cơm Hến", "Huong Clam Rice"),
     "hue-com-hen-han-mac-tu": ("Cơm hến 05 Hàn Mặc Tử", "Clam Rice 05 Han Mac Tu"),
     "hue-cafe-muoi": ("Cafe Muối", "Salted coffee"),
     "hue-ca-phe-muoi-dang-thai-than": ("Cà phê muối", "Salt coffee cafe"),
     "hue-ancient-hue-royal-cuisine": ("Ancient Hue Royal Gellery Cuisine", "Ancient Hue Royal Gellery Cuisine"),
     "hue-bep-thi": ("Bếp Thị", "Thi's Kitchen"),
     "hue-quan-chay-tinh": ("Quán Chay Tinh", "Tinh Vegetarian Restaurant"),
-    "hue-my-chay": ("My Chay", "My Chay vegan sandwich"),
     "hue-thai-binh-2": ("Khách sạn Thai Binh 2", "Thai Binh 2 Hotel"),
     "hue-hong-thien-ruby": ("Khách sạn Hong Thien Ruby", "Hong Thien Ruby Hotel"),
     "hue-tre-xanh": ("Khách sạn Tre Xanh", "Bamboo Green Hotel"),

@@ -21,9 +21,9 @@
 
 | Nhóm dữ liệu | Nguồn | Giấy phép / quyền dùng | Cách dùng | Ngày xem |
 |---|---|---|---|---|
-| 92 POI: 42 điểm tham quan, 30 quán ăn, 20 chỗ ở (toạ độ, tên, loại, giờ một số quán) | OpenStreetMap (88 POI) qua Overpass; Wikivoyage "Hue" rev. 5384053 (4 POI) | ODbL-1.0; CC BY-SA 4.0 | Trích xuất, chuẩn hoá tên/ID, chuyển CSV | 25/10, 10/12 và 11/12/2026 |
+| 88 POI: 42 điểm tham quan, 26 quán ăn, 20 chỗ ở (toạ độ, tên, loại, giờ một số quán) | OpenStreetMap (84 POI) qua Overpass; Wikivoyage "Hue" rev. 5384053 (4 POI) | ODbL-1.0; CC BY-SA 4.0 | Trích xuất, chuẩn hoá tên/ID, chuyển CSV | 25/10, 10/12 và 11/12/2026 |
 | 5 vùng hạn chế | OSM `landuse=military` | ODbL-1.0 | Polygon gốc; là **policy loại khỏi gợi ý**, không phải xác nhận pháp lý | 25/10/2026 |
-| Ma trận 8464 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 12/12/2026 |
+| Ma trận 7744 cặp (drive) | OSRM trên dữ liệu OSM | ODbL (dẫn xuất) | Cache CSV, tool chỉ đọc cache | 12/12/2026 |
 | Ảnh 54 POI và 1 ảnh đầu trang | Wikimedia Commons (54 ảnh); Bảo tàng Hồ Chí Minh (1 ảnh, xin phép) | CC0 / PD / CC BY / CC BY-SA theo từng ảnh; 1 ảnh theo phép của bảo tàng | Hiển thị kèm tác giả + giấy phép (`poi_images.csv`) | 09/11 đến 11/12/2026 |
 | Giá vé Đại Nội 200.000, lăng Tự Đức/Khải Định 150.000 | Tuổi Trẻ 15/08/2025 + Báo Văn hoá 27/12/2025 (NQ 55/2025 giữ nguyên mức từng điểm) | Trích dữ kiện | Giá vé người lớn | 25/10/2026 |
 | Giá vé Bảo tàng Cổ vật 50.000; Điện Thái Hoà gồm trong vé Đại Nội (0đ để không tính 2 lần; tag `included_in:hue-dai-noi` → UI/verify ghi "Đã gồm vé Đại Nội", không ghi "Miễn phí") | NQ 22/2022/NQ-HĐND (vbpl.vn) + Báo Văn hoá 27/12/2025 | Văn bản QPPL, trích dữ kiện | Giá vé người lớn | 28/11/2026 |

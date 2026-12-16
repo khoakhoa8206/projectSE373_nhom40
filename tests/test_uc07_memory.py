@@ -2,8 +2,11 @@
 
 import json
 
+from fastapi.testclient import TestClient
+
 from agent.db import repo
 from agent.schemas import TripProfile
+from agent.src.api import server
 from agent.src.graph import app
 from agent.src.memory import store
 from agent.src.nodes import memory
@@ -77,3 +80,50 @@ def test_candidates_skip_what_is_already_remembered(db):
     assert "interest:history" not in keys and "interest:food" in keys
     assert ("other:đi lại chậm", "sensitive") in [(i["key"], i["sensitivity"]) for i in
                                                   memory.candidates(repo.latest_profile(trip_id)[1], "u-ha", trip_id)]
+
+
+def test_trip_uses_only_memory_picked_in_chat(db):
+    """Chọn trong chat → mục đó vào hồ sơ lập lịch, mục bỏ tick và mục của người khác thì không."""
+    veg = store.memory_write("u-ha", "other", "không ăn cay")
+    pace = store.memory_write("u-ha", "pace", "relaxed")
+    nature = store.memory_write("u-ha", "interest", "nature")
+    store.memory_write("u-ha", "interest", "shopping")
+    foreign = store.memory_write("u-minh", "interest", "nightlife")
+    trip_id = trip_with(interests=["history"], pace=None, hard_constraints=[])
+
+    def load():
+        run_id = repo.create_run("UC-02", trip_id, "u-ha")
+        out = app.load_profile({"trip_id": trip_id, "run_id": run_id})
+        return out["profile"], {m["value"] for m in out["memory"]}
+
+    profile, used = load()  # chưa chọn: như cũ, mọi mục chỉ là gợi ý, hồ sơ giữ nguyên
+    assert (profile.interests, profile.pace) == (["history"], None) and len(used) == 4
+
+    store.choose_for_trip(trip_id, [veg, pace, nature, foreign])
+    profile, used = load()
+    assert used == {"không ăn cay", "relaxed", "nature"}
+    assert (profile.interests, profile.pace, profile.hard_constraints) == (["history", "nature"], "relaxed", ["không ăn cay"])
+    assert repo.latest_profile(trip_id)[1].interests == ["history"]  # hồ sơ lưu DB vẫn là điều người dùng nói
+
+    store.choose_for_trip(trip_id, [])  # tắt bộ nhớ cho chuyến này
+    profile, used = load()
+    assert used == set() and profile.interests == ["history"]
+
+
+def test_what_user_says_now_beats_memory():
+    profile = memory.with_memory(TripProfile(pace="packed"), [{"kind": "pace", "value": "relaxed"}])
+    assert profile.pace == "packed"
+    assert memory.with_memory(TripProfile(), [{"kind": "pace", "value": "chậm thôi"}]).pace is None  # giá trị sửa tay
+
+
+def test_messages_api_stores_choice(db, monkeypatch):
+    monkeypatch.setattr(server, "start", lambda *a, **k: None)
+    c = TestClient(server.app)
+    c.post("/api/session", json={"user_id": "u-ha"})
+    post = lambda trip, **body: c.post(f"/api/trips/{trip}/messages", json={"text": "đi Huế"} | body).status_code
+    trip_id = repo.create_trip("u-ha")
+    assert post(trip_id, memory_ids=["mem-1"]) == 200 and store.trip_choice(trip_id) == ["mem-1"]
+    other = repo.create_trip("u-ha")
+    assert post(other) == 200 and store.trip_choice(other) is None  # client cũ không gửi: giữ cách cũ
+    theirs = repo.create_trip("u-minh")
+    assert post(theirs, memory_ids=[]) == 404 and store.trip_choice(theirs) is None

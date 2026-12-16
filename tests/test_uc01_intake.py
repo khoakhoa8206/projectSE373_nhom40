@@ -64,6 +64,11 @@ def test_missing_information_is_asked_not_invented(run, changes, field):
     assert not repo.query("SELECT * FROM trip_profiles")
 
 
+def test_ui_language_overrides_guessed_language(run):
+    result = extract_intake([], IntakeLLM([payload(language="vi")]), run["run_id"], usage(), lang="en")
+    assert result["profile"].language == "en"
+
+
 @pytest.mark.parametrize("changes,field", [
     ({"end_date": "2026-11-26"}, "end_date"), ({"end_date": "2026-12-05"}, "end_date"),
     ({"children": [{"age": 18}]}, "children"), ({"budget_total_vnd": 0}, "budget_total_vnd"),
@@ -96,7 +101,7 @@ def test_outside_hue_is_unsupported(destination):
     data = payload()
     data["destination_text"] = destination
     result = route_intake(IntakeResult.model_validate(data))
-    assert result["route"] == "unsupported" and result["message"] == "Hiện chỉ hỗ trợ Huế"
+    assert result["route"] == "unsupported" and result["message"].startswith("Hiện chỉ hỗ trợ Huế") and destination in result["message"]
     assert result["questions"] == []
 
 
@@ -172,3 +177,48 @@ def test_missing_end_date_is_not_filled_from_start_date(run):
     assert [q["field"] for q in result["questions"]] == ["end_date"]
     system = llm.requests[0]["messages"][0]["content"]
     assert "start_date=end_date" in system and "departing/starting on D" in system
+
+
+@pytest.mark.parametrize("changes,reason", [
+    ({"start_date": "2000-02-01", "end_date": "2000-02-04"}, "Ngày 01/02/2000 đã qua rồi, hôm nay là 09/11/2026"),
+    ({"start_date": "2026-11-08", "end_date": "2026-11-10"}, "Ngày 08/11/2026 đã qua rồi, hôm nay là 09/11/2026"),
+    ({"end_date": "2026-12-05"}, "Từ 27/11/2026 đến 05/12/2026 là 9 ngày, mình chỉ lập lịch tối đa 5 ngày"),
+    ({"end_date": "2026-11-26"}, "Ngày về 26/11/2026 đứng trước ngày đi 27/11/2026"),
+    ({"adults": 5, "children": [{"age": 6}, {"age": 8}]}, "Đoàn có 7 người, mình chỉ lập lịch cho nhóm tối đa 6 người"),
+])
+def test_unusable_values_are_explained_and_the_rest_is_kept(changes, reason):
+    result = route_intake(IntakeResult.model_validate(payload(**changes)))
+    assert result["route"] == "ask_user" and result["reasons"] == [reason]
+    assert result["noted"].endswith("ngân sách 8.000.000 đ")
+
+
+def test_trip_starting_today_is_allowed():
+    assert route_intake(IntakeResult.model_validate(payload(start_date="2026-11-09", end_date="2026-11-10")))["route"] == "plan"
+
+
+def test_code_reason_replaces_llm_reason_on_the_same_field():
+    data = payload(start_date="2000-02-01", end_date="2000-02-05")
+    data["conflicts"] = ["end_date: 5 ngày nhưng người dùng nói 4", "adults: 2 hay 3 người lớn?"]
+    assert route_intake(IntakeResult.model_validate(data))["reasons"] == [
+        "Ngày 01/02/2000 đã qua rồi, hôm nay là 09/11/2026", "2 hay 3 người lớn?"]
+
+
+@pytest.mark.parametrize("place,route", [(None, "plan"), ("TP. Huế", "plan"), ("Cố đô Huế", "plan"), ("Hue, Vietnam", "plan"),
+                                         ("Huế và Hội An", "unsupported"), ("Tokyo", "unsupported")])
+def test_destination_defaults_to_hue(place, route):
+    assert route_intake(IntakeResult.model_validate(payload() | {"destination_text": place}))["route"] == route
+
+
+def test_messages_sent_in_a_row_reach_the_llm_as_one(run):
+    for role, text in (("user", "Đi Huế nha"), ("user", "2 người"), ("assistant", "Ngày nào?"), ("user", "27/11"), ("user", "8 triệu")):
+        repo.add_message(run["trip_id"], "u-ha", role, text)
+    llm = IntakeLLM([payload()])
+    intake(run, llm, usage())
+    sent = json.loads(llm.requests[0]["messages"][1]["content"])
+    assert [m["content"] for m in sent] == ["Đi Huế nha\n2 người", "Ngày nào?", "27/11\n8 triệu"]
+    assert "Hôm nay là T2 2026-11-09" in llm.requests[0]["messages"][0]["content"]
+
+
+def test_off_topic_message_does_not_save_a_new_profile(run):
+    result = intake(run, IntakeLLM([payload() | {"chat": "off_topic", "trip_update": False}]), usage())
+    assert result["trip_update"] is False and not repo.query("SELECT * FROM trip_profiles")

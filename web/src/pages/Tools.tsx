@@ -2,13 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { api, type ApiError, type Claim, type MemoryRow, type Poi } from "../api";
 import type { Shell } from "../App";
 import { getLang, poiName, t } from "../i18n";
-import { ClaimBadge, Empty, interest, Photo, PhotoCredit, Skeleton } from "../ui";
-
-const KIND: Record<string, [string, string]> = {
-  food_like: ["Món thích", "Favourite food"], food_dislike: ["Món không ăn", "Food to avoid"], allergy: ["Dị ứng", "Allergy"],
-  dietary: ["Chế độ ăn", "Diet"], pace: ["Nhịp đi", "Pace"], interest: ["Sở thích", "Interest"], visited_city: ["Đã đi", "Visited"], other: ["Khác", "Other"],
-};
-const kind = (k: string) => (KIND[k] ? t(...KIND[k]) : k);
+import { ClaimBadge, Empty, interest, memoryKind as kind, Photo, PhotoCredit, Skeleton } from "../ui";
 
 function NeedLogin({ shell }: { shell: Shell }) {
   return <div className="wrap page"><Empty title={t("Cần đăng nhập để dùng mục này", "Log in to use this section")}><button className="primary" onClick={shell.askLogin}>{t("Đăng nhập", "Log in")}</button></Empty></div>;

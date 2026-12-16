@@ -29,6 +29,13 @@ const INTEREST: Record<string, [string, string]> = {
 /** Nhãn sở thích/nhịp độ; giá trị lạ (người dùng tự gõ) trả nguyên văn. */
 export const interest = (x: string) => (INTEREST[x] ? t(...INTEREST[x]) : x);
 
+const MEMORY_KIND: Record<string, [string, string]> = {
+  food_like: ["Món thích", "Favourite food"], food_dislike: ["Món không ăn", "Food to avoid"], allergy: ["Dị ứng", "Allergy"],
+  dietary: ["Chế độ ăn", "Diet"], pace: ["Nhịp đi", "Pace"], interest: ["Sở thích", "Interest"], visited_city: ["Đã đi", "Visited"], other: ["Khác", "Other"],
+};
+/** Nhãn loại mục bộ nhớ (UC-07). */
+export const memoryKind = (k: string) => (MEMORY_KIND[k] ? t(...MEMORY_KIND[k]) : k);
+
 const DAY: Record<string, [string, string]> = {
   Mo: ["T2", "Mon"], Tu: ["T3", "Tue"], We: ["T4", "Wed"], Th: ["T5", "Thu"], Fr: ["T6", "Fri"], Sa: ["T7", "Sat"], Su: ["CN", "Sun"],
 };
@@ -49,6 +56,7 @@ export function hoursOf(p: Poi) {
   if (isClosedForRestoration(p.tags)) return t("Tạm đóng cửa để trùng tu (dự kiến hoàn thành 2029)", "Closed for restoration (expected to finish in 2029)");
   const address = fact(p, "address");
   if (p.category === "lodging" && !p.opening_hours) return address ? factText(address) : ""; // chỗ ở không có giờ mở cửa: hiện địa chỉ
+  if (!p.opening_hours && fact(p, "notice")) return t("Chưa công bố giờ mở cửa", "Opening hours not announced"); // lưu ý nói rõ hơn giờ mặc định
   return hoursText(p.opening_hours);
 }
 
@@ -73,16 +81,22 @@ export function Photo({ poi, eager = false }: { poi: Poi; eager?: boolean }) {
   if (!poi.image || broken === poi.image.file) return <div className="no-photo">{t("Chưa có ảnh có giấy phép cho địa điểm này", "No licensed photo for this place yet")}</div>;
   const name = poiName(poi);
   const file = poi.image.file;
-  return <img src={file} alt={poi.image.illustrative ? t(`Ảnh minh hoạ cho ${name}`, `Illustrative photo for ${name}`) : name} loading={eager ? "eager" : "lazy"} onError={() => setBroken(file)} />;
+  return <img src={file} alt={poi.image.illustrative ? t(`Ảnh minh hoạ cho ${name}`, `Illustrative photo for ${name}`) : name} loading={eager ? "eager" : "lazy"} onError={() => setBroken(file)}
+    onLoad={(e) => e.currentTarget.classList.toggle("small", e.currentTarget.naturalWidth < 400)} />;
 }
 
 /** Ghi công ảnh (bắt buộc với CC BY / CC BY-SA): tác giả, giấy phép, link nguồn; ảnh minh hoạ ghi rõ. */
 export function PhotoCredit({ poi }: { poi: Poi }) {
   if (!poi.image) return null;
+  if (poi.image.license.startsWith("Unlicensed")) return (
+    <p className="muted tiny credit">
+      {t("Ảnh sưu tầm trên mạng, chưa xin phép, dùng tạm cho đồ án môn học", "Photo found online, permission not yet obtained, used temporarily for a course project")}{poi.image.author.startsWith("©") ? ` (${poi.image.author})` : ""}
+    </p>
+  );
   return (
     <p className="muted tiny credit">
       {poi.image.illustrative && `${illustrativeNote(poi)}. `}
-      {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, {poi.image.source_url.includes("flickr.com") ? "Flickr" : "Wikimedia Commons"}
+      {t("Ảnh", "Photo")}: <a href={poi.image.source_url} target="_blank" rel="noreferrer">{poi.image.author}</a>, {poi.image.license}, {poi.image.source_url.includes("wikimedia.org") ? "Wikimedia Commons" : new URL(poi.image.source_url).hostname}
     </p>
   );
 }

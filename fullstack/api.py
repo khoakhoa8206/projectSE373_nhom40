@@ -13,12 +13,13 @@ from pathlib import Path
 
 import httpx
 from fastapi import Depends, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from agent.db import repo
 from agent.schemas import Child, Itinerary, TripProfile
 from agent.src.api import server
-from agent.src.api.server import app, current_user, own_trip, plan_trip
+from agent.src.api.server import app, check_upcoming, current_user, own_trip, plan_trip
 from agent.src.graph import app as graph
 from agent.src.graph.checkpoint import open_checkpointer
 from agent.src.nodes.verify import extract_regex, verify_and_fix, verify_itinerary
@@ -31,6 +32,7 @@ if not HAS_LLM:
     server.REVIEW = False  # 3 reviewer UC-06 cần LLM thật, planner giả không review được
 
 IMAGES = Path(__file__).resolve().parents[1] / "data/destinations/hue/poi_images.csv"
+WEB_DIST = Path(__file__).resolve().parents[1] / "web/dist"
 DETAILS = IMAGES.with_name("poi_details.csv")  # địa chỉ, giá tham khảo, giới thiệu ngắn: chỉ để hiển thị, mỗi dòng 1 nguồn
 # Quán ăn không có bài KB riêng: giới thiệu món chính theo tên quán (bài món ăn trong KB có poi_id rỗng)
 DISH_DOCS = (("bún bò", "hue-bun-bo-hue"), ("hến", "hue-com-hen"), ("bánh bèo", "hue-banh-beo"))
@@ -59,6 +61,7 @@ def poi_details() -> dict[str, list[dict]]:
 
 def _launch(profile: TripProfile, text: str, user_id: str):
     """Tạo chuyến rồi gọi đúng route lập lịch thật của P1, chạy nền để PWA mở SSE."""
+    check_upcoming(profile)
     trip_id = repo.create_trip(user_id)
     repo.add_message(trip_id, user_id, "user", text)
     repo.save_profile(trip_id, profile.model_copy(update={"route": "plan", "missing_info": []}))
@@ -282,6 +285,25 @@ def activity(user_id: str = Depends(current_user)):
     )
 
 
+@app.get("/api/ui/chats")
+def my_chats(user_id: str = Depends(current_user)):
+    """Các hội thoại của người dùng (mới nhắn nhất trước), kể cả khi chưa đủ thông tin lập lịch. run_id: lượt đang chạy
+    hoặc đang chờ người dùng, để trang chat mở lại đúng câu hỏi / bước duyệt."""
+    return repo.query(
+        """SELECT t.trip_id, MAX(m.created_at) AS last_at,
+               (SELECT substr(content, 1, 120) FROM messages f WHERE f.trip_id = t.trip_id AND f.role = 'user'
+                ORDER BY f.created_at, f.rowid LIMIT 1) AS title,
+               EXISTS (SELECT 1 FROM itineraries i WHERE i.trip_id = t.trip_id) AS has_itinerary,
+               COALESCE((SELECT a.run_id FROM approvals a WHERE a.trip_id = t.trip_id AND a.decision = 'pending'
+                         ORDER BY a.created_at LIMIT 1),
+                        (SELECT r.run_id FROM runs r WHERE r.trip_id = t.trip_id AND r.uc IN ('UC-01', 'UC-02')
+                         AND r.status = 'running' ORDER BY r.started_at DESC, r.rowid DESC LIMIT 1)) AS run_id
+           FROM trips t JOIN messages m ON m.trip_id = t.trip_id AND m.role = 'user'
+           WHERE t.user_id = ? GROUP BY t.trip_id ORDER BY last_at DESC, t.rowid DESC""",
+        (user_id,),
+    )
+
+
 @app.get("/api/ui/trips/{trip_id}/messages")
 def trip_messages(trip_id: str, user_id: str = Depends(current_user)):
     """Hội thoại UC-01 của chuyến: trang chat mở lại vẫn thấy, không lưu nội dung trong trình duyệt."""
@@ -314,6 +336,8 @@ def trip_detail(trip_id: str, user_id: str = Depends(current_user)):
 @app.delete("/api/ui/trips/{trip_id}")
 def delete_trip(trip_id: str, user_id: str = Depends(current_user)):
     own_trip(trip_id, user_id)
+    if repo.query("SELECT 1 FROM runs WHERE trip_id = ? AND status = 'running'", (trip_id,)):
+        raise HTTPException(409, "Agent đang chạy cho chuyến này, chờ xong rồi xoá")  # xoá giữa chừng thì lượt chạy không đóng được
     repo.query("DELETE FROM claims WHERE run_id IN (SELECT run_id FROM runs WHERE trip_id = ?)", (trip_id,))
     repo.query("DELETE FROM trips WHERE trip_id = ?", (trip_id,))
     with open_checkpointer() as saver:
@@ -356,3 +380,7 @@ def by_line(text: str, claims: list[dict]) -> list[dict]:
         rest[i] = rest[i].replace(needle, "\0", 1)
         lines[i]["claims"].append(claim)
     return lines
+
+
+if WEB_DIST.is_dir():  # bản build: 1 cổng cho cả web và API. Đặt cuối file để mọi route /api khớp trước
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
